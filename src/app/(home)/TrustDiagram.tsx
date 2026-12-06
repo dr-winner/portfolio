@@ -161,7 +161,7 @@ export function TrustDiagram() {
           </g>
         </svg>
         <figcaption className="mono chart-caption">
-          Trust boundary map
+          Explore the trust boundary
         </figcaption>
         <span id="step-count" className="mono chart-count">
           {String(stage + 1).padStart(2, "0")} / 03
