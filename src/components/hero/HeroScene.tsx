@@ -150,7 +150,7 @@ export function HeroScene() {
                   <span className="block text-[13px] font-medium leading-tight text-[var(--fg)] sm:text-[13.5px]">
                     {row.name}
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--fg-subtle)] sm:text-[11.5px] scene-detail">
+                  <span className="mt-0.5 block text-[11px] leading-snug text-[var(--fg-muted)] sm:text-[11.5px] scene-detail">
                     {row.detail}
                   </span>
                 </span>
@@ -212,7 +212,7 @@ export function HeroScene() {
               </svg>
             </button>
           </div>
-          <p id="hero-scene-caption" className="mt-2.5 text-[11.5px] leading-snug text-[var(--fg-subtle)]">
+          <p id="hero-scene-caption" className="mt-2.5 text-[11.5px] leading-snug text-[var(--fg-muted)]">
             <span className="text-[var(--signal)]">Blocked.</span> {scenario.note}
           </p>
         </div>

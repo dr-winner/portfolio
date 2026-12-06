@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
-import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { CaseToc } from "@/components/site/CaseToc";
 import { CopyButton } from "@/components/site/CopyButton";
 import { SectionLabel } from "@/components/site/SectionLabel";
@@ -71,12 +70,7 @@ export default function SecurityPage() {
           <Reveal y={8}>
             <SectionLabel title="Security" />
           </Reveal>
-          <SplitHeadline
-            as="h1"
-            lines={["How this site", "is secured."]}
-            delay={60}
-            className="mt-7 text-[clamp(40px,7vw,78px)] font-medium leading-[0.96] tracking-[-0.045em]"
-          />
+          <h1 className="editorial-heading">How this site is secured.</h1>
         </header>
         <Reveal delay={200} y={10}>
           <p className="max-w-[52ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)] lg:justify-self-end">

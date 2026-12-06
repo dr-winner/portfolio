@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { CaseFigure } from "@/components/site/CaseFigure";
+import { EvidenceReceipt } from "@/components/site/EvidenceReceipt";
+import { getEvidenceReceipt } from "@/content/evidence";
 import { CaseToc } from "@/components/site/CaseToc";
 import { LiveLabCard } from "@/components/site/LiveLabCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { getWork, publishedWork } from "@/content/work";
 
 type Params = { slug: string };
@@ -109,6 +110,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
   const next = publishedWork[index + 1];
 
   const { main, sub } = splitTitle(item.title);
+  const receipt = getEvidenceReceipt(item.slug);
 
   const meta = [
     { label: "Role", value: item.role },
@@ -139,14 +141,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               ))}
             </div>
           </Reveal>
-          <SplitHeadline
-            as="h1"
-            lines={sub ? [main, sub] : [main]}
-            delay={120}
-            className={`mt-5 text-[clamp(36px,5.8vw,66px)] font-medium leading-[0.98] tracking-[-0.04em] ${
-              sub ? "[&>span:last-child]:text-[var(--fg-muted)]" : ""
-            }`}
-          />
+          <h1 className="editorial-heading">{main}{sub ? <span className="editorial-subtitle">{sub}</span> : null}</h1>
           <Reveal delay={260} y={10}>
             <p className="mt-6 max-w-[58ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
               {item.description}
@@ -236,6 +231,8 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               </aside>
             </Reveal>
           ) : null}
+
+          {receipt ? <EvidenceReceipt receipt={receipt} /> : null}
 
           {item.slug === "llm-agent-security-lab" ? (
             <Reveal delay={180} y={10}>

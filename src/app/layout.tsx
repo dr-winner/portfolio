@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { cookies } from "next/headers";
-import clsx from "clsx";
 import "./globals.css";
+import "./editorial.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
@@ -82,10 +81,8 @@ export const metadata: Metadata = {
 /* ─── Viewport ────────────────────────────────────────────────────────────── */
 
 export const viewport: Viewport = {
-  /* Dark is the only default. The status bar color follows the site default,
-     not the OS preference; toggling to light restyles the page via html.light. */
-  themeColor: "#070A0F",
-  colorScheme: "dark",
+  themeColor: "#f6f5f0",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -96,14 +93,12 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const theme = (await cookies()).get("theme")?.value;
-  const themeClass = theme === "light" || theme === "dark" ? theme : undefined;
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={clsx(GeistSans.variable, GeistMono.variable, themeClass)}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
       style={{ ["--font-sans" as string]: "var(--font-geist-sans)", ["--font-mono" as string]: "var(--font-geist-mono)", ["--font-display" as string]: "var(--font-geist-sans)" }}
     >
       <body className="font-sans antialiased overflow-x-clip">

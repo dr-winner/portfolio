@@ -8,7 +8,7 @@ const COPIED_MS = 2000;
 /**
  * Copy button for the email address. "inline" shows the address itself and
  * flips to a copied state; "icon" pairs with a visible mailto link (the
- * address stays on the page exactly once) and reads Copy, then Copied for
+ * address stays on the page exactly once) and reads Copy email, then Copied for
  * two seconds after a successful copy.
  */
 export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" }) {
@@ -69,9 +69,8 @@ export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" 
       >
         <CopyGlyph copied={copied} />
         <span aria-live="polite" className={copied ? "text-[var(--signal)]" : "text-[var(--fg-muted)]"}>
-          {copied ? "Copied" : "Copy"}
+          {copied ? "Copied" : "Copy email"}
         </span>
-        <span className="sr-only">, copy email address</span>
       </button>
     );
   }

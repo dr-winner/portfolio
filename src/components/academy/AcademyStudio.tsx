@@ -190,7 +190,11 @@ export function AcademyStudio() {
     };
     handleResize();
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      delete document.documentElement.dataset.layout;
+      delete document.documentElement.dataset.theme;
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -366,7 +370,7 @@ export function AcademyStudio() {
           <span className="brand__name">Security <span>Design</span></span>
         </Link>
 
-        <nav className="nav">
+        <nav className="nav" aria-label="Academy navigation">
           <button
             className={`nav__item ${activeTab === "interactive" ? "btn-pop is-active" : ""}`}
             type="button"

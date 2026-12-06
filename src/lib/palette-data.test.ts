@@ -10,11 +10,11 @@ test("palette findings keep the lab scenario list intact", () => {
   );
   assert.deepEqual(
     paletteFindings.map((item) => item.cvss),
-    ["8.1", "7.5", "7.5", "8.6", "7.3"],
+    ["7.1", "7.7", "7.7", "8.2", "6.1"],
   );
+  assert.deepEqual(paletteFindings.map((item) => item.severity), ["High", "High", "High", "High", "Medium"]);
   for (const row of paletteFindings) {
     assert.equal(row.href, "/work/llm-agent-security-lab");
-    assert.equal(row.severity, "High");
     assert.ok(row.title.length > 0);
   }
 });

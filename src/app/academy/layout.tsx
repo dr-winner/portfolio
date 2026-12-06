@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./academy-theme.css";
+import "./academy-editorial.css";
 
 export const metadata: Metadata = {
   title: "Security Design · Interactive System Security & AI Architecture",
@@ -12,15 +13,15 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
   return (
     <div
       style={{
-        backgroundColor: "#f5efe6",
-        color: "#26201b",
+        backgroundColor: "var(--paper)",
+        color: "var(--ink)",
         colorScheme: "light",
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        minHeight: "100dvh",
         overflow: "hidden",
         isolation: "isolate",
       }}
-      className="antialiased selection:bg-[#c5e8b7] selection:text-[#1b4332]"
+      className="academy-shell antialiased"
     >
       {children}
     </div>

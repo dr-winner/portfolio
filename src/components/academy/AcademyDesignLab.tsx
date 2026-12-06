@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 interface ThreatScenario {
   id: string;
@@ -68,6 +69,13 @@ export function AcademyDesignLab({ onReturnToStudio }: { onReturnToStudio: () =>
 
   return (
     <div className="max-w-4xl mx-auto w-full py-4 space-y-6">
+      <aside className="scale-card">
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#245d45]">New design exercise</p>
+        <h2 className="mt-1 font-bold">The Resilient Clinic</h2>
+        <p className="my-2 text-sm">A fictional Accra clinic goes offline. Decide what can still work and what must wait for fresh authorization.</p>
+        <Link href="/academy/resilient-clinic" className="text-sm font-semibold text-[#245d45] underline underline-offset-4">Open the clinic exercise →</Link>
+      </aside>
+
       <div className="scale-card">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#26201b]/10 pb-4 mb-6 gap-3">

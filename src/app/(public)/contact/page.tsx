@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyEmail } from "@/components/site/CopyEmail";
 import { Reveal } from "@/components/motion/Reveal";
-import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { LinkCard } from "@/components/site/LinkCard";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { cvHref, mailto, site } from "@/content/site";
@@ -35,12 +34,7 @@ export default function ContactPage() {
           <Reveal y={8}>
             <SectionLabel title="Contact" />
           </Reveal>
-          <SplitHeadline
-            as="h1"
-            lines={["Let us talk about", "the work."]}
-            delay={60}
-            className="mt-7 text-[clamp(40px,7.4vw,82px)] font-medium leading-[0.96] tracking-[-0.045em]"
-          />
+          <h1 className="editorial-heading">Let’s talk about the work.</h1>
           <Reveal delay={220} y={10}>
             <p className="mt-6 max-w-[54ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
               I&apos;m open to application security and product security roles in Ghana, across Africa and with remote

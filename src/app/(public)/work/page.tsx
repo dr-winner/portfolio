@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
-import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { WorkIndex } from "@/components/site/WorkIndex";
 import { work } from "@/content/work";
@@ -26,12 +25,7 @@ export default function WorkPage() {
           <Reveal y={8}>
             <SectionLabel title="Work index" />
           </Reveal>
-          <SplitHeadline
-            as="h1"
-            lines={["Case studies,", "labs and builds."]}
-            delay={60}
-            className="mt-7 text-[clamp(40px,7.2vw,82px)] font-medium leading-[0.96] tracking-[-0.045em]"
-          />
+          <h1 className="editorial-heading">Case studies, labs and builds.</h1>
           <Reveal delay={220} y={10}>
             <p className="mt-6 max-w-[54ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
               Each case study says where the work happened and what I was allowed to test. Training labs are marked as
