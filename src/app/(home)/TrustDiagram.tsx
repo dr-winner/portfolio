@@ -1,16 +1,54 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const stages = [
-  { key: "request", label: "Request" },
-  { key: "policy", label: "Policy" },
-  { key: "evidence", label: "Evidence" },
+  { key: "request", label: "Request", result: "Request proposed" },
+  { key: "policy", label: "Policy", result: "Refund blocked" },
+  { key: "evidence", label: "Evidence", result: "Denial logged" },
 ] as const;
 
 export function TrustDiagram() {
   const [stage, setStage] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [runs, setRuns] = useState(0);
+  const [announcement, setAnnouncement] = useState("");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const policy = window.setTimeout(() => {
+      setStage(1);
+      setAnnouncement("Step two: the policy gate blocks the refund.");
+    }, 1600);
+    const evidence = window.setTimeout(() => {
+      setStage(2);
+      setAnnouncement("Step three: the audit log records the denial. No refund ran.");
+      setPlaying(false);
+    }, 3400);
+    return () => {
+      window.clearTimeout(policy);
+      window.clearTimeout(evidence);
+    };
+  }, [playing]);
+
+  function toggleDemo() {
+    if (playing) {
+      setPlaying(false);
+      setAnnouncement("Demo stopped. Choose a stage or restart the demo.");
+      return;
+    }
+    setRuns((count) => count + 1);
+    setStage(0);
+    setAnnouncement("Step one: the AI agent proposes a refund.");
+    setPlaying(true);
+  }
+
+  function selectStage(index: number) {
+    setPlaying(false);
+    setAnnouncement("");
+    setStage(index);
+  }
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     const count = stages.length;
@@ -32,7 +70,7 @@ export function TrustDiagram() {
         return;
     }
     event.preventDefault();
-    setStage(next);
+    selectStage(next);
     tabs.current[next]?.focus();
   }
 
@@ -40,11 +78,20 @@ export function TrustDiagram() {
     <div
       className="console"
       data-stage={stage}
+      role="region"
       aria-label="Interactive trust-boundary diagram"
     >
       <div className="console-bar">
-        <span className="mono">Field note / AI agent security</span>
-        <span className="mono signal">Simulation</span>
+        <div className="trace-heading">
+          <span className="mono signal">Simulation</span>
+          <strong>AI agent security</strong>
+        </div>
+        <button className="trace-run" type="button" onClick={toggleDemo}>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d={playing ? "M4 4h8v8H4z" : "M5 3l8 5-8 5z"} fill="currentColor" />
+          </svg>
+          {playing ? "Stop demo" : runs ? "Replay demo" : "Run demo"}
+        </button>
       </div>
       <figure className="blueprint">
         <svg viewBox="0 0 560 304" aria-hidden="true" focusable="false">
@@ -65,12 +112,13 @@ export function TrustDiagram() {
             <rect x="191" y="73" width="178" height="167" rx="13" fill="#192855" fillOpacity=".58"
               stroke="#829bff" strokeOpacity=".85" strokeDasharray="5 5" />
             <path d="M222 73h116" stroke="#192855" strokeWidth="15" />
+            <rect className="trace-boundary" x="191" y="73" width="178" height="167" rx="13" pathLength="1" />
             <text x="280" y="78" textAnchor="middle" fill="#bdcdff" fontSize="12" letterSpacing=".8">
               TRUST BOUNDARY
             </text>
             <g fill="none" stroke="#b0c1ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M164 158h47m-7-6 7 6-7 6" />
-              <path d="M349 158h47m-7-6 7 6-7 6" />
+              <path d="M349 158h47m-7-6 7 6-7 6" strokeDasharray="3 4" />
             </g>
           </g>
           {[
@@ -85,14 +133,31 @@ export function TrustDiagram() {
               <text y="35" textAnchor="middle" fill="#c6d3fb" fontSize="13">{detail}</text>
             </g>
           ))}
+          <g className="trace-event" key={`${stage}-${runs}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {stage === 0 && <path className="trace-packet" d="M54 220h84" pathLength="1" />}
+            {stage === 1 && (
+              <>
+                <path className="trace-packet" d="M170 158h36" pathLength="1" />
+                <path className="trace-stop" d="M207 148v20" />
+                <path className="trace-stop" d="M258 222h44" />
+              </>
+            )}
+            {stage === 2 && <path className="trace-packet" d="M354 158h38m-6-5 6 5-6 5" pathLength="1" />}
+          </g>
         </svg>
         <figcaption className="mono chart-caption">
-          Follow the security decision
+          {stages[stage].result}
         </figcaption>
         <span id="step-count" className="mono chart-count">
           {String(stage + 1).padStart(2, "0")} / 03
         </span>
       </figure>
+      <div className="trace-progress" aria-hidden="true">
+        {stages.map(({ key }, index) => (
+          <span key={key} data-reached={index <= stage} />
+        ))}
+      </div>
+      <p className="sr-only" role="status">{announcement}</p>
       <div className="tabs" role="tablist" aria-label="Trust stages">
         {stages.map(({ key, label }, index) => (
           <button
@@ -107,7 +172,7 @@ export function TrustDiagram() {
             ref={(element) => {
               tabs.current[index] = element;
             }}
-            onClick={() => setStage(index)}
+            onClick={() => selectStage(index)}
             onKeyDown={(event) => moveTab(event, index)}
           >
             {String(index + 1).padStart(2, "0")} {label}
@@ -138,8 +203,8 @@ export function TrustDiagram() {
       >
         <h2>The server makes the decision.</h2>
         <p>
-          It checks the caller’s current role, account scope, and approval. In
-          this example, the caller is not allowed to issue a refund.
+          It checks the caller’s role, account scope, and approval. The policy
+          blocks this request before any refund runs.
         </p>
       </div>
       <div
@@ -152,9 +217,8 @@ export function TrustDiagram() {
       >
         <h2>The record shows what happened.</h2>
         <p>
-          The synthetic decision log shows the request was denied and no refund
-          ran. A separate allowed case checks that the policy still permits
-          legitimate work.
+          The audit log records the denial. Only the decision reaches the log;
+          no refund is issued.
         </p>
       </div>
       <noscript>
