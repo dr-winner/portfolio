@@ -78,6 +78,7 @@ export function TrustDiagram() {
     <div
       className="console"
       data-stage={stage}
+      data-played={runs > 0}
       role="region"
       aria-label="Interactive trust-boundary diagram"
     >
@@ -90,7 +91,7 @@ export function TrustDiagram() {
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
             <path d={playing ? "M4 4h8v8H4z" : "M5 3l8 5-8 5z"} fill="currentColor" />
           </svg>
-          {playing ? "Stop demo" : runs ? "Replay demo" : "Run demo"}
+          {playing ? "Stop demo" : runs ? "Replay demo" : "Play demo"}
         </button>
       </div>
       <figure className="blueprint">
