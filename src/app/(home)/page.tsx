@@ -1,20 +1,17 @@
-import {
-  EditorialHeader,
-  EditorialFooter,
-} from "@/components/site/EditorialNavigation";
+import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
 import type { Viewport } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
-import { mailto } from "@/content/site";
+import { redirect } from "next/navigation";
+import { cvDownloadName, cvHref, mailto } from "@/content/site";
 import {
   personSchema,
   profilePageSchema,
   webSiteSchema,
 } from "@/lib/structured-data";
-import { ReleaseRoom } from "./ReleaseRoom";
+import { TrustDiagram } from "./TrustDiagram";
 import { LegacyHomeLinks } from "./LegacyHomeLinks";
 import "./premium-home.css";
-import "./release-room.css";
 
 export const viewport: Viewport = {
   themeColor: "#f6f5f0",
@@ -24,7 +21,16 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ verdict?: string | string[] }>;
+}) {
+  const { verdict } = await searchParams;
+  if (verdict === "hold" || verdict === "draft" || verdict === "full") {
+    redirect(`/release-room?verdict=${verdict}#release-room`);
+  }
+
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const schemas = [personSchema(), webSiteSchema(), profilePageSchema()];
   return (
@@ -46,7 +52,47 @@ export default async function HomePage() {
       </a>
       <EditorialHeader home />
       <main id="main" tabIndex={-1}>
-        <ReleaseRoom />
+        <section className="wrap hero" aria-labelledby="hero-title">
+          <div>
+            <p className="mono eyebrow">Richard Winner Duvor · Accra, Ghana</p>
+            <h1 id="hero-title">
+              Security,<em>by design.</em>
+            </h1>
+            <p className="hero-copy">
+              I review how web apps, APIs, and AI agents handle trust, then turn
+              what I find into fixes engineers can ship.
+            </p>
+            <div className="actions">
+              <a className="primary" href="#work">
+                Explore selected work{" "}
+                <span aria-hidden="true">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className="button-icon"
+                  >
+                    <path
+                      d="M3 3l10 10M13 5v8H5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+              <a className="plain" href={cvHref} download={cvDownloadName}>
+                View résumé
+              </a>
+            </div>
+            <p className="hero-note mono">
+              AppSec / Product security / AI security
+            </p>
+          </div>
+          <TrustDiagram />
+        </section>
         <section className="wrap proof" aria-label="Portfolio proof points">
           <div>
             <strong>05</strong>
@@ -97,8 +143,8 @@ export default async function HomePage() {
                 <Link href="/work/llm-agent-security-lab">
                   Read the case study
                 </Link>
-                <Link className="related-link" href="/merge-room">
-                  Try the Merge Room
+                <Link className="related-link" href="/release-room">
+                  Try The 17:42 Release
                 </Link>
               </div>
             </details>
