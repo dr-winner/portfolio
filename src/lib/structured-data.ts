@@ -24,7 +24,7 @@ export function personSchema() {
     additionalName: "Winner",
     familyName: "Duvor",
     description:
-      "Application security: web, API and AI/LLM app security. Based in Accra, Ghana.",
+      "Application security: web, API and AI/LLM app security.",
     url: BASE_URL,
     image: {
       "@type": "ImageObject",
@@ -33,12 +33,6 @@ export function personSchema() {
       width: 512,
       height: 512,
       caption: profile.name,
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Accra",
-      addressCountry: "GH",
-      addressRegion: "Greater Accra",
     },
     email: `mailto:${profile.email}`,
     alumniOf: {
@@ -84,7 +78,7 @@ export function webSiteSchema() {
     url: BASE_URL,
     name: `${profile.name} | ${profile.headline}`,
     description:
-      "Application security in Accra, Ghana. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
+      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
     inLanguage: "en-GH",
     author: { "@id": `${BASE_URL}/#person` },
     publisher: { "@id": `${BASE_URL}/#person` },
@@ -102,7 +96,7 @@ export function profilePageSchema() {
     url: BASE_URL,
     name: `${profile.name} | ${profile.headline}`,
     description:
-      "Application security in Accra, Ghana. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
+      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
     inLanguage: "en-GH",
     isPartOf: { "@id": `${BASE_URL}/#website` },
     about: { "@id": `${BASE_URL}/#person` },

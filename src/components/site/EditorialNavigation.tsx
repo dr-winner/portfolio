@@ -24,7 +24,7 @@ export function EditorialFooter() {
   return (
     <footer className="editorial-footer">
       <div className="editorial-container editorial-foot">
-        <p>Richard Winner Duvor / Accra, Ghana</p>
+        <p>Richard Winner Duvor</p>
         <div className="editorial-foot-links">
           <a href={site.links.github}>GitHub</a>
           <a href={site.links.linkedin}>LinkedIn</a>

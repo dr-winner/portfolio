@@ -116,7 +116,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         {
           id: "egg-who",
           group: "Result",
-          label: "drWinner. Application Security. Accra, Ghana.",
+          label: "drWinner. Application Security.",
           kind: "action",
           run: () => undefined,
         },

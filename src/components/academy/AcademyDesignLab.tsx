@@ -72,7 +72,7 @@ export function AcademyDesignLab({ onReturnToStudio }: { onReturnToStudio: () =>
       <aside className="scale-card">
         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#245d45]">New design exercise</p>
         <h2 className="mt-1 font-bold">The Resilient Clinic</h2>
-        <p className="my-2 text-sm">A fictional Accra clinic goes offline. Decide what can still work and what must wait for fresh authorization.</p>
+        <p className="my-2 text-sm">A fictional clinic goes offline. Decide what can still work and what must wait for fresh authorization.</p>
         <Link href="/academy/resilient-clinic" className="text-sm font-semibold text-[#245d45] underline underline-offset-4">Open the clinic exercise →</Link>
       </aside>
 

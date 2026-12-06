@@ -48,7 +48,7 @@ export function ResilientClinic() {
       <header>
         <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#213fdd]">Academy / Design exercise</p>
         <h1 id="clinic-title" className="my-3 text-[clamp(2.5rem,7vw,5rem)] font-bold leading-none tracking-[-0.075em]">The Resilient Clinic</h1>
-        <p className="max-w-[62ch] leading-relaxed">It’s Monday morning at a fictional clinic in Accra. The internet drops halfway through check-in. A receptionist has moved to a different team, and the appointment assistant is asking to open a record. What should keep working?</p>
+        <p className="max-w-[62ch] leading-relaxed">It’s Monday morning at a fictional clinic. The internet drops halfway through check-in. A receptionist has moved to a different team, and the appointment assistant is asking to open a record. What should keep working?</p>
       </header>
 
       <div className="space-y-5">

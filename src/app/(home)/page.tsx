@@ -3,7 +3,7 @@ import type { Viewport } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { cvDownloadName, cvHref, mailto } from "@/content/site";
+import { cvDownloadName, cvHref, mailto, site } from "@/content/site";
 import {
   personSchema,
   profilePageSchema,
@@ -54,7 +54,16 @@ export default async function HomePage({
       <main id="main" tabIndex={-1}>
         <section className="wrap hero" aria-labelledby="hero-title">
           <div>
-            <p className="mono eyebrow">Richard Winner Duvor · Accra, Ghana</p>
+            <div className="mb-6 border-l-2 border-[var(--blue)] pl-3 sm:mb-8 sm:pl-4">
+              <p className="flex flex-col gap-1">
+                <span className="text-[clamp(1.25rem,2.6vw,1.9rem)] font-bold leading-[1.12] tracking-[-0.04em] text-[var(--ink)]">
+                  {site.name}
+                </span>
+                <span className="text-[clamp(.82rem,1.6vw,1rem)] font-semibold leading-snug text-[var(--blue)]">
+                  AppSec · AI/LLM Security · Web Pentester · Bug Hunter
+                </span>
+              </p>
+            </div>
             <h1 id="hero-title">
               Security,<em>by design.</em>
             </h1>
@@ -229,8 +238,8 @@ export default async function HomePage({
                 about how a finding gets fixed just as much as how it was found.
               </p>
               <p>
-                Based in Accra. Open to application security and product
-                security work in Ghana and with remote teams.
+                Open to application security and product security work,
+                including with remote teams.
               </p>
               <p>
                 <Link className="plain" href="/about">

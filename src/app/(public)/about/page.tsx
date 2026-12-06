@@ -11,7 +11,7 @@ import { skills } from "@/content/skills";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Richard Winner Duvor works on application security in Accra, Ghana. Experience, certifications and skills.",
+  description: "Richard Winner Duvor works on application security. Experience, certifications and skills.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <h1 className="editorial-heading">Richard Winner Duvor.</h1>
           <Reveal delay={200} y={10}>
             <p className="mt-5 text-[length:var(--step-1)] leading-[var(--leading-snug)] text-[var(--fg)]">
-              {profile.headline} and penetration testing in {profile.location}.
+              {profile.headline} and penetration testing.
             </p>
           </Reveal>
           <Reveal delay={260} y={12}>
@@ -61,9 +61,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <div className="mt-5 border-t border-[var(--line)] pt-4">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Location</p>
-              <p className="mt-1.5 text-[13.5px] text-[var(--fg-muted)]">{profile.location}, GMT</p>
-              <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Working style</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Working style</p>
               <p className="mt-1.5 text-[13.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
                 Scope first, evidence second, a fix the team can ship.
               </p>

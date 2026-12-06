@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "Application security in Accra, Ghana. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+    "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
 
   authors: [{ name: profile.name }],
   creator: profile.name,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     url,
     title: `${profile.name} | ${profile.headline}`,
     description:
-      "Application security in Accra, Ghana. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
     siteName: profile.name,
     locale: "en_GH",
     images: [
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${profile.name} | ${profile.headline}`,
     description:
-      "Application security in Accra, Ghana. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
     creator: `@${xHandle}`,
     images: [ogImage],
   },

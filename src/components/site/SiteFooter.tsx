@@ -88,11 +88,6 @@ export function SiteFooter() {
                   Security notes
                 </Link>
               </li>
-              <li>
-                <span className="inline-flex min-h-[36px] items-center font-mono text-[11px] text-[var(--fg-subtle)]">
-                  {site.location} · GMT
-                </span>
-              </li>
             </ul>
           </div>
         </div>
@@ -102,7 +97,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} drWinner
           </p>
           <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">
-            Built and secured <span className="text-[var(--signal)]">·</span> {site.location}
+            Built and secured
           </p>
         </div>
       </div>
