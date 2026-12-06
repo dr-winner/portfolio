@@ -111,8 +111,8 @@ export function TrustDiagram() {
             </text>
             <rect x="191" y="73" width="178" height="167" rx="13" fill="#192855" fillOpacity=".58"
               stroke="#829bff" strokeOpacity=".85" strokeDasharray="5 5" />
-            <path d="M222 73h116" stroke="#192855" strokeWidth="15" />
             <rect className="trace-boundary" x="191" y="73" width="178" height="167" rx="13" pathLength="1" />
+            <path d="M213 73h134" stroke="#192855" strokeWidth="16" />
             <text x="280" y="78" textAnchor="middle" fill="#bdcdff" fontSize="12" letterSpacing=".8">
               TRUST BOUNDARY
             </text>
@@ -123,8 +123,8 @@ export function TrustDiagram() {
           </g>
           {[
             { label: "AI agent", detail: "Refund request", x: 96, icon: "M-13-9h26v16H0l-7 5V7h-6z M-7-3h14M-7 2h9" },
-            { label: "Policy gate", detail: "Access denied", x: 280, icon: "M0-14 12-9v9c0 7-5 11-12 14C-7 11-12 7-12 0v-9z M-4-2l8 8m0-8-8 8" },
-            { label: "Audit log", detail: "Decision recorded", x: 464, icon: "M-9-14H3l6 6v22H-9z M3-14v6h6M-4-1h8m-8 6h8" },
+            { label: "Policy gate", detail: stage >= 1 ? "Access denied" : "Awaiting request", x: 280, icon: "M0-14 12-9v9c0 7-5 11-12 14C-7 11-12 7-12 0v-9z M-4-2l8 8m0-8-8 8" },
+            { label: "Audit log", detail: stage === 2 ? "Denial recorded" : "Awaiting decision", x: 464, icon: "M-9-14H3l6 6v22H-9z M3-14v6h6M-4-1h8m-8 6h8" },
           ].map(({ label, detail, x, icon }, index) => (
             <g key={label} transform={`translate(${x} 158)`} className="trust-node" data-active={stage === index}>
               <rect className="trust-node-card" x="-72" y="-52" width="144" height="104" rx="8" fill="url(#trust-card)" />
