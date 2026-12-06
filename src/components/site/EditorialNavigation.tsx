@@ -5,8 +5,8 @@ export function EditorialHeader({ home = false }: { home?: boolean }) {
   return (
     <header className="editorial-header">
       <div className="editorial-container editorial-nav">
-        <Link className="editorial-wordmark" href="/" aria-label="Richard Winner Duvor, home">
-          <span aria-hidden="true">RW</span> Richard Duvor
+        <Link className="editorial-wordmark" href="/" aria-label="drWinner, Richard Winner Duvor’s homepage">
+          <span aria-hidden="true">RW</span> drWinner
         </Link>
         <nav aria-label="Main navigation">
           <Link href={home ? "#work" : "/work"}>Work</Link>
