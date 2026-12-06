@@ -53,20 +53,17 @@ export default async function HomePage({
       <EditorialHeader home />
       <main id="main" tabIndex={-1}>
         <section className="wrap hero" aria-labelledby="hero-title">
-          <div>
-            <div className="mb-6 border-l-2 border-[var(--blue)] pl-3 sm:mb-8 sm:pl-4">
-              <p className="flex flex-col gap-1">
-                <span className="text-[clamp(1.25rem,2.6vw,1.9rem)] font-bold leading-[1.12] tracking-[-0.04em] text-[var(--ink)]">
-                  {site.name}
-                </span>
-                <span className="text-[clamp(.82rem,1.6vw,1rem)] font-semibold leading-snug text-[var(--blue)]">
-                  AppSec · AI/LLM Security · Web Pentester · Bug Hunter
-                </span>
-              </p>
-            </div>
-            <h1 id="hero-title">
-              Security,<em>by design.</em>
-            </h1>
+          <div className="hero-intro">
+            <h1 id="hero-title">{site.name}</h1>
+            <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
+            <ul className="hero-focus" aria-label="Focus areas" role="list">
+              <li>Web &amp; API Pentesting</li>
+              <li>AI Agent Security</li>
+              <li>Bug Hunting</li>
+            </ul>
+            <p className="hero-tagline">
+              Security, <em>by design.</em>
+            </p>
             <p className="hero-copy">
               I review how web apps, APIs, and AI agents handle trust, then turn
               what I find into fixes engineers can ship.
@@ -92,13 +89,10 @@ export default async function HomePage({
                   </svg>
                 </span>
               </a>
-              <a className="plain" href={cvHref} download={cvDownloadName}>
-                View résumé
+              <a className="plain hero-cv" href={cvHref} download={cvDownloadName}>
+                Download CV
               </a>
             </div>
-            <p className="hero-note mono">
-              AppSec / Product security / AI security
-            </p>
           </div>
           <TrustDiagram />
         </section>
