@@ -52,50 +52,54 @@ export default async function HomePage({
       </a>
       <EditorialHeader home />
       <main id="main" tabIndex={-1}>
-        <section className="wrap hero" aria-labelledby="hero-title">
-          <div className="hero-intro">
-            <h1 id="hero-title">{site.name}</h1>
-            <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
-            <ul className="hero-focus" aria-label="Focus areas" role="list">
-              <li>Web &amp; API Pentesting</li>
-              <li>AI Agent Security</li>
-              <li>Bug Hunting</li>
-            </ul>
-            <p className="hero-tagline">
-              Security, <em>by design.</em>
-            </p>
-            <p className="hero-copy">
-              I review how web apps, APIs, and AI agents handle trust, then turn
-              what I find into fixes engineers can ship.
-            </p>
-            <div className="actions">
-              <a className="primary" href="#work">
-                Explore selected work{" "}
-                <span aria-hidden="true">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="button-icon"
-                  >
-                    <path
-                      d="M3 3l10 10M13 5v8H5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-              </a>
-              <a className="plain hero-cv" href={cvHref} download={cvDownloadName}>
-                Download CV
-              </a>
+        <div className="hero-surface">
+          <section className="wrap hero" aria-labelledby="hero-title">
+            <div className="hero-intro">
+              <h1 id="hero-title">{site.name}</h1>
+              <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
+              <ul className="hero-focus" aria-label="Focus areas" role="list">
+                <li>Web &amp; API Pentesting</li>
+                <li>AI Agent Security</li>
+                <li>Bug Hunting</li>
+              </ul>
+              <p className="hero-tagline">
+                Security, <em>by design.</em>
+              </p>
+              <p className="hero-copy">
+                I review how web apps, APIs, and AI agents handle trust, then turn
+                what I find into fixes engineers can ship.
+              </p>
+              <div className="actions">
+                <a className="primary" href="#work">
+                  Explore selected work{" "}
+                  <span aria-hidden="true">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="button-icon"
+                    >
+                      <path
+                        d="M3 3l10 10M13 5v8H5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </a>
+                <a className="plain hero-cv" href={cvHref} download={cvDownloadName}>
+                  Download CV
+                </a>
+              </div>
             </div>
-          </div>
-          <TrustDiagram />
-        </section>
+            <div className="hero-demo">
+              <TrustDiagram />
+            </div>
+          </section>
+        </div>
         <section className="wrap proof" aria-label="Portfolio proof points">
           <div>
             <strong>05</strong>
@@ -245,35 +249,37 @@ export default async function HomePage({
         </section>
         <section
           id="contact"
-          className="wrap section contact"
+          className="section contact-surface"
           aria-labelledby="contact-title"
         >
-          <div>
-            <p className="mono section-kicker">03 / Contact</p>
-            <h2 id="contact-title" className="heading">
-              <a href={mailto}>Let’s talk.</a>
-            </h2>
+          <div className="wrap contact">
+            <div>
+              <p className="mono section-kicker">03 / Contact</p>
+              <h2 id="contact-title" className="heading">
+                <a href={mailto}>Let’s talk.</a>
+              </h2>
+            </div>
+            <a className="primary" href={mailto}>
+              Email Richard{" "}
+              <span aria-hidden="true">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="button-icon"
+                >
+                  <path
+                    d="M3 13 13 3M5 3h8v8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
           </div>
-          <a className="primary" href={mailto}>
-            Email Richard{" "}
-            <span aria-hidden="true">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="button-icon"
-              >
-                <path
-                  d="M3 13 13 3M5 3h8v8"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </a>
         </section>
       </main>
       <EditorialFooter />

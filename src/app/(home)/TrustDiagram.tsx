@@ -10,42 +10,78 @@ const stages = [
 
 export function TrustDiagram() {
   const [stage, setStage] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [mode, setMode] = useState<"auto" | "manual" | "paused">("auto");
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [runs, setRuns] = useState(0);
   const [announcement, setAnnouncement] = useState("");
+  const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const playing = inView && pageVisible &&
+    (mode === "manual" || (mode === "auto" && !reducedMotion));
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function syncMotion() { setReducedMotion(motion.matches); }
+    function syncVisibility() { setPageVisible(document.visibilityState === "visible"); }
+    syncMotion();
+    syncVisibility();
+    motion.addEventListener("change", syncMotion);
+    document.addEventListener("visibilitychange", syncVisibility);
+
+    const element = root.current;
+    const observer = typeof IntersectionObserver !== "undefined" && element
+      ? new IntersectionObserver(([entry]) => {
+          setInView(entry.isIntersecting && entry.intersectionRatio >= 0.3);
+        }, { threshold: 0.3 })
+      : null;
+    if (observer && element) observer.observe(element);
+    else setInView(true);
+
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", syncMotion);
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
-    const policy = window.setTimeout(() => {
-      setStage(1);
-      setAnnouncement("Step two: the policy gate blocks the refund.");
-    }, 1600);
-    const evidence = window.setTimeout(() => {
-      setStage(2);
-      setAnnouncement("Step three: the audit log records the denial. No refund ran.");
-      setPlaying(false);
-    }, 3400);
-    return () => {
-      window.clearTimeout(policy);
-      window.clearTimeout(evidence);
-    };
-  }, [playing]);
+    const timer = window.setTimeout(() => {
+      if (stage === 2 && mode === "manual") {
+        setMode("paused");
+        return;
+      }
+      const next = (stage + 1) % stages.length;
+      setStage(next);
+      if (mode === "manual") {
+        setAnnouncement(next === 1
+          ? "Step two: the policy gate blocks the refund."
+          : "Step three: the audit log records the denial. No refund ran.");
+      }
+    }, [2300, 2400, 3200][stage]);
+    return () => window.clearTimeout(timer);
+  }, [mode, playing, stage]);
 
   function toggleDemo() {
-    if (playing) {
-      setPlaying(false);
-      setAnnouncement("Demo stopped. Choose a stage or restart the demo.");
+    if (playing || mode === "manual") {
+      setMode("paused");
+      setAnnouncement("Demo paused. Choose a stage or play it again.");
       return;
     }
     setRuns((count) => count + 1);
     setStage(0);
     setAnnouncement("Step one: the AI agent proposes a refund.");
-    setPlaying(true);
+    setMode("manual");
+  }
+
+  function pauseOnStageFocus() {
+    if (mode === "auto") setMode("paused");
   }
 
   function selectStage(index: number) {
-    setPlaying(false);
+    setMode("paused");
     setAnnouncement("");
     setStage(index);
   }
@@ -78,6 +114,8 @@ export function TrustDiagram() {
     <div
       className="console"
       data-stage={stage}
+      ref={root}
+      data-playing={playing}
       role="region"
       aria-label="Interactive trust-boundary diagram"
     >
@@ -88,9 +126,9 @@ export function TrustDiagram() {
         </div>
         <button className="trace-run" type="button" onClick={toggleDemo}>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-            <path d={playing ? "M4 4h8v8H4z" : "M5 3l8 5-8 5z"} fill="currentColor" />
+            <path d={playing ? "M4 4h3v8H4zM9 4h3v8H9z" : "M5 3l8 5-8 5z"} fill="currentColor" />
           </svg>
-          {playing ? "Stop demo" : runs ? "Replay demo" : "Run demo"}
+          {playing ? "Pause demo" : stage === 2 ? "Replay demo" : "Play demo"}
         </button>
       </div>
       <figure className="blueprint">
@@ -172,6 +210,7 @@ export function TrustDiagram() {
             ref={(element) => {
               tabs.current[index] = element;
             }}
+            onFocus={pauseOnStageFocus}
             onClick={() => selectStage(index)}
             onKeyDown={(event) => moveTab(event, index)}
           >
@@ -182,6 +221,7 @@ export function TrustDiagram() {
       <div
         className="state"
         role="tabpanel"
+        onFocus={pauseOnStageFocus}
         tabIndex={0}
         id="stage-request"
         aria-labelledby="tab-request"
@@ -196,6 +236,7 @@ export function TrustDiagram() {
       <div
         className="state"
         role="tabpanel"
+        onFocus={pauseOnStageFocus}
         tabIndex={0}
         id="stage-policy"
         aria-labelledby="tab-policy"
@@ -210,6 +251,7 @@ export function TrustDiagram() {
       <div
         className="state"
         role="tabpanel"
+        onFocus={pauseOnStageFocus}
         tabIndex={0}
         id="stage-evidence"
         aria-labelledby="tab-evidence"
