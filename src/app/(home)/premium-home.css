@@ -627,6 +627,7 @@
   .premium-home *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -639,4 +640,192 @@
 }
 .premium-home .project-body .related-link {
   margin-inline-start: 16px;
+}
+
+/* Motion follows the content hierarchy and the simulated security decision. */
+.premium-home .hero {
+  position: relative;
+  isolation: isolate;
+}
+.premium-home .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -12px;
+  background: radial-gradient(ellipse at 83% 45%, #213fdd13, transparent 62%);
+  pointer-events: none;
+}
+.premium-home .hero-intro {
+  animation: portfolio-enter 480ms cubic-bezier(.18,.8,.22,1) both;
+}
+.premium-home .hero .console {
+  animation: portfolio-enter 580ms cubic-bezier(.18,.8,.22,1) both;
+}
+.premium-home .hero-focus li {
+  background: #ffffff72;
+}
+.premium-home .hero-focus li::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  vertical-align: 2px;
+}
+.premium-home .primary .button-icon {
+  transition: transform 190ms ease;
+}
+.premium-home .primary:is(:hover, :focus-visible) .button-icon {
+  transform: translate(3px, 3px);
+}
+.premium-home .console {
+  --stage-color: #c5ff55;
+  --stage-halo: #c5ff554d;
+  box-shadow: 0 0 0 4px #213fdd14, 0 26px 56px -27px #111b6a90;
+  border-radius: 13px;
+}
+.premium-home .console[data-stage="1"] {
+  --stage-color: #ffd072;
+  --stage-halo: #ffd07258;
+}
+.premium-home .console[data-stage="2"] {
+  --stage-color: #81ecff;
+  --stage-halo: #81ecff58;
+}
+.premium-home .trace-heading {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.premium-home .trace-heading strong {
+  color: #f5f7ff;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.premium-home .trace-run {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #9daeff;
+  border-radius: 6px;
+  background: #283c84;
+  color: #fff;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 650;
+  transition: background 180ms ease, color 180ms ease;
+}
+.premium-home .trace-run:is(:hover, :focus-visible) {
+  background: #dbe3ff;
+  color: #101332;
+}
+.premium-home .trace-run:focus-visible {
+  outline-offset: 3px;
+}
+.premium-home .trace-boundary {
+  fill: none;
+  opacity: 0;
+  stroke: var(--stage-color);
+  stroke-width: 2;
+  stroke-dasharray: .017 .01;
+  transition: opacity 200ms ease;
+}
+.premium-home .console[data-stage="1"] .trace-boundary {
+  opacity: .85;
+}
+.premium-home .trust-node[data-active="true"] .trust-node-card,
+.premium-home .trust-node[data-active="true"] .trust-node-icon {
+  stroke: var(--stage-color);
+  filter: drop-shadow(0 0 5px var(--stage-halo));
+}
+.premium-home .trace-event {
+  pointer-events: none;
+  stroke: var(--stage-color);
+  filter: drop-shadow(0 0 5px var(--stage-halo));
+}
+.premium-home .trace-packet {
+  stroke-width: 2.8;
+  stroke-dasharray: 1;
+  animation: portfolio-signal 620ms cubic-bezier(.3,.1,.2,1) both;
+}
+.premium-home .trace-stop {
+  stroke-width: 3;
+  animation: portfolio-stop 330ms ease 390ms both;
+}
+.premium-home .chart-caption {
+  color: var(--stage-color);
+  transition: color 200ms ease;
+}
+.premium-home .trace-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: #101332;
+}
+.premium-home .trace-progress span {
+  height: 3px;
+  background: #303c68;
+  overflow: hidden;
+}
+.premium-home .trace-progress span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--stage-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms ease, background 180ms ease;
+}
+.premium-home .trace-progress span[data-reached="true"]::before {
+  transform: scaleX(1);
+}
+.premium-home .tabs button[aria-selected="true"] {
+  box-shadow: none;
+}
+.premium-home .state:not([hidden]) {
+  animation: portfolio-enter 230ms ease both;
+}
+.premium-home .proof + #work {
+  padding-top: clamp(45px, 6vw, 86px);
+}
+.premium-home .project {
+  position: relative;
+  border-left: 2px solid transparent;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.premium-home .project:hover {
+  background: #213fdd06;
+}
+.premium-home .project[open] {
+  border-left-color: var(--blue);
+  background: linear-gradient(100deg, #213fdd0b, #ffffff45 78%);
+}
+.premium-home .project .plus {
+  transition: transform 200ms ease;
+}
+.premium-home .project[open] .project-body {
+  animation: portfolio-enter 240ms ease both;
+}
+@keyframes portfolio-enter {
+  from { opacity: .58; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portfolio-signal {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes portfolio-stop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-home .primary:is(:hover, :focus-visible) .button-icon {
+    transform: none;
+  }
 }
