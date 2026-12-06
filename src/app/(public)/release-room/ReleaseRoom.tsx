@@ -274,7 +274,7 @@ export function ReleaseRoom() {
         <div className="release-layout">
           <div className="release-lead">
             <p className="release-kicker">
-              Richard Winner Duvor / Accra, Ghana
+              Richard Winner Duvor
             </p>
             <h1 id="release-title">
               The 17:42 <em>release.</em>

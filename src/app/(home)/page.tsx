@@ -63,7 +63,6 @@ export default async function HomePage({
                   AppSec · AI/LLM Security · Web Pentester · Bug Hunter
                 </span>
               </p>
-              <p className="mono text-[var(--dim)]">{site.location}</p>
             </div>
             <h1 id="hero-title">
               Security,<em>by design.</em>
@@ -239,8 +238,8 @@ export default async function HomePage({
                 about how a finding gets fixed just as much as how it was found.
               </p>
               <p>
-                Based in Accra. Open to application security and product
-                security work in Ghana and with remote teams.
+                Open to application security and product security work,
+                including with remote teams.
               </p>
               <p>
                 <Link className="plain" href="/about">

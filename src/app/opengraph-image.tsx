@@ -57,9 +57,6 @@ export default async function Image() {
               <div key={role}>{role}</div>
             ))}
           </div>
-          <div style={{ fontSize: 28, color: "#50525d", maxWidth: 900 }}>
-            {profile.location}
-          </div>
         </div>
 
         <div
@@ -73,8 +70,6 @@ export default async function Image() {
           }}
         >
           <div>duvorrichardwinner.me</div>
-          <div>•</div>
-          <div>{profile.location}</div>
         </div>
       </div>
     ),

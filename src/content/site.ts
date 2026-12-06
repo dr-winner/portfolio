@@ -4,9 +4,8 @@ export const site = {
   headline: "Application Security",
   headlineSub: "Web, API & AI/LLM App Security",
   shortTitle: "Richard · AppSec",
-  location: "Accra, Ghana",
   availability:
-    "Open to application security and product security roles in Ghana, across Africa and with remote teams.",
+    "Open to application security and product security roles, including remote work.",
   availabilityShort: "Open to AppSec and product security roles.",
   email: "duvorrichardwinner@gmail.com",
   emailSubject: "AppSec role",

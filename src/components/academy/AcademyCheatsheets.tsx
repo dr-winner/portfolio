@@ -109,7 +109,7 @@ const cheatsheetSections: CheatsheetSection[] = [
       },
       {
         rule: "Cross-Continent Packet Round Trip",
-        description: "Speed-of-light in fiber cable (Accra to London / US)",
+        description: "Speed-of-light in fiber cable",
         metric: "80 – 160 ms",
       },
     ],

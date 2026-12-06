@@ -259,9 +259,6 @@ export function SiteMenu({ onClose }: { onClose: () => void }) {
           </div>
         </div>
 
-        <p className="mt-auto pt-10 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--fg-subtle)]">
-          {site.location} <span aria-hidden>·</span> GMT
-        </p>
       </div>
     </div>
   );

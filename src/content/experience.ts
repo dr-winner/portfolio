@@ -34,7 +34,7 @@ export const experience: TimelineEntry[] = [
     group: "security",
     period: "Aug 2024 to Jan 2025",
     title: "Research Intern, LLM Operations",
-    org: "DataMaker, Adenta Accra",
+    org: "DataMaker",
     description:
       "Evaluated large language model outputs for quality, logical reasoning and failure cases, and flagged inconsistencies. Labeled and sanitized training datasets.",
     tags: ["LLM evaluation"],

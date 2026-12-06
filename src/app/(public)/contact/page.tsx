@@ -8,7 +8,7 @@ import { cvHref, mailto, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Open to application security and product security roles in Ghana, across Africa and with remote teams.",
+  description: "Open to application security and product security roles, including remote work.",
   alternates: { canonical: "/contact" },
 };
 
@@ -37,8 +37,8 @@ export default function ContactPage() {
           <h1 className="editorial-heading">Let’s talk about the work.</h1>
           <Reveal delay={220} y={10}>
             <p className="mt-6 max-w-[54ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-              I&apos;m open to application security and product security roles in Ghana, across Africa and with remote
-              teams. Email is the best way to reach me.
+              I&apos;m open to application security and product security roles, including remote work.
+              Email is the best way to reach me.
             </p>
           </Reveal>
 
@@ -53,9 +53,6 @@ export default function ContactPage() {
               </a>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--line)] pt-4">
                 <CopyEmail variant="icon" />
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">
-                  Accra, Ghana · GMT
-                </span>
               </div>
             </div>
           </Reveal>
@@ -103,13 +100,6 @@ export default function ContactPage() {
               {links.map((link) => (
                 <LinkCard key={link.label} href={link.href} label={link.label} handle={link.handle} />
               ))}
-            </div>
-            <div className="panel-quiet p-5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Based in</p>
-              <p className="mt-1.5 text-[13.5px] text-[var(--fg)]">Accra, Ghana</p>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--fg-muted)]">
-                GMT, working with teams across Africa and remote.
-              </p>
             </div>
           </aside>
         </Reveal>
