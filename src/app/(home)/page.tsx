@@ -60,7 +60,7 @@ export default async function HomePage({
                   {site.name}
                 </span>
                 <span className="text-[clamp(.82rem,1.6vw,1rem)] font-semibold leading-snug text-[var(--blue)]">
-                  Application Security Engineer
+                  AppSec · AI/LLM Security · Web Pentester · Bug Hunter
                 </span>
               </p>
               <p className="mono text-[var(--dim)]">{site.location}</p>
