@@ -43,125 +43,51 @@ export function TrustDiagram() {
       aria-label="Interactive trust-boundary diagram"
     >
       <div className="console-bar">
-        <span className="mono">Field note 01 / AI agents</span>
-        <span className="mono signal">Illustrative</span>
+        <span className="mono">Field note / AI agent security</span>
+        <span className="mono signal">Simulation</span>
       </div>
       <figure className="blueprint">
-        <svg viewBox="0 0 560 354" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 560 304" aria-hidden="true" focusable="false">
           <defs>
-            <pattern
-              id="grid"
-              width="26"
-              height="26"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M26 0H0v26"
-                fill="none"
-                stroke="#b6c4ff"
-                strokeOpacity=".17"
-              />
+            <pattern id="trust-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0v24" fill="none" stroke="#93a8ff" strokeOpacity=".15" />
             </pattern>
-            <radialGradient id="core">
-              <stop stopColor="#acc5ff" />
-              <stop offset=".28" stopColor="#6482ff" />
-              <stop offset="1" stopColor="#182475" />
-            </radialGradient>
-            <linearGradient id="wire">
-              <stop stopColor="#556add" />
-              <stop offset=".51" stopColor="#e3eaff" />
-              <stop offset="1" stopColor="#8295ee" />
+            <linearGradient id="trust-card" x2="0" y2="1">
+              <stop stopColor="#21366d" />
+              <stop offset="1" stopColor="#121d43" />
             </linearGradient>
           </defs>
-          <path d="M0 0h560v354H0z" fill="url(#grid)" />
-          <g stroke="#b6c4ff" strokeOpacity=".3">
-            <path d="M34 177h492M280 28v298" strokeDasharray="3 6" />
-            <path d="M34 36h17m-17 0v17m492-17h-17m17 0v17M34 318h17m-17 0v-17m492 17h-17m17 0v-17" />
-          </g>
-          <g fill="none" stroke="url(#wire)">
-            <circle
-              cx="280"
-              cy="177"
-              r="115"
-              strokeOpacity=".44"
-              strokeDasharray="1 5"
-            />
-            <circle cx="280" cy="177" r="91" strokeOpacity=".54" />
-            <circle
-              cx="280"
-              cy="177"
-              r="67"
-              fill="url(#core)"
-              strokeOpacity=".6"
-            />
-            <path d="M213 177h134m-67-67v134" opacity=".53" />
-            <g className="diagram-orbit">
-              <ellipse
-                cx="280"
-                cy="177"
-                rx="157"
-                ry="43"
-                transform="rotate(-22 280 177)"
-                strokeOpacity=".95"
-              />
-              <ellipse
-                cx="280"
-                cy="177"
-                rx="156"
-                ry="56"
-                transform="rotate(24 280 177)"
-                strokeOpacity=".58"
-              />
-              <ellipse
-                cx="280"
-                cy="177"
-                rx="129"
-                ry="39"
-                transform="rotate(63 280 177)"
-                strokeOpacity=".65"
-              />
+          <path d="M0 0h560v304H0z" fill="url(#trust-grid)" />
+          <g fontFamily="monospace">
+            <text x="24" y="34" fill="#d6e0ff" fontSize="13" letterSpacing="1.4">
+              REFUND AUTHORIZATION
+            </text>
+            <rect x="191" y="73" width="178" height="167" rx="13" fill="#192855" fillOpacity=".58"
+              stroke="#829bff" strokeOpacity=".85" strokeDasharray="5 5" />
+            <path d="M222 73h116" stroke="#192855" strokeWidth="15" />
+            <text x="280" y="78" textAnchor="middle" fill="#bdcdff" fontSize="12" letterSpacing=".8">
+              TRUST BOUNDARY
+            </text>
+            <g fill="none" stroke="#b0c1ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M164 158h47m-7-6 7 6-7 6" />
+              <path d="M349 158h47m-7-6 7 6-7 6" />
             </g>
-            <path
-              d="M145 118h-44l-28 26m340-26h42l26-27M413 235h43l26 26"
-              strokeOpacity=".74"
-            />
           </g>
-          <circle
-            cx="145"
-            cy="118"
-            r="6"
-            fill="#dce6ff"
-            className="diagram-node node-1"
-          />
-          <circle
-            cx="413"
-            cy="118"
-            r="6"
-            fill="#dce6ff"
-            className="diagram-node node-2"
-          />
-          <circle
-            cx="413"
-            cy="235"
-            r="6"
-            fill="#dce6ff"
-            className="diagram-node node-3"
-          />
-          <circle cx="280" cy="177" r="9" fill="#f4ffec" />
-          <g fill="#dce6ff" font-family="monospace" font-size="13">
-            <text x="58" y="164">
-              01
-            </text>
-            <text x="478" y="81">
-              02
-            </text>
-            <text x="478" y="285">
-              03
-            </text>
-          </g>
+          {[
+            { label: "AI agent", detail: "Refund request", x: 96, icon: "M-13-9h26v16H0l-7 5V7h-6z M-7-3h14M-7 2h9" },
+            { label: "Policy gate", detail: "Access denied", x: 280, icon: "M0-14 12-9v9c0 7-5 11-12 14C-7 11-12 7-12 0v-9z M-4-2l8 8m0-8-8 8" },
+            { label: "Audit log", detail: "Decision recorded", x: 464, icon: "M-9-14H3l6 6v22H-9z M3-14v6h6M-4-1h8m-8 6h8" },
+          ].map(({ label, detail, x, icon }, index) => (
+            <g key={label} transform={`translate(${x} 158)`} className="trust-node" data-active={stage === index}>
+              <rect className="trust-node-card" x="-72" y="-52" width="144" height="104" rx="8" fill="url(#trust-card)" />
+              <path className="trust-node-icon" d={icon} transform="translate(0 -24)" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              <text y="15" textAnchor="middle" fill="#f0f4ff" fontSize="17" fontWeight="650">{label}</text>
+              <text y="35" textAnchor="middle" fill="#c6d3fb" fontSize="13">{detail}</text>
+            </g>
+          ))}
         </svg>
         <figcaption className="mono chart-caption">
-          Explore the trust boundary
+          Follow the security decision
         </figcaption>
         <span id="step-count" className="mono chart-count">
           {String(stage + 1).padStart(2, "0")} / 03
