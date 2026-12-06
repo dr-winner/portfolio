@@ -289,29 +289,24 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.56;
+  aspect-ratio: 560 / 304;
   min-height: 180px;
 }
-.premium-home .diagram-orbit {
-  transform-origin: 280px 177px;
-  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+.premium-home .trust-node-card {
+  stroke: #687ebf;
+  transition: stroke 0.22s, fill 0.22s;
 }
-.premium-home .console[data-stage="1"] .diagram-orbit {
-  transform: rotate(24deg) scale(0.96);
+.premium-home .trust-node-icon {
+  stroke: #b6cbff;
+  transition: stroke 0.22s;
 }
-.premium-home .console[data-stage="2"] .diagram-orbit {
-  transform: rotate(-20deg) scale(0.89);
+.premium-home .trust-node[data-active="true"] .trust-node-card {
+  fill: #253977;
+  stroke: var(--accent);
+  stroke-width: 1.8;
 }
-.premium-home .diagram-node {
-  transition:
-    r 0.4s,
-    fill 0.25s;
-}
-.premium-home .console[data-stage="0"] .node-1,
-.premium-home .console[data-stage="1"] .node-2,
-.premium-home .console[data-stage="2"] .node-3 {
-  fill: var(--accent);
-  r: 9;
+.premium-home .trust-node[data-active="true"] .trust-node-icon {
+  stroke: var(--accent);
 }
 .premium-home .chart-caption {
   position: absolute;
@@ -618,6 +613,9 @@
   }
   .premium-home .console-bar {
     padding-inline: 12px;
+  }
+  .premium-home .console-bar .mono {
+    font-size: 0.61rem;
   }
   .premium-home .tabs button {
     padding-inline: 8px;
