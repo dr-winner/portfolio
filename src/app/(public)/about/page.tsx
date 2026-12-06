@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
-import { SplitHeadline } from "@/components/motion/SplitHeadline";
 import { CertificationCard } from "@/components/site/CertificationCard";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { experience } from "@/content/experience";
@@ -27,12 +26,7 @@ export default function AboutPage() {
           <Reveal y={8}>
             <SectionLabel title="About" />
           </Reveal>
-          <SplitHeadline
-            as="h1"
-            lines={["Richard Winner", "Duvor."]}
-            delay={60}
-            className="mt-7 text-[clamp(40px,7vw,78px)] font-medium leading-[0.96] tracking-[-0.045em]"
-          />
+          <h1 className="editorial-heading">Richard Winner Duvor.</h1>
           <Reveal delay={200} y={10}>
             <p className="mt-5 text-[length:var(--step-1)] leading-[var(--leading-snug)] text-[var(--fg)]">
               {profile.headline} and penetration testing in {profile.location}.

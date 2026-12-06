@@ -1,3 +1,5 @@
+import { labRatings } from "./cvss-v31.ts";
+
 export type PresetId = "sqli" | "idor" | "prompt";
 
 export type TraceLine = {
@@ -133,7 +135,7 @@ export function resultFor(preset: PresetId, raw: string): TraceResult {
     blockAt: 2,
     status: "HTTP/1.1 403 Forbidden",
     severity: "High",
-    cvss: 8.1,
+    cvss: labRatings[0].base,
     rule: "tool.issue_refund",
     detail: "issue_refund requires support_agent role and human confirmation token",
     href: "/work/llm-agent-security-lab",

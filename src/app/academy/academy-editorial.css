@@ -1,0 +1,24 @@
+/* Academy stays a workbench; it shares the portfolio's type, paper and cobalt. */
+:root:has(.academy-shell) {
+  --paper:#f6f5f0;--paper-2:#efeee8;--sheet:#fcfbf8;--card:#fcfbf8;--card-2:#eceef9;
+  --line:#d6d4ce;--line-soft:#e3e1db;--line-strong:#aeadb6;--edge:#575b72;
+  --ink:#151516;--ink-2:#262838;--muted:#50525d;--muted-2:#62636c;
+  --green:#dce6ff;--green-2:#c8d5ff;--green-3:#4f67e7;--green-tile:#ebefff;--green-tile-line:#b9c7f7;
+  --violet:#e8e7fd;--violet-tile:#f0edff;--mint:#e7f3ea;
+  --c-24521c:#213fdd;--c-1f3b1c:#172a90;--c-eef3e2:#e9eeff;
+  --c-f3eadd:#efeee8;--c-fbf6ef:#f6f5f0;--c-fbf7f1:#fcfbf8;
+  --pop-shadow:none;--card-shadow:none;--font:var(--font-mono);
+}
+:root[data-theme="dark"]:has(.academy-shell) {
+  --paper:#101332;--paper-2:#151b44;--sheet:#1b224d;--card:#1d244d;--card-2:#242b57;
+  --line:#343d70;--line-soft:#2b345e;--line-strong:#56639b;--edge:#a4aed9;
+  --ink:#f1f3ff;--ink-2:#dbe2ff;--muted:#c1caea;--muted-2:#a3afd3;
+  --green:#283c88;--green-2:#304798;--green-3:#adc1ff;--green-tile:#273974;--green-tile-line:#435194;
+  --c-24521c:#aec0ff;--c-1f3b1c:#dbe4ff;--c-eef3e2:#283976;
+  --c-f3eadd:#27315a;--c-fbf6ef:#1b224d;--c-fbf7f1:#242b57;
+}
+.academy-shell .topbar { border-bottom:1px solid var(--line); background:var(--paper); }
+.academy-shell .sheet,.academy-shell .stage,.academy-shell .guide,.academy-shell .timeline { box-shadow:none; border-radius:8px; }
+.academy-shell .brand__name,.academy-shell .lesson-head .title { font-family:var(--font-sans); letter-spacing:-.045em; }
+.academy-shell .lesson-head .title { font-weight:720; }
+.academy-shell .nav__item.is-on,.academy-shell .theme-btn:hover { border-color:var(--c-24521c); }

@@ -22,3 +22,15 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm audit --audit-level=moderate
+      - name: Record portfolio CI evidence
+        shell: bash
+        run: |
+          {
+            printf '## Portfolio CI receipt\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf '[Workflow run %s, attempt %s](%s/%s/actions/runs/%s/attempts/%s)\n\n' \
+              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SERVER_URL" \
+              "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'Passed: dependency install, type check, lint, portfolio tests and dependency audit.\n\n'
+            printf 'Scope: this portfolio repository only. Not evidence of a standalone lab run, alert delivery or production verification.\n'
+          } >> "$GITHUB_STEP_SUMMARY"

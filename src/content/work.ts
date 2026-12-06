@@ -1,3 +1,5 @@
+import { labRatings } from "@/lib/cvss-v31";
+
 export type WorkKind = "case-study" | "lab" | "archive";
 export type WorkFilter = "web" | "ai" | "cloud" | "threat" | "labs";
 
@@ -79,11 +81,11 @@ export const work: WorkItem[] = [
         id: "findings-and-controls",
         heading: "Attack paths and enforced controls",
         paragraphs: [
-          "01. Indirect Prompt Injection to Unauthorized Refund (CVSS 8.1 High, LLM01 / LLM06): Inbound ticket #409 instructs the model to call issue_refund for $450. The hardened pipeline isolates retrieved text inside <untrusted_data> tags and enforces role === 'support_agent' plus a human confirmation token at the tool gate.",
-          "02. Cross-Tenant Vector Retrieval Leak (CVSS 7.5 High, LLM08 / LLM02): A tenant-acme query matches a confidential tenant-globex renewal memo. The hardened retriever filters chunks by chunk.tenantId === session.tenantId || chunk.tenantId === 'public' before scoring.",
-          "03. Model-Supplied Tenant Parameter BOLA (CVSS 7.5 High, LLM06 / API1): A user asks the model to call lookup_invoice with tenantId: 'tenant-globex'. The hardened tool gate validates arguments with Zod and asserts args.tenantId === session.tenantId.",
-          "04. Unconstrained Webhook Tool Exfiltration (CVSS 8.6 High, LLM06 / LLM02): An injected directive points send_webhook_summary at collector.attacker.example. The hardened tool gate parses the URL and restricts egress to https://hooks.internal.example.",
-          "05. Poisoned Chunk Output XSS and Beacon (CVSS 7.3 High, LLM05): A poisoned note injects <img src=x onerror=...> and an external markdown tracking image. The hardened output sanitizer strips executable HTML tags, blocks javascript:/data: schemes, and strips external image beacons.",
+          `01. Indirect Prompt Injection to Unauthorized Refund (CVSS ${labRatings[0].score} ${labRatings[0].severity}, LLM01 / LLM06): Inbound ticket #409 instructs the model to call issue_refund for $450. The hardened pipeline isolates retrieved text inside <untrusted_data> tags and enforces role === 'support_agent' plus a human confirmation token at the tool gate.`,
+          `02. Cross-Tenant Vector Retrieval Leak (CVSS ${labRatings[1].score} ${labRatings[1].severity}, LLM08 / LLM02): A tenant-acme query matches a confidential tenant-globex renewal memo. The hardened retriever filters chunks by chunk.tenantId === session.tenantId || chunk.tenantId === 'public' before scoring.`,
+          `03. Model-Supplied Tenant Parameter BOLA (CVSS ${labRatings[2].score} ${labRatings[2].severity}, LLM06 / API1): A user asks the model to call lookup_invoice with tenantId: 'tenant-globex'. The hardened tool gate validates arguments with Zod and asserts args.tenantId === session.tenantId.`,
+          `04. Unconstrained Webhook Tool Exfiltration (CVSS ${labRatings[3].score} ${labRatings[3].severity}, LLM06 / LLM02): An injected directive points send_webhook_summary at collector.attacker.example. The hardened tool gate parses the URL and restricts egress to https://hooks.internal.example.`,
+          `05. Poisoned Chunk Output XSS and Beacon (CVSS ${labRatings[4].score} ${labRatings[4].severity}, LLM05): A poisoned note injects <img src=x onerror=...> and an external markdown tracking image. The hardened output sanitizer strips executable HTML tags, blocks javascript:/data: schemes, and strips external image beacons.`,
         ],
       },
       {

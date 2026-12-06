@@ -17,18 +17,18 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#07090C",
+          backgroundColor: "#f6f5f0",
           color: "#E8EDF2",
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, color: "#7ee2ff" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, color: "#213fdd" }}>
           <div
             style={{
               width: 14,
               height: 14,
               borderRadius: 999,
-              background: "#3ccfff",
+              background: "#213fdd",
               boxShadow: "0 0 24px 4px rgba(60,207,255,0.7)",
             }}
           />
@@ -38,7 +38,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ fontSize: 34, color: "#a8b2c7" }}>{profile.name}</div>
+          <div style={{ fontSize: 34, color: "#50525d" }}>{profile.name}</div>
           <div
             style={{
               display: "flex",
@@ -48,7 +48,7 @@ export default async function Image() {
               lineHeight: 1.02,
               letterSpacing: -2,
               whiteSpace: "pre-line",
-              background: "linear-gradient(135deg, #7ee2ff 0%, #ffae00 100%)",
+              background: "linear-gradient(135deg, #151516 0%, #213fdd 100%)",
               backgroundClip: "text",
               color: "transparent",
             }}
@@ -57,7 +57,7 @@ export default async function Image() {
               <div key={role}>{role}</div>
             ))}
           </div>
-          <div style={{ fontSize: 28, color: "#c4cde0", maxWidth: 900 }}>
+          <div style={{ fontSize: 28, color: "#50525d", maxWidth: 900 }}>
             {profile.location}
           </div>
         </div>
@@ -66,7 +66,7 @@ export default async function Image() {
           style={{
             display: "flex",
             gap: 14,
-            color: "#8693ad",
+            color: "#62636c",
             fontSize: 22,
             letterSpacing: 2,
             textTransform: "uppercase",

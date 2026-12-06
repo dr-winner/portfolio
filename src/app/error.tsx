@@ -1,19 +1,17 @@
 "use client";
 
-import { BackgroundFx } from "@/components/site/BackgroundFx";
 import Link from "next/link";
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="relative flex min-h-[70vh] flex-col justify-center bg-[var(--bg)] px-[clamp(20px,5vw,64px)] text-[var(--fg)]">
-      <BackgroundFx />
       <main className="mx-auto w-full max-w-[1280px] py-[var(--space-xl)]">
         <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--fg-subtle)]">Runtime error</p>
         <h1 className="mt-4 text-balance text-[length:var(--step-3)] leading-[var(--leading-tight)]">
           This page failed to load.
         </h1>
         <p className="mt-3 max-w-[68ch] font-mono text-[13px] text-[var(--fg-muted)]">
-          Reference {error.digest ?? "unknown"}: the failure is logged on my side and nothing is leaked to the console.
+          Reference: {error.digest ?? "unavailable"}. Try again or return to the homepage.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button
