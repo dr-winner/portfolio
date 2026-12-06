@@ -288,9 +288,9 @@ export function ReleaseRoom() {
               no real actions.
             </p>
             <div className="release-skip">
-              <a href="#work">
-                Skip to selected work <span aria-hidden="true">↓</span>
-              </a>
+              <Link href="/#work">
+                Back to selected work <span aria-hidden="true">↓</span>
+              </Link>
               <a href={cvHref} download={cvDownloadName}>
                 Download CV
               </a>
