@@ -627,6 +627,7 @@
   .premium-home *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -790,6 +791,9 @@
 .premium-home .state:not([hidden]) {
   animation: portfolio-enter 230ms ease both;
 }
+.premium-home .proof + #work {
+  padding-top: clamp(45px, 6vw, 86px);
+}
 .premium-home .project {
   position: relative;
   border-left: 2px solid transparent;
@@ -821,11 +825,6 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .premium-home *,
-  .premium-home *::before,
-  .premium-home *::after {
-    animation: none !important;
-  }
   .premium-home .primary:is(:hover, :focus-visible) .button-icon {
     transform: none;
   }
