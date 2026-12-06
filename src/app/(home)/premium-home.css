@@ -643,18 +643,6 @@
 }
 
 /* Motion follows the content hierarchy and the simulated security decision. */
-.premium-home .hero {
-  position: relative;
-  isolation: isolate;
-}
-.premium-home .hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -12px;
-  background: radial-gradient(ellipse at 83% 45%, #213fdd13, transparent 62%);
-  pointer-events: none;
-}
 .premium-home .hero-intro {
   animation: portfolio-enter 480ms cubic-bezier(.18,.8,.22,1) both;
 }
@@ -827,5 +815,106 @@
 @media (prefers-reduced-motion: reduce) {
   .premium-home .primary:is(:hover, :focus-visible) .button-icon {
     transform: none;
+  }
+}
+
+/* Full-width surfaces shift the mood without changing the content hierarchy. */
+.premium-home .hero-surface {
+  --plot: repeating-linear-gradient(90deg, #c7d3ff1c 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, #c7d3ff1c 0 1px, transparent 1px 48px);
+  --cobalt-field: radial-gradient(ellipse at 92% 20%, #4866f2 0%, transparent 65%),
+    linear-gradient(148deg, #203bd1, #172b91 58%, #101a54);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 12% -20%, #fffdfa 0%, transparent 63%),
+    linear-gradient(114deg, #faf3e5 0%, #f5efe4 52%, #e1e7ff 100%);
+}
+.premium-home .hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--plot), var(--cobalt-field);
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 53% 100%);
+}
+.premium-home .hero-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #dbe3ffb0;
+  clip-path: polygon(63.88% 0, 64% 0, 53% 100%, 52.88% 100%);
+}
+.premium-home .hero-demo {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+.premium-home .hero-surface .console {
+  border-color: #b0bcff80;
+  box-shadow: 0 0 0 4px #c8d4ff20, 0 24px 44px -21px #111a5eb0;
+}
+.premium-home .proof {
+  border-top: 0;
+}
+.premium-home #work .work-list {
+  border-color: #c9c9db;
+  background: #ffffff54;
+}
+.premium-home .about {
+  color: #f3f5ff;
+  background:
+    repeating-linear-gradient(90deg, #6c85ff13 0 1px, transparent 1px 56px),
+    linear-gradient(119deg, #101539 0%, #14235f 62%, #2646af 100%);
+  border: 0;
+  border-top: 3px solid #5474f6;
+}
+.premium-home .about .section-kicker {
+  color: #b8c8ff;
+}
+.premium-home .about p:not(.mono) {
+  color: #e2e8ff;
+}
+.premium-home .about a {
+  color: #edf1ff;
+  text-decoration: underline;
+}
+.premium-home .about a:focus-visible {
+  outline-color: #c5ff55;
+}
+.premium-home .contact-surface {
+  border-top: 1px solid #e2e5f9;
+  background:
+    radial-gradient(ellipse at 92% 110%, #c6d3ff 0%, transparent 70%),
+    linear-gradient(112deg, #faf4e9 6%, #e7ecff 100%);
+}
+@media (max-width: 750px) {
+  .premium-home .hero-surface::before,
+  .premium-home .hero-surface::after {
+    content: none;
+  }
+  .premium-home .hero-demo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -21px -18px -80px;
+    background: var(--plot), var(--cobalt-field);
+    clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%);
+  }
+  .premium-home .hero-demo .console {
+    margin-inline: auto;
+  }
+}
+@media (forced-colors: active) {
+  .premium-home .hero-surface::before,
+  .premium-home .hero-surface::after,
+  .premium-home .hero-demo::before {
+    display: none;
+  }
+  .premium-home .contact-surface,
+  .premium-home .about {
+    border-top: 1px solid CanvasText;
   }
 }
