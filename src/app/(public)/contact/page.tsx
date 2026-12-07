@@ -17,11 +17,34 @@ const links = [
   { href: cvHref, label: "Download CV", detail: "PDF résumé", icon: "CV", external: false },
 ];
 
-const prompts = [
-  { title: "Role and team", detail: "What the team is hiring for and where security fits." },
-  { title: "Work setup", detail: "Where the team is based and whether the role is remote." },
-  { title: "Application surface", detail: "Web apps, APIs, AI features, or a mix of all three." },
-];
+const topics = [
+  {
+    title: "Hiring for a role",
+    detail: "Application security, product security, or AI/LLM security roles.",
+    action: "Draft a hiring email",
+    subject: "AppSec role inquiry",
+    fields: ["Role and team:", "What the team is working on:", "Remote or onsite:", "Timeline:"],
+  },
+  {
+    title: "Working together",
+    detail: "A project involving web apps, APIs, or AI features.",
+    action: "Draft a project email",
+    subject: "Security project inquiry",
+    fields: ["What you’re building:", "What you’d like to discuss:", "Timeline:"],
+  },
+  {
+    title: "Discussing the work",
+    detail: "A question about a case study, a lab, or how I approached a problem.",
+    action: "Draft a question",
+    subject: "Question about your portfolio",
+    fields: ["Case study or project:", "My question:"],
+  },
+] as const;
+
+function draftHref(subject: string, fields: readonly string[]) {
+  const body = ["Hi Richard,", "", ...fields, "", "Thanks,"].join("\r\n");
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactPage() {
   return (
@@ -57,18 +80,22 @@ export default function ContactPage() {
       </section>
 
       <div className="editorial-container profile-content">
-        <section className="profile-first-note" aria-labelledby="first-note-title">
-          <p className="profile-label">A helpful first email</p>
-          <h2 id="first-note-title">What to include.</h2>
-          <ol>
-            {prompts.map(({ title, detail }, index) => (
+        <section className="profile-first-note" id="email-topics" aria-labelledby="first-note-title">
+          <p className="profile-label">Start a conversation</p>
+          <h2 id="first-note-title">What’s on your mind?</h2>
+          <p className="profile-panel-intro">Choose a topic to open an editable draft in your email app. Nothing is sent until you send it.</p>
+          <ul className="profile-card-grid">
+            {topics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
-                <span className="profile-index" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{title}</h3>
-                <p>{detail}</p>
+                <div className="profile-feature-card">
+                  <span className="profile-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  <a className="profile-card-action" href={draftHref(subject, fields)}>{action} <span aria-hidden="true">→</span></a>
+                </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         <section className="profile-elsewhere" aria-labelledby="elsewhere-title">
