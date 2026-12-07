@@ -113,3 +113,6 @@
 .academy-welcome #program { scroll-margin-top: 1rem; }
 .academy-welcome .aw-access-page { max-width: 560px; padding-block: clamp(2rem, 8vw, 5.5rem); }
 .academy-welcome .aw-enrollment-note { margin-top: .4rem; color: var(--aw-muted); }
+
+/* Keep anchor jumps immediate so they never compete with wheel scrolling. */
+html:has(.academy-welcome) { scroll-behavior: auto; }
