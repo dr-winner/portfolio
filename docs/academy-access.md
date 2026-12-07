@@ -1,32 +1,44 @@
-# Academy access
+# Academy access and waitlist
 
-`/academy` is the public sign-in and invitation request page. `/academy/studio`
-and `/academy/resilient-clinic` require a valid member session. Access
-requests open an email draft; they do not register or approve anyone.
+- `/academy` is the public entry. Visitors enter only an email address. The page
+  confirms the waitlist after the database accepts the request. Duplicate emails
+  receive the same confirmation and do not create a second row.
+- `/academy/admin` is the owner-only approval queue (latest 200 requests). Approve a request to create
+  a code for that person and send it to their email yourself. The site never
+  sends email automatically. A newly issued code is displayed once; only its
+  hash is stored. To replace a code, approve/rotate it again. To disable access,
+  revoke the person in the queue.
+- Students who receive a code pick **Already have an invite code?** and sign in.
+  The Studio and Clinic remain private. Sessions expire after eight hours, and
+  revoking or rotating a database invite ends that member’s access immediately
+  on their next protected request.
 
-## Open the Academy for approved students
+## Production setup
 
-1. In the Vercel project that lists the portfolio's production domain, add a
-   sensitive Production environment variable named `ACADEMY_SESSION_SECRET`.
-   Generate its value locally with `openssl rand -hex 32`.
-2. From the portfolio checkout run `node scripts/create-academy-invite.mjs
-   student-01`. For yourself, use an identifier such as `owner`; identifiers
-   are internal labels and must be unique. Use an individual code for each
-   approved person. Do not use an email address as an identifier.
-3. Add the printed **member:digest** line, not the raw invite code, to the
-   sensitive Production variable `ACADEMY_APPROVED_INVITES`. Add subsequent
-   lines separated by newlines or commas. Redeploy the Production environment
-   so the running app sees the updated values.
-4. Share the raw code only with its recipient, privately, together with the
-   Academy link. Never commit codes or the session secret, include them in URLs,
-   or paste them into an issue or deployment log.
+1. Create a dedicated PostgreSQL database (or use an existing one). Run the
+   `migrations/001_academy_waitlist.sql` as the database owner. Use a pooled
+   connection URL for the deployed application. Give that application user
+   only the access it needs to insert, select and update Academy request rows.
+2. In the Vercel project for the production domain, add these sensitive
+   Production environment variables:
+   - `ACADEMY_DATABASE_URL`: the PostgreSQL connection URL.
+   - `ACADEMY_SESSION_SECRET`: keep the existing value, or generate a fresh one
+     locally with `openssl rand -hex 32`.
+   - `ACADEMY_ADMIN_CODE_DIGEST`: run
+     `node scripts/create-academy-invite.mjs owner-admin`, then save only the
+     64-character digest after the colon. Keep the raw owner code private and
+     use it to sign in at `/academy/admin`.
+3. Redeploy, open the admin page and verify it connects before distributing
+   the Academy link. Without the database settings, the public page offers an
+   email request instead. A connection or write failure never shows waitlist
+   success.
+4. Share student codes only with their intended recipients. Never put the
+   database URL, secret, owner code, or student codes in the repository, in
+   ordinary URLs, or in logs.
 
-Sessions expire after eight hours and members can sign out. Each invite code is
-reusable by its recipient until revoked. Remove an entry (or replace it with a
-new digest) and redeploy to revoke that invite and its existing sessions. Rotating
-the session secret invalidates all existing sessions but leaves invite codes
-valid. Missing or malformed settings deny access rather than granting it.
+If you previously configured `ACADEMY_APPROVED_INVITES`, those existing codes
+remain valid on the same production configuration. For per-student revocation in
+the admin queue, use the database-backed approval flow for all new students.
 
-This protects the running site's member pages and delivery of lesson data.
-It does not make previously public copies, earlier deployments, or public
-repository history private.
+Previously public copies, older deployments, and public Git history aren't
+made private by this access system.

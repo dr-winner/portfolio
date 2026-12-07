@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { AcademySignOut } from "@/components/academy/AcademySignOut";
-import { academyDestination, academyMemberPath, readAcademyConfig } from "@/lib/academy-access";
-import { hasAcademySession } from "@/lib/academy-member";
+import { academyDestination, academyMemberPath } from "@/lib/academy-access";
+import { academyWaitlistReady } from "@/lib/academy-enrollment";
+import { academyMemberAccessReady, hasAcademySession } from "@/lib/academy-member";
 import { site } from "@/content/site";
 import "./academy-welcome.css";
 
@@ -22,12 +24,15 @@ const inviteHref = `mailto:${site.email}?subject=${encodeURIComponent("Academy i
 export default async function AcademyPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; next?: string }>;
+  searchParams: Promise<{ error?: string; next?: string; request?: string }>;
 }) {
   const params = await searchParams;
   const destination = academyDestination(params.next);
   const signedIn = await hasAcademySession();
-  const enabled = Boolean(readAcademyConfig());
+  const enabled = academyMemberAccessReady();
+  const databaseReady = academyWaitlistReady();
+  const received = databaseReady && params.request === "received" &&
+    (await cookies()).get("academy_request_received")?.value === "1";
   const error = params.error === "invalid"
     ? "That code didn’t work. Check that you copied the whole code."
     : params.error === "unavailable" ? "Sign-in isn’t open yet." : null;
@@ -47,29 +52,49 @@ export default async function AcademyPage({
             <p className="aw-note">Visual lessons · Learn at your own pace</p>
             <h1 id="academy-title">Learn security<br className="aw-break" /> step by step.</h1>
             <p className="aw-deck">Start with the basics, then practice making security decisions for web apps, APIs, and AI tools. See why each choice matters.</p>
-            <a className="aw-button" href="#apply">Ask to join <span aria-hidden="true">↓</span></a>
+            <a className="aw-button" href="#apply">Get started <span aria-hidden="true">↓</span></a>
           </div>
-          <section className="aw-access" aria-labelledby="access-title">
-            <p className="aw-note">For invited learners</p>
+          <section className="aw-access" id="apply" aria-labelledby="access-title" tabIndex={-1}>
             <h2 id="access-title">{signedIn ? "Welcome back" : "Student sign-in"}</h2>
             {signedIn ? (
               <div className="aw-member-actions">
                 <a className="aw-button" href={academyMemberPath(destination)}>Continue learning</a>
                 <AcademySignOut />
               </div>
-            ) : enabled ? (
-              <>
-                <p>Enter the invite code Richard sent you.</p>
-                <form className="aw-form" method="post" action="/academy/sign-in">
-                  <input type="hidden" name="next" value={destination} />
-                  <label htmlFor="academy-code">Invite code</label>
-                  <input id="academy-code" type="password" name="code" autoComplete="current-password" autoCapitalize="none" spellCheck={false} required maxLength={80} />
-                  {error && <p role="alert">{error}</p>}
-                  <button className="aw-button" type="submit">Sign in</button>
-                </form>
-              </>
             ) : (
-              <p role="status">Sign-in isn’t open yet. You can still ask to join below.</p>
+              <>
+                {received ? (
+                  <div className="aw-access-confirmation" role="status">
+                    <strong>You’re on the waitlist.</strong>
+                    <p>Richard reviews new requests. If you’re approved, he’ll send you an invite code.</p>
+                  </div>
+                ) : databaseReady ? (
+                  <form className="aw-form" method="post" action="/academy/request-access">
+                    <input type="hidden" name="next" value={destination} />
+                    <label htmlFor="academy-email">Email address</label>
+                    <input id="academy-email" type="email" name="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} aria-describedby="academy-email-help" />
+                    <p id="academy-email-help">We’ll use your email to review your access request.</p>
+                    <div hidden><input name="website" tabIndex={-1} autoComplete="off" /></div>
+                    {params.request === "invalid" && <p role="alert">Enter a valid email address.</p>}
+                    {params.request === "unavailable" && <p role="alert">We couldn’t save your request. Try again later or <a href={inviteHref}>email Richard</a>.</p>}
+                    <button className="aw-button" type="submit">Continue</button>
+                  </form>
+                ) : (
+                  <p role="status">Online requests aren’t open yet. You can still <a className="aw-text-link" href={inviteHref}>email Richard to ask for an invite</a>.</p>
+                )}
+                {enabled && (
+                  <details className="aw-code" open={error ? true : undefined}>
+                    <summary>Already have an invite code?</summary>
+                    <form className="aw-form" method="post" action="/academy/sign-in">
+                      <input type="hidden" name="next" value={destination} />
+                      <label htmlFor="academy-code">Invite code</label>
+                      <input id="academy-code" type="password" name="code" autoComplete="current-password" autoCapitalize="none" spellCheck={false} required maxLength={80} />
+                      {error && <p role="alert">{error}</p>}
+                      <button className="aw-button" type="submit">Sign in</button>
+                    </form>
+                  </details>
+                )}
+              </>
             )}
           </section>
         </section>
@@ -84,13 +109,6 @@ export default async function AcademyPage({
               </li>
             ))}
           </ol>
-        </section>
-        <section className="aw-join" id="apply" aria-labelledby="join-title" tabIndex={-1}>
-          <div>
-            <h2 id="join-title">Want to join?</h2>
-            <p>Tell Richard what you’d like to learn. The button opens an email draft for you to send.</p>
-          </div>
-          <a className="aw-button" href={inviteHref}>Email Richard for an invite <span aria-hidden="true">↗</span></a>
         </section>
       </main>
       <footer className="aw-wrap aw-footer">

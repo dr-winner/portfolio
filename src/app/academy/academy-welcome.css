@@ -81,3 +81,10 @@
   .academy-welcome .aw-header .aw-wrap { gap: .42rem; }
   .academy-welcome .aw-header a { font-size: .8rem; }
 }
+
+.academy-welcome .aw-access { scroll-margin-top: 1rem; }
+.academy-welcome .aw-code { margin-top: 1.05rem; padding-top: .75rem; border-top: 1px solid var(--aw-line); }
+.academy-welcome .aw-code summary { min-height: 30px; color: var(--aw-blue); font-weight: 700; cursor: pointer; }
+.academy-welcome .aw-code summary:focus-visible { outline: 3px solid var(--aw-blue); outline-offset: 3px; }
+.academy-welcome .aw-access-confirmation { border-radius: 8px; padding: .8rem; background: #edf5ec; }
+.academy-welcome .aw-access-confirmation p { margin-top: .3rem; }
