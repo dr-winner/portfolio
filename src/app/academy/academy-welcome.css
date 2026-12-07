@@ -102,3 +102,17 @@
 @media (max-width: 660px) {
   .academy-welcome .aw-program ol { grid-template-columns: 1fr; }
 }
+
+/* Public landing is a reading page; access forms live on a separate screen. */
+.academy-welcome .aw-intro-public {
+  display: block;
+  padding-block: clamp(1.8rem, 5vw, 3.75rem);
+}
+.academy-welcome .aw-intro-public .aw-intro-copy { max-width: 810px; }
+.academy-welcome .aw-intro-public .aw-deck { max-width: 58ch; }
+.academy-welcome #program { scroll-margin-top: 1rem; }
+.academy-welcome .aw-access-page { max-width: 560px; padding-block: clamp(2rem, 8vw, 5.5rem); }
+.academy-welcome .aw-enrollment-note { margin-top: .4rem; color: var(--aw-muted); }
+
+/* Keep anchor jumps immediate so they never compete with wheel scrolling. */
+html:has(.academy-welcome) { scroll-behavior: auto; }

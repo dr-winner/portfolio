@@ -18,7 +18,6 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
         colorScheme: "light",
         width: "100%",
         minHeight: "100dvh",
-        overflow: "clip",
         isolation: "isolate",
       }}
       className="academy-shell antialiased"

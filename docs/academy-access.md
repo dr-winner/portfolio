@@ -1,6 +1,6 @@
 # Academy access and waitlist
 
-- `/academy` is the public entry. Visitors enter only an email address. The page
+- `/academy` explains the program. When enrollment is open, Get started leads to `/academy/access`, where visitors enter only an email address. The page
   confirms the waitlist after the database accepts the request. Duplicate emails
   receive the same confirmation and do not create a second row.
 - `/academy/admin` is the owner-only approval queue (latest 200 requests). Approve a request to create
@@ -29,8 +29,7 @@
      64-character digest after the colon. Keep the raw owner code private and
      use it to sign in at `/academy/admin`.
 3. Redeploy, open the admin page and verify it connects before distributing
-   the Academy link. Without the database settings, the public page offers an
-   email request instead. A connection or write failure never shows waitlist
+   the Academy link. Without the database settings, the landing page links to the program details instead of an unavailable form. A connection or write failure never shows waitlist
    success.
 4. Share student codes only with their intended recipients. Never put the
    database URL, secret, owner code, or student codes in the repository, in

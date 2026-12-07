@@ -56,5 +56,5 @@ export async function hasAcademySession() {
 }
 
 export async function requireAcademyMember(destination: AcademyDestination) {
-  if (!(await hasAcademySession())) redirect(`/academy?next=${destination}`);
+  if (!(await hasAcademySession())) redirect(`/academy/access?next=${destination}`);
 }
