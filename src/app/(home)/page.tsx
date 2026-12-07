@@ -138,10 +138,10 @@ export default async function HomePage({
           <div className="wrap about-grid">
             <div>
               <p className="mono section-kicker">02 / About</p>
-              <h2 id="about-title" className="heading">
-                A builder’s eye
+              <h2 id="about-title" className="heading closing-heading">
+                A <span className="closing-word"><span>builder’s eye</span></span>
                 <br />
-                for security.
+                for <span className="closing-word closing-accent"><span>security.</span></span>
               </h2>
             </div>
             <div>
@@ -154,8 +154,24 @@ export default async function HomePage({
                 including with remote teams.
               </p>
               <p>
-                <Link className="plain" href="/about">
-                  More about my background
+                <Link className="plain about-link" href="/about">
+                  More about my background{" "}
+                  <svg
+                    className="about-link-arrow"
+                    aria-hidden="true"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M3 13 13 3M5 3h8v8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </Link>
               </p>
             </div>
@@ -169,8 +185,10 @@ export default async function HomePage({
           <div className="wrap contact">
             <div>
               <p className="mono section-kicker">03 / Contact</p>
-              <h2 id="contact-title" className="heading">
-                <a href={mailto}>Let’s talk.</a>
+              <h2 id="contact-title" className="heading closing-heading">
+                <a className="contact-title-link" href={mailto}>
+                  <span>Let’s <span className="contact-title-accent">talk.</span></span>
+                </a>
               </h2>
             </div>
             <a className="primary" href={mailto}>
