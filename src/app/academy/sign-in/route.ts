@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { academyMemberAccessReady, createAcademyMemberSession } from "@/lib/academy-member";
 import { sameAcademyOrigin, secureAcademyRequest } from "@/lib/academy-request";
 import {
   academyCookie,
   academyDestination,
   academyMemberPath,
   academySessionSeconds,
-  issueAcademySession,
-  readAcademyConfig,
 } from "@/lib/academy-access";
 
 export const runtime = "nodejs";
@@ -36,9 +35,13 @@ export async function POST(request: NextRequest) {
   }
 
   const next = academyDestination(form.get("next"));
-  const config = readAcademyConfig();
-  if (!config) return go(`/academy?next=${next}&error=unavailable`);
-  const session = issueAcademySession(config, form.get("code")?.trim() ?? "");
+  if (!academyMemberAccessReady()) return go(`/academy?next=${next}&error=unavailable`);
+  let session: string | null;
+  try {
+    session = await createAcademyMemberSession(form.get("code")?.trim() ?? "");
+  } catch {
+    return go(`/academy?next=${next}&error=unavailable`);
+  }
   if (!session) return go(`/academy?next=${next}&error=invalid`);
 
   const response = go(academyMemberPath(next));

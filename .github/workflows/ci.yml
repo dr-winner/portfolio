@@ -11,6 +11,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: academy_test
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: academy_waitlist_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U academy_test -d academy_waitlist_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -21,6 +35,10 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test
+      - name: Test Academy persistence against PostgreSQL
+        run: npm run test:academy-db
+        env:
+          ACADEMY_TEST_DATABASE_URL: postgres://academy_test:local_ci_only@localhost:5432/academy_waitlist_test
       - run: npm audit --audit-level=moderate
       - run: npm run build
       - name: Verify framework scripts match the document CSP

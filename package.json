@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings --experimental-strip-types --test src/lib/trace.test.ts src/lib/network-free.test.ts src/lib/palette-data.test.ts src/lib/waitlist.test.ts src/lib/cvss-v31.test.ts src/lib/academy-access.test.ts"
+    "test": "node --no-warnings --experimental-strip-types --test src/lib/trace.test.ts src/lib/network-free.test.ts src/lib/palette-data.test.ts src/lib/waitlist.test.ts src/lib/cvss-v31.test.ts src/lib/academy-access.test.ts src/lib/academy-admin.test.ts && npm run test:academy-db",
+    "test:academy-db": "node --conditions=react-server --no-warnings --experimental-strip-types --test src/lib/academy-waitlist-db.test.ts"
   },
   "overrides": {
     "@humanfs/node": "0.16.8",
@@ -40,8 +41,10 @@
     "clsx": "^2.1.1",
     "geist": "^1.9.2",
     "next": "^15.5.29",
+    "postgres": "4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "0.0.1",
     "sharp": "0.35.5"
   },
   "devDependencies": {
