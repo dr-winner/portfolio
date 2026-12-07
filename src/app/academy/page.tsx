@@ -9,14 +9,27 @@ import { site } from "@/content/site";
 import "./academy-welcome.css";
 
 export const metadata: Metadata = {
-  title: "Academy · Learn security step by step",
-  description: "Learn how web apps, APIs, and AI tools stay secure through visual lessons and guided practice.",
+  title: "Application Security Academy",
+  description: "Start with a month of beginner cybersecurity, then learn application security through guided lab work on web apps, APIs, and AI features.",
 };
 
-const lessons = [
-  { title: "Start with the basics", detail: "Follow a request from your browser and see where a system decides who gets access." },
-  { title: "Protect web apps and APIs", detail: "Practice deciding what different users should be able to see and do." },
-  { title: "Set boundaries for AI", detail: "Learn when an AI assistant should ask for approval before using a tool or opening a record." },
+const program = [
+  {
+    stage: "Month 1",
+    title: "Cybersecurity foundations",
+    detail: "Start at beginner level. Learn how networks, systems, and user accounts fit together, what can go wrong, and how basic security controls help.",
+  },
+  {
+    stage: "After month 1",
+    title: "Application Security",
+    detail: "Focus on web and API security. Use authorized penetration testing to check defenses and recommend fixes, then apply those skills to AI and machine learning features, including LLMs.",
+  },
+];
+
+const accessSteps = [
+  { title: "Enter your email", detail: "Send a request to join." },
+  { title: "Wait for approval", detail: "Richard reviews requests and sends approved learners an invite code." },
+  { title: "Open the lab", detail: "Sign in with your code and start with the first lesson." },
 ];
 
 const inviteHref = `mailto:${site.email}?subject=${encodeURIComponent("Academy invitation request")}&body=${encodeURIComponent("Hi Richard,\r\n\r\nI’d like an invitation to the Academy.\r\n\r\nMy name:\r\nWhat I’d like to learn:\r\n\r\nThanks!")}`;
@@ -49,9 +62,9 @@ export default async function AcademyPage({
       <main className="aw-wrap" id="main" tabIndex={-1}>
         <section className="aw-intro" aria-labelledby="academy-title">
           <div className="aw-intro-copy">
-            <p className="aw-note">Visual lessons · Learn at your own pace</p>
-            <h1 id="academy-title">Learn security<br className="aw-break" /> step by step.</h1>
-            <p className="aw-deck">Start with the basics, then practice making security decisions for web apps, APIs, and AI tools. See why each choice matters.</p>
+            <p className="aw-note">Application Security program</p>
+            <h1 id="academy-title">Think like an<br className="aw-break" /> AppSec engineer.</h1>
+            <p className="aw-deck">Start with a month of cybersecurity basics. Then learn to spot risks and design fixes for web apps, APIs, and AI features. One program, from your first lesson to hands-on practice.</p>
             <a className="aw-button" href="#apply">Get started <span aria-hidden="true">↓</span></a>
           </div>
           <section className="aw-access" id="apply" aria-labelledby="access-title" tabIndex={-1}>
@@ -98,10 +111,26 @@ export default async function AcademyPage({
             )}
           </section>
         </section>
-        <section className="aw-practice" aria-labelledby="practice-title">
-          <h2 id="practice-title">What you’ll practice</h2>
-          <ol>
-            {lessons.map(({ title, detail }, i) => (
+        <section className="aw-practice aw-program" aria-labelledby="practice-title">
+          <h2 id="practice-title">One program, two stages</h2>
+          <ol role="list">
+            {program.map(({ stage, title, detail }) => (
+              <li key={stage}>
+                <p className="aw-phase">{stage}</p>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="aw-lab">
+            <h3>The Academy is your practice lab.</h3>
+            <p>Work through visual lessons and simulated security decisions based on real-world problems. Learn at your own pace, without needing to attend a live class.</p>
+          </div>
+        </section>
+        <section className="aw-practice aw-admission" aria-labelledby="admission-title">
+          <h2 id="admission-title">How access works</h2>
+          <ol role="list">
+            {accessSteps.map(({ title, detail }, i) => (
               <li key={title}>
                 <span className="aw-step" aria-hidden="true">0{i + 1}</span>
                 <h3>{title}</h3>
