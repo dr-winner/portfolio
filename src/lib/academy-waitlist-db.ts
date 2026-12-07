@@ -1,5 +1,6 @@
 import "server-only";
 import postgres from "postgres";
+import { academyDatabaseSettings } from "./academy-database-config.mjs";
 
 export type AcademyRequestStatus = "pending" | "approved" | "revoked";
 export type AcademyRequest = {
@@ -17,33 +18,21 @@ const DOMAIN_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
 let connection: ReturnType<typeof postgres> | undefined;
 
-function databaseUrl(): string | undefined {
-  const value = process.env.ACADEMY_DATABASE_URL?.trim();
-  if (!value) return undefined;
-  try {
-    const url = new URL(value);
-    return (url.protocol === "postgres:" || url.protocol === "postgresql:") && url.hostname
-      ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export function isAcademyDatabaseConfigured(): boolean {
-  return databaseUrl() !== undefined;
+  return academyDatabaseSettings() !== null;
 }
 
-function db(): ReturnType<typeof postgres> {
-  const url = databaseUrl();
-  if (!url) throw new Error("Academy database is not configured.");
-  // Use a small, lazy per-process pool. Transaction poolers may not support
-  // session-scoped prepared statements. Tagged queries still bind all values.
-  return connection ??= postgres(url, {
+function db() {
+  const settings = academyDatabaseSettings();
+  if (!settings) throw new Error("Academy database is not configured.");
+  // Use a small, lazy per-process pool. Tagged queries still bind all values.
+  const sql = connection ??= postgres(settings.url, {
     max: 2,
     idle_timeout: 10,
     connect_timeout: 8,
     prepare: false,
   });
+  return { sql, table: sql(settings.table) };
 }
 
 /** Canonical storage key for ordinary mailbox addresses. */
@@ -64,19 +53,19 @@ export function normalizeAcademyEmail(value: unknown): string | null {
 export async function addAcademyRequest(email: string): Promise<void> {
   const normalized = normalizeAcademyEmail(email);
   if (!normalized) throw new Error("Invalid Academy email address.");
-  const sql = db();
+  const { sql, table } = db();
   await sql`
-    INSERT INTO academy_waitlist_requests (email)
+    INSERT INTO ${table} (email)
     VALUES (${normalized})
     ON CONFLICT (email) DO NOTHING
   `;
 }
 
 export async function listAcademyRequests(): Promise<AcademyRequest[]> {
-  const sql = db();
+  const { sql, table } = db();
   const rows = await sql<(Omit<AcademyRequest, "createdAt"> & { createdAt: Date })[]>`
     SELECT id, email, status, created_at AS "createdAt"
-    FROM academy_waitlist_requests
+    FROM ${table}
     ORDER BY created_at DESC, id DESC
     LIMIT 200
   `;
@@ -86,9 +75,9 @@ export async function listAcademyRequests(): Promise<AcademyRequest[]> {
 /** Approve or rotate atomically. A revoked request stays revoked. */
 export async function approveAcademyRequest(id: string, digest: string): Promise<boolean> {
   if (!ID.test(id) || !DIGEST.test(digest)) return false;
-  const sql = db();
+  const { sql, table } = db();
   const rows = await sql<{ id: string }[]>`
-    UPDATE academy_waitlist_requests
+    UPDATE ${table}
     SET status = 'approved', invite_digest = ${digest}
     WHERE id = ${id} AND status IN ('pending', 'approved')
     RETURNING id
@@ -99,9 +88,9 @@ export async function approveAcademyRequest(id: string, digest: string): Promise
 /** Invalidate the pending request or issued invite without erasing its record. */
 export async function revokeAcademyRequest(id: string): Promise<boolean> {
   if (!ID.test(id)) return false;
-  const sql = db();
+  const { sql, table } = db();
   const rows = await sql<{ id: string }[]>`
-    UPDATE academy_waitlist_requests
+    UPDATE ${table}
     SET status = 'revoked', invite_digest = NULL
     WHERE id = ${id} AND status IN ('pending', 'approved')
     RETURNING id
@@ -111,10 +100,10 @@ export async function revokeAcademyRequest(id: string): Promise<boolean> {
 
 export async function findAcademyInviteByDigest(digest: string): Promise<AcademyInvite | null> {
   if (!DIGEST.test(digest)) return null;
-  const sql = db();
+  const { sql, table } = db();
   const rows = await sql<AcademyInvite[]>`
     SELECT id, invite_digest AS digest
-    FROM academy_waitlist_requests
+    FROM ${table}
     WHERE invite_digest = ${digest} AND status = 'approved'
   `;
   return rows[0] ?? null;
@@ -122,10 +111,10 @@ export async function findAcademyInviteByDigest(digest: string): Promise<Academy
 
 export async function findAcademyInviteById(id: string): Promise<AcademyInvite | null> {
   if (!ID.test(id)) return null;
-  const sql = db();
+  const { sql, table } = db();
   const rows = await sql<AcademyInvite[]>`
     SELECT id, invite_digest AS digest
-    FROM academy_waitlist_requests
+    FROM ${table}
     WHERE id = ${id} AND status = 'approved'
   `;
   return rows[0] ?? null;
