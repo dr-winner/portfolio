@@ -136,7 +136,7 @@ export function AcademyPractice({ onReturnToStudio }: { onReturnToStudio: () => 
   }).length;
 
   return (
-    <div className="max-w-4xl mx-auto w-full py-4 space-y-6">
+    <div className="academy-pane max-w-4xl mx-auto w-full py-4 space-y-6">
       <div className="scale-card">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#26201b]/10 pb-4 mb-6 gap-3">
@@ -146,9 +146,9 @@ export function AcademyPractice({ onReturnToStudio }: { onReturnToStudio: () => 
               <span>•</span>
               <span>{practiceChallenges.length} Interactive Drills</span>
             </div>
-            <h1 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
+            <h3 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
               Security Architecture Drills
-            </h1>
+            </h3>
             <p className="mt-1.5 text-[13.5px] text-[#26201b]/70 max-w-[60ch]">
               Diagnose real-world AppSec, Cloud, and LLM architecture vulnerabilities. Inspect backend code, trace trust boundary failures, and select the deterministic defense.
             </p>

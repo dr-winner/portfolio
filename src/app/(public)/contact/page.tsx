@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyEmail } from "@/components/site/CopyEmail";
-import { Reveal } from "@/components/motion/Reveal";
-import { LinkCard } from "@/components/site/LinkCard";
-import { SectionLabel } from "@/components/site/SectionLabel";
 import { cvHref, mailto, site } from "@/content/site";
+import "../about/profile-editorial.css";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,96 +11,92 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { href: site.links.linkedin, label: "LinkedIn", handle: site.links.linkedin.replace("https://www.linkedin.com/in/", "in/") },
-  { href: site.links.github, label: "GitHub", handle: `@${site.handle}` },
-  { href: site.links.x, label: "X", handle: `@dr_winner6` },
-  { href: cvHref, label: "CV", handle: "cv.pdf" },
+  { href: site.links.linkedin, label: "LinkedIn", detail: "Professional profile", icon: "IN", external: true },
+  { href: site.links.github, label: "GitHub", detail: "Projects and source code", icon: "GH", external: true },
+  { href: site.links.x, label: "X", detail: "@dr_winner6", icon: "X", external: true },
+  { href: cvHref, label: "Download CV", detail: "PDF résumé", icon: "CV", external: false },
 ];
 
 const prompts = [
-  "The role and the team it sits in.",
-  "Where the team is based, and whether the work is remote.",
-  "What the application surface looks like: web, API, AI features or all three.",
+  { title: "Role and team", detail: "What the team is hiring for and where security fits." },
+  { title: "Work setup", detail: "Where the team is based and whether the role is remote." },
+  { title: "Application surface", detail: "Web apps, APIs, AI features, or a mix of all three." },
 ];
 
 export default function ContactPage() {
   return (
-    <div className="shell pb-[clamp(72px,9vw,128px)] pt-[clamp(40px,7vh,76px)]">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16">
-        {/* ── Left: heading, short line, email once, in large type ───────── */}
-        <div className="min-w-0">
-          <Reveal y={8}>
-            <SectionLabel title="Contact" />
-          </Reveal>
-          <h1 className="editorial-heading">Let’s talk about the work.</h1>
-          <Reveal delay={220} y={10}>
-            <p className="mt-6 max-w-[54ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-              I&apos;m open to application security and product security roles, including remote work.
-              Email is the best way to reach me.
-            </p>
-          </Reveal>
+    <div className="profile-editorial profile-contact">
+      <section className="profile-surface" aria-labelledby="contact-title">
+        <div className="editorial-container profile-hero">
+          <header>
+            <p className="profile-label">Contact / drWinner</p>
+            <h1 id="contact-title">Let’s talk<span>.</span></h1>
+            <p className="profile-subtitle">About the work.</p>
+            <p className="profile-intro">I’m open to application security and product security roles, including remote work. Email is the best way to reach me.</p>
+            <Link className="profile-inline" href="/work">Browse my work <span aria-hidden>↗</span></Link>
+          </header>
 
-          <Reveal delay={280} y={12}>
-            <div className="mt-9 rounded-[var(--radius-panel)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_68%,transparent)] p-[clamp(20px,3.4vw,34px)]">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">Direct</p>
-              <a
-                href={mailto}
-                className="mt-3 block min-h-11 break-words text-[clamp(20px,3.4vw,34px)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em] text-[var(--fg)] underline decoration-[var(--line-strong)] decoration-1 underline-offset-[6px] transition-colors duration-[var(--dur-1)] hover:text-[var(--signal)] hover:decoration-[var(--signal)]"
-              >
-                {site.email}
-              </a>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--line)] pt-4">
+          <section className="profile-blueprint profile-mail" aria-labelledby="direct-title">
+            <div className="profile-blueprint-bar">
+              <h2 id="direct-title" className="profile-label">Direct contact</h2>
+              <span aria-hidden>01 / EMAIL</span>
+            </div>
+            <div className="profile-mail-content">
+              <svg className="profile-mail-glyph" width="45" height="45" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="7" y="12" width="34" height="24" rx="5" />
+                <path d="m8 16 16 11 16-11M31 5h12v11m0-11L30 18" />
+              </svg>
+              <a className="profile-email" href={mailto}>{site.email}</a>
+              <div className="profile-actions">
+                <a className="profile-primary" href={mailto}>Open email app <span aria-hidden>↗</span></a>
                 <CopyEmail variant="icon" />
               </div>
             </div>
-          </Reveal>
-
-          <Reveal delay={340} y={10}>
-            <div className="mt-8">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
-                Helpful in a first email
-              </p>
-              <ol className="mt-3 flex max-w-[60ch] flex-col border-t border-[var(--line)]">
-                {prompts.map((prompt, index) => (
-                  <li key={prompt} className="flex gap-3 border-b border-[var(--line)] py-3 text-[13.5px] leading-relaxed text-[var(--fg-muted)]">
-                    <span aria-hidden className="shrink-0 font-mono text-[10.5px] text-[var(--signal)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {prompt}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-
-          <Reveal delay={380} y={10}>
-            <Link
-              href="/security#report"
-              className="group panel mt-8 flex items-center justify-between gap-4 px-5 py-4 no-underline"
-            >
-              <span className="min-w-0">
-                <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--amber)]">
-                  Security report
-                </span>
-                <span className="mt-1 block text-[13.5px] text-[var(--fg-muted)]">
-                  Found an issue on this site? Here is how to report it.
-                </span>
-              </span>
-              <span aria-hidden className="arrow-shift shrink-0 text-[var(--fg-subtle)]">→</span>
-            </Link>
-          </Reveal>
+          </section>
         </div>
+      </section>
 
-        {/* ── Right: quiet link cards with icon, label, handle ────────────── */}
-        <Reveal delay={200} y={14} className="min-w-0">
-          <aside className="flex flex-col gap-4 lg:sticky lg:top-28">
-            <div className="flex flex-col gap-2.5">
-              {links.map((link) => (
-                <LinkCard key={link.label} href={link.href} label={link.label} handle={link.handle} />
-              ))}
-            </div>
-          </aside>
-        </Reveal>
+      <div className="editorial-container profile-content">
+        <section className="profile-first-note" aria-labelledby="first-note-title">
+          <p className="profile-label">A helpful first email</p>
+          <h2 id="first-note-title">What to include.</h2>
+          <ol>
+            {prompts.map(({ title, detail }, index) => (
+              <li key={title}>
+                <span className="profile-index" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="profile-elsewhere" aria-labelledby="elsewhere-title">
+          <div>
+            <p className="profile-label">Elsewhere</p>
+            <h2 id="elsewhere-title">Find me online.</h2>
+          </div>
+          <ul>
+            {links.map(({ href, label, detail, icon, external }) => (
+              <li key={label}>
+                <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} download={!external || undefined}>
+                  <span className="profile-icon" aria-hidden>{icon}</span>
+                  <span><strong>{label}</strong><small>{detail}</small></span>
+                  <span className="profile-jump" aria-hidden>{external ? "↗" : "↓"}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="profile-next profile-report" aria-labelledby="report-title">
+          <div>
+            <p className="profile-label">Responsible disclosure</p>
+            <h2 id="report-title">Found an issue?</h2>
+            <p>Use the security reporting guidance for this site.</p>
+          </div>
+          <Link className="profile-inline" href="/security#report">View reporting guidance <span aria-hidden>↗</span></Link>
+        </section>
       </div>
     </div>
   );

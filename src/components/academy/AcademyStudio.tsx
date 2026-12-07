@@ -168,6 +168,7 @@ export function AcademyStudio() {
   });
 
   const guideContentRef = useRef<HTMLDivElement>(null);
+  const studioRef = useRef<HTMLDivElement>(null);
 
   // Sync theme
   useEffect(() => {
@@ -291,6 +292,7 @@ export function AcademyStudio() {
       if (
         activeEl instanceof HTMLInputElement ||
         activeEl instanceof HTMLTextAreaElement ||
+        activeEl instanceof HTMLSelectElement ||
         searchOpen
       ) {
         return;
@@ -311,6 +313,10 @@ export function AcademyStudio() {
         }
         return;
       }
+
+      const studio = studioRef.current?.getBoundingClientRect();
+      if (!studio || studio.top > window.innerHeight * 0.38 || studio.bottom < 120) return;
+      if (e.key === " " && (activeEl instanceof HTMLButtonElement || activeEl instanceof HTMLAnchorElement)) return;
 
       if (e.key === "ArrowRight") {
         e.preventDefault();
@@ -342,8 +348,8 @@ export function AcademyStudio() {
     : `Next: ${currentLesson.steps[activeStepIdx + 1]?.subtitle || "Continue"}`;
 
   return (
-    <div className="window">
-      {/* ── TOPBAR (EXACT 1:1 REPLICA OF DESIGNED-TO-SCALE) ── */}
+    <div className="window ac-workbench" ref={studioRef}>
+      {/* Studio navigation */}
       <header className="topbar">
         <button
           className="menu-btn"
@@ -460,24 +466,24 @@ export function AcademyStudio() {
       ) : activeTab === "cheatsheets" ? (
         <AcademyCheatsheets onReturnToStudio={() => setActiveTab("interactive")} />
       ) : activeTab === "cohort" ? (
-        <div style={{ padding: "24px 20px", maxWidth: "900px", margin: "0 auto", overflowY: "auto" }}>
-          <div className="card" style={{ padding: "24px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+        <div className="academy-cohort">
+          <section className="card">
+            <div className="academy-cohort__head">
               <div>
-                <span className="eyebrow" style={{ color: "var(--c-4caf50)" }}>Cohort 1 Mentorship</span>
-                <h1 style={{ fontSize: "24px", fontWeight: "800", margin: "4px 0" }}>Application Security & AI Defense</h1>
-                <p style={{ color: "var(--muted)", fontSize: "13px" }}>Direct 1-on-1 engineering mentorship, architecture reviews, and capstone labs.</p>
+                <p className="ac-kicker"><span /> Cohort 1 mentorship</p>
+                <h3>Application Security &amp; AI Defense</h3>
+                <p>Direct 1-on-1 engineering mentorship, architecture reviews, and capstone labs.</p>
               </div>
               <button type="button" className="btn-ghost" onClick={() => setActiveTab("interactive")}>
                 <DtsIcon name="arrowLeft" size={15} stroke={2.2} />Return to Studio
               </button>
             </div>
             <AcademyWaitlist />
-            <div style={{ marginTop: "32px", borderTop: "1px solid var(--line-soft)", paddingTop: "20px" }}>
-              <h2 style={{ fontSize: "18px", fontWeight: "700", marginBottom: "12px" }}>Frequently Asked Questions</h2>
+            <div className="academy-cohort__faq">
+              <h3>Frequently Asked Questions</h3>
               <AcademyFaq />
             </div>
-          </div>
+          </section>
         </div>
       ) : (
         <div className="body">
@@ -486,7 +492,7 @@ export function AcademyStudio() {
             <div className="tree-root">
               <DtsFolder color="sand" />
               <span>Course</span>
-              <span className="tree-root__meta">11 lessons</span>
+              <span className="tree-root__meta">{allLessons.length} lessons</span>
               <button
                 className="drawer-close"
                 id="drawer-close"
@@ -621,13 +627,13 @@ export function AcademyStudio() {
               <div className="progress__head">
                 <span className="eyebrow">Progress</span>
                 <span className="progress__pct">
-                  {Math.round((completedLessons.size / 11) * 100)}%
+                  {Math.round((completedLessons.size / allLessons.length) * 100)}%
                 </span>
               </div>
               <div className="bar">
                 <span
                   style={{
-                    width: `${(completedLessons.size / 11) * 100}%`,
+                    width: `${(completedLessons.size / allLessons.length) * 100}%`,
                   }}
                 />
               </div>
@@ -660,13 +666,13 @@ export function AcademyStudio() {
           />
 
           {/* ── CENTER COLUMN: MAIN SHEET ── */}
-          <main className="sheet">
+          <section className="sheet" aria-labelledby="academy-current-lesson">
             <div className="lesson-head" id="head">
               <div className="crumb">
                 {currentLesson.chapterNumber}. {currentLesson.chapterTitle} <span>/</span> {currentLesson.lessonNumber}
               </div>
               <div className="lesson-head__row">
-                <h1 className="title">{currentLesson.title}</h1>
+                <h3 className="title" id="academy-current-lesson">{currentLesson.title}</h3>
                 <div className="tags">
                   <span className="tag tag--sand">
                     <DtsIcon name="clock" size={13} stroke={2} />
@@ -824,7 +830,7 @@ export function AcademyStudio() {
                 </ol>
               </div>
             </section>
-          </main>
+          </section>
 
           {/* ── RIGHT COLUMN: GUIDE & GOALS RAIL ── */}
           <aside className="rail">
@@ -842,7 +848,7 @@ export function AcademyStudio() {
               </div>
 
               <div className="guide__content" ref={guideContentRef}>
-                <h2 className="guide__title">{currentStep.title}</h2>
+                <h3 className="guide__title">{currentStep.title}</h3>
                 <div className="guide__body">
                   <p>{currentStep.explanation}</p>
                 </div>

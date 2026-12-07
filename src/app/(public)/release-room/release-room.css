@@ -477,3 +477,25 @@
     display: none;
   }
 }
+
+/* The immersive chapter borrows the site's cobalt blueprint and sharper editorial rhythm. */
+.release-room {
+  background:
+    radial-gradient(ellipse at 80% 5%, #344cb3 0%, transparent 46%),
+    linear-gradient(120deg, #101539 13%, #172357 58%, #1b2874);
+}
+.release-room::before {
+  opacity: .7;
+  background:
+    linear-gradient(#adbfff21 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #adbfff21 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.release-layout { align-items: center; }
+.release-deck { border-color: #8395e78a; border-radius: 16px; }
+.release-deck-bar { background: #0c1238; }
+.release-top { min-height: 64px; }
+.release-bottom { min-height: 64px; }
+.release-room[data-scene="brief"] .release-bottom span:nth-child(1),
+.release-room[data-scene="evidence"] .release-bottom span:nth-child(2),
+.release-room[data-scene="verdict"] .release-bottom span:nth-child(3) { color: var(--room-light); }
+@media (max-width: 480px) { .release-top, .release-bottom { min-height: 50px; } }

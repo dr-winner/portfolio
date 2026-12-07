@@ -68,7 +68,7 @@ export function AcademyDesignLab({ onReturnToStudio }: { onReturnToStudio: () =>
   };
 
   return (
-    <div className="max-w-4xl mx-auto w-full py-4 space-y-6">
+    <div className="academy-pane max-w-4xl mx-auto w-full py-4 space-y-6">
       <aside className="scale-card">
         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#245d45]">New design exercise</p>
         <h2 className="mt-1 font-bold">The Resilient Clinic</h2>
@@ -85,9 +85,9 @@ export function AcademyDesignLab({ onReturnToStudio }: { onReturnToStudio: () =>
               <span>•</span>
               <span>Interactive Simulator</span>
             </div>
-            <h1 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
+            <h3 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
               Interactive Attack & Defense Simulator
-            </h1>
+            </h3>
             <p className="mt-1.5 text-[13.5px] text-[#26201b]/70 max-w-[60ch]">
               Select an attack vector, toggle defense controls, and fire simulation packets to inspect how trust boundaries collapse or hold.
             </p>

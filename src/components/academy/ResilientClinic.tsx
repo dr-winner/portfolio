@@ -43,64 +43,77 @@ export function ResilientClinic() {
     setReviewed(false);
   }
 
-  return (
-    <section id="resilient-clinic" aria-labelledby="clinic-title" className="space-y-6 text-[#151516]">
-      <header>
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#213fdd]">Academy / Design exercise</p>
-        <h1 id="clinic-title" className="my-3 text-[clamp(2.5rem,7vw,5rem)] font-bold leading-none tracking-[-0.075em]">The Resilient Clinic</h1>
-        <p className="max-w-[62ch] leading-relaxed">It’s Monday morning at a fictional clinic. The internet drops halfway through check-in. A receptionist has moved to a different team, and the appointment assistant is asking to open a record. What should keep working?</p>
-      </header>
+  const chosenCount = Object.keys(choices).length;
 
-      <div className="space-y-5">
-        {decisions.map((decision) => (
-          <fieldset key={decision.key} aria-describedby={`clinic-context-${decision.key}`} className="min-w-0 space-y-3 rounded-xl border border-[#151516]/20 bg-[#ffffff] px-4 pb-4 pt-2 sm:px-6">
-            <legend className="px-2 font-mono text-sm font-bold">{decision.title}</legend>
-            <p id={`clinic-context-${decision.key}`} className="text-sm leading-relaxed text-[#50525d]">{decision.context}</p>
-            {decision.options.map((option) => (
-              <label key={option.key} className="flex cursor-pointer items-start gap-3 rounded-lg border border-[#151516]/15 px-3 py-2.5 text-sm leading-relaxed has-[:checked]:border-[#213fdd] has-[:checked]:bg-[#e9eeff]">
-                <input
-                  type="radio"
-                  name={`clinic-${decision.key}`}
-                  value={option.key}
-                  checked={choices[decision.key] === option.key}
-                  onChange={() => choose(decision.key, option.key)}
-                  className="mt-1 accent-[#213fdd]"
-                />
-                <span>{option.text}</span>
-              </label>
-            ))}
+  return (
+    <section id="resilient-clinic" aria-labelledby="clinic-work-title" className="ac-width clinic-work">
+      <div className="clinic-work__intro">
+        <div>
+          <p className="ac-kicker"><span /> Your response</p>
+          <h2 id="clinic-work-title">Make the calls.</h2>
+        </div>
+        <p>Choose an action in each situation. Then compare your reasoning with the reference design.</p>
+      </div>
+
+      <div className="clinic-progress">
+        <progress value={chosenCount} max={decisions.length} aria-label="Design decisions completed" />
+        <span>{chosenCount} / {decisions.length} decisions made</span>
+      </div>
+
+      <div className="clinic-decisions">
+        {decisions.map((decision, index) => (
+          <fieldset key={decision.key} aria-describedby={`clinic-context-${decision.key}`} className="clinic-card" data-chosen={Boolean(choices[decision.key])}>
+            <legend><span aria-hidden="true">0{index + 1}</span> {decision.title.split(" / ")[1]}</legend>
+            <p id={`clinic-context-${decision.key}`}>{decision.context}</p>
+            <div className="clinic-options">
+              {decision.options.map((option) => (
+                <label key={option.key}>
+                  <input
+                    type="radio"
+                    name={`clinic-${decision.key}`}
+                    value={option.key}
+                    checked={choices[decision.key] === option.key}
+                    onChange={() => choose(decision.key, option.key)}
+                  />
+                  <span>{option.text}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <button type="button" disabled={!complete} onClick={() => setReviewed(true)} className="rounded-lg bg-[#213fdd] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
-          Review my decisions
+      <div className="ac-actions clinic-actions">
+        <button type="button" disabled={!complete} onClick={() => setReviewed(true)} className="ac-link ac-link--primary">
+          Review my decisions <span aria-hidden="true">↘</span>
         </button>
-        <button type="button" onClick={() => { setChoices({}); setReviewed(false); }} className="rounded-lg border border-[#213fdd] px-4 py-2.5 text-sm font-semibold text-[#213fdd]">
+        <button type="button" onClick={() => { setChoices({}); setReviewed(false); }} className="ac-link">
           Start over
         </button>
       </div>
 
       <div aria-live="polite">
         {reviewed && (
-          <div className="rounded-xl border border-[#213fdd]/50 bg-[#e9eeff] p-4 sm:p-6">
-            <h2 className="text-lg font-bold">Your design review</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+          <div className="clinic-review">
+            <p className="ac-kicker"><span /> Outcome</p>
+            <h3>Your design review</h3>
+            <ol>
               {decisions.map((decision) => (
-                <li key={decision.key}>{decision.options.find((option) => option.key === choices[decision.key])?.feedback}</li>
+                <li key={decision.key}><strong>{decision.title.split(" / ")[1]}</strong>{decision.options.find((option) => option.key === choices[decision.key])?.feedback}</li>
               ))}
-            </ul>
+            </ol>
           </div>
         )}
       </div>
 
-      <details className="space-y-3 rounded-xl border border-[#151516]/20 bg-[#ffffff] p-4 sm:p-6">
-        <summary className="cursor-pointer font-bold">Read the reference design</summary>
-        <p>Keep low-risk work moving with temporary queue numbers that contain no patient information. Defer access to patient records and schedules until the server can verify the current role and assignment. The appointment assistant can give generic guidance offline if available, but must not retrieve appointment details without current authorization.</p>
-        <p><strong>Tradeoff:</strong> The reception line still moves, but normal record access slows down. For urgent situations, staff would follow their clinic’s approved downtime procedure instead of guessing from a cached list.</p>
+      <details className="clinic-reference">
+        <summary>Read the reference design</summary>
+        <div>
+          <p>Keep low-risk work moving with temporary queue numbers that contain no patient information. Defer access to patient records and schedules until the server can verify the current role and assignment. The appointment assistant can give generic guidance offline if available, but must not retrieve appointment details without current authorization.</p>
+          <p><strong>Tradeoff:</strong> The reception line still moves, but normal record access slows down. For urgent situations, staff would follow their clinic’s approved downtime procedure instead of guessing from a cached list.</p>
+        </div>
       </details>
-      <p className="text-sm text-[#50525d]">All decisions are fictional. No accounts, patient data, or live actions.</p>
+      <p className="clinic-note">All decisions are fictional. No accounts, patient data, or live actions.</p>
     </section>
   );
 }

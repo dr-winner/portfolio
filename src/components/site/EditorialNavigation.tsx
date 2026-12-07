@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { cvDownloadName, cvHref, site } from "@/content/site";
 
-export function EditorialHeader({ home = false }: { home?: boolean }) {
+const pages = [
+  ["Work", "/work"],
+  ["About", "/about"],
+  ["Academy", "/academy"],
+  ["Contact", "/contact"],
+] as const;
+
+export function EditorialHeader() {
   return (
     <header className="editorial-header">
       <div className="editorial-container editorial-nav">
@@ -9,12 +16,9 @@ export function EditorialHeader({ home = false }: { home?: boolean }) {
           <span aria-hidden="true">RW</span> drWinner
         </Link>
         <nav aria-label="Main navigation">
-          <Link href={home ? "#work" : "/work"}>Work</Link>
-          <Link href={home ? "#about" : "/about"}>About</Link>
-          <Link href="/academy">Academy</Link>
-          <Link href={home ? "#contact" : "/contact"}>Contact</Link>
+          {pages.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-        <a className="editorial-cv" href={cvHref} download={cvDownloadName}>Download CV</a>
+        <a className="editorial-cv" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
       </div>
     </header>
   );
@@ -23,13 +27,33 @@ export function EditorialHeader({ home = false }: { home?: boolean }) {
 export function EditorialFooter() {
   return (
     <footer className="editorial-footer">
-      <div className="editorial-container editorial-foot">
-        <p>Richard Winner Duvor</p>
-        <div className="editorial-foot-links">
-          <a href={site.links.github}>GitHub</a>
-          <a href={site.links.linkedin}>LinkedIn</a>
-          <Link href="/academy">Academy</Link>
-          <Link href="/security">Security</Link>
+      <div className="editorial-container">
+        <div className="editorial-foot-grid">
+          <div className="foot-identity">
+            <Link className="editorial-wordmark" href="/" aria-label="drWinner, Richard Winner Duvor’s homepage">
+              <span aria-hidden="true">RW</span> drWinner
+            </Link>
+            <p>Richard Winner Duvor</p>
+            <p>Application &amp; AI/LLM Security Engineer</p>
+          </div>
+          <div className="foot-group">
+            <p>Portfolio</p>
+            <Link href="/work">All work</Link>
+            <Link href="/about">About Richard</Link>
+            <Link href="/academy">Academy</Link>
+            <Link href="/security">Security &amp; disclosure</Link>
+          </div>
+          <div className="foot-group">
+            <p>Connect</p>
+            <Link href="/contact">Contact</Link>
+            <a href={site.links.github}>GitHub</a>
+            <a href={site.links.linkedin}>LinkedIn</a>
+            <a href={cvHref} download={cvDownloadName}>Download CV</a>
+          </div>
+        </div>
+        <div className="editorial-foot-tail">
+          <span>drWinner / Portfolio</span>
+          <a href="#main">Back to content <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>

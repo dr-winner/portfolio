@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/motion/Reveal";
-import { SectionLabel } from "@/components/site/SectionLabel";
 import { WorkIndex } from "@/components/site/WorkIndex";
 import { work } from "@/content/work";
+import "./work-showcase.css";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -12,52 +11,52 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const counts = {
-    cases: work.filter((item) => item.kind === "case-study").length,
-    labs: work.filter((item) => item.kind === "lab").length,
-    archive: work.filter((item) => item.kind === "archive").length,
-  };
+  const records = [
+    { kind: "case-study", label: "Case studies" },
+    { kind: "lab", label: "Training labs" },
+    { kind: "archive", label: "Earlier builds" },
+  ] as const;
 
   return (
-    <div className="shell pb-[clamp(72px,9vw,128px)] pt-[clamp(40px,7vh,76px)]">
-      <header className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
-        <div className="min-w-0">
-          <Reveal y={8}>
-            <SectionLabel title="Work index" />
-          </Reveal>
-          <h1 className="editorial-heading">Case studies, labs and builds.</h1>
-          <Reveal delay={220} y={10}>
-            <p className="mt-6 max-w-[54ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-              Each case study says where the work happened and what I was allowed to test. Training labs are marked as
-              training labs.
-            </p>
-          </Reveal>
+    <div className="work-showcase shell">
+      <header className="work-atlas">
+        <div className="work-atlas-intro">
+          <p className="work-kicker">Portfolio / Work index</p>
+          <h1>Security work, <em>in practice.</em></h1>
+          <p>
+            Case studies, authorized training labs, and earlier builds. See where the work happened,
+            what was in scope, and what each project produced.
+          </p>
+          <a href="#work-index" className="work-jump">Browse the work <span aria-hidden>↘</span></a>
         </div>
-
-        <Reveal delay={300} y={12} className="min-w-0">
-          <dl className="grid grid-cols-3 divide-x divide-[var(--line)] rounded-[var(--radius-card)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_66%,transparent)] px-2">
-            {[
-              { value: counts.cases, label: "Case studies" },
-              { value: counts.labs, label: "Training labs" },
-              { value: counts.archive, label: "Earlier builds" },
-            ].map((entry) => (
-              <div key={entry.label} className="px-3 py-5 text-center">
-                <dt className="sr-only">{entry.label}</dt>
-                <dd>
-                  <span className="block font-mono text-[length:var(--step-2)] leading-none text-[var(--signal)]">
-                    {String(entry.value).padStart(2, "0")}
-                  </span>
-                  <span className="mt-2 block text-[10.5px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">
-                    {entry.label}
-                  </span>
-                </dd>
+        <div className="work-atlas-board">
+          <div className="work-board-cap">
+            <span>Portfolio at a glance</span><span aria-hidden>✧</span>
+          </div>
+          <svg className="work-atlas-map" viewBox="0 0 440 230" fill="none" aria-hidden="true">
+            <path d="M15 130H88L142 58h140l53 73h90M15 145h107l48 40h103l39-40h113" stroke="currentColor" strokeWidth="1.25" />
+            <path d="M30 139H410M216 14v197M80 31h270v164H80z" stroke="currentColor" strokeDasharray="4 6" opacity=".38" />
+            <circle cx="216" cy="126" r="88" stroke="currentColor" opacity=".27" />
+            <circle cx="216" cy="126" r="61" stroke="currentColor" opacity=".5" />
+            <rect x="178" y="102" width="77" height="48" rx="9" stroke="currentColor" />
+            <path d="m203 125 8 8 17-18" stroke="#e0e7ff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+            <g fill="#dce7ff">
+              <circle className="work-atlas-beacon" cx="142" cy="58" r="5" />
+              <circle cx="273" cy="185" r="4" />
+              <circle cx="335" cy="131" r="4" />
+            </g>
+          </svg>
+          <dl className="work-atlas-counts">
+            {records.map(({ kind, label }) => (
+              <div key={kind}>
+                <dt>{label}</dt>
+                <dd>{String(work.filter((item) => item.kind === kind).length).padStart(2, "0")}</dd>
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </header>
-
-      <div className="mt-12">
+      <div className="work-index-body" id="work-index">
         <WorkIndex />
       </div>
     </div>

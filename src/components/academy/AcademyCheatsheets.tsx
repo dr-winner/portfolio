@@ -122,7 +122,7 @@ export function AcademyCheatsheets({ onReturnToStudio }: { onReturnToStudio: () 
   const current = cheatsheetSections.find((s) => s.id === activeSection) ?? cheatsheetSections[0];
 
   return (
-    <div className="max-w-4xl mx-auto w-full py-4 space-y-6">
+    <div className="academy-pane max-w-4xl mx-auto w-full py-4 space-y-6">
       <div className="scale-card">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#26201b]/10 pb-4 mb-6 gap-3">
@@ -132,9 +132,9 @@ export function AcademyCheatsheets({ onReturnToStudio }: { onReturnToStudio: () 
               <span>•</span>
               <span>Production Security Rules</span>
             </div>
-            <h1 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
+            <h3 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
               Security & Latency Cheatsheets
-            </h1>
+            </h3>
             <p className="mt-1.5 text-[13.5px] text-[#26201b]/70 max-w-[60ch]">
               Hardened rules for AppSec, LLM agent boundaries, multi-tenant isolation, and critical latency budgets.
             </p>

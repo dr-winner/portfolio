@@ -9,6 +9,7 @@ import { CaseToc } from "@/components/site/CaseToc";
 import { LiveLabCard } from "@/components/site/LiveLabCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { getWork, publishedWork } from "@/content/work";
+import "../work-showcase.css";
 
 type Params = { slug: string };
 
@@ -120,7 +121,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
   ].filter((entry): entry is { label: string; value: string } => Boolean(entry.value));
 
   return (
-    <article className="shell pb-[clamp(72px,9vw,128px)] pt-[clamp(32px,5vh,56px)]">
+    <article className="shell work-case" data-case={item.slug}>
       {/* ── Hero: breadcrumb, two-line title, tags, one meta bar ─────────── */}
       <Reveal y={8}>
         <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">
@@ -132,8 +133,8 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
         </p>
       </Reveal>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start lg:gap-14">
-        <header className="min-w-0">
+      <div className="work-case-hero">
+        <header className="work-case-copy">
           <Reveal delay={60} y={10}>
             <div className="flex flex-wrap gap-2">
               {item.badges.map((badge) => (
@@ -158,7 +159,9 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
         </header>
 
         <Reveal delay={220} y={12} className="min-w-0">
-          <dl className="panel grid grid-cols-2 gap-x-4 gap-y-5 p-5 sm:p-6">
+          <div className="work-case-dossier">
+            <div className="work-board-cap"><span>Project brief</span><span>{item.year}</span></div>
+            <dl className="work-case-meta">
             {meta.map((entry) => (
               <div key={entry.label} className="min-w-0">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">{entry.label}</dt>
@@ -198,26 +201,32 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               </div>
             ) : null}
           </dl>
+          </div>
         </Reveal>
       </div>
 
       {/* ── Large per-case diagram, always the final static drawing ─────── */}
       <Reveal delay={160} y={14}>
-        <div className="panel case-figure mt-12 p-4 sm:p-6">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">Figure</span>
-            <span className="font-mono text-[10px] text-[var(--fg-subtle)]">{item.year}</span>
+        <div className="work-case-exhibit">
+          <div className="work-board-cap"><span>Figure 01 / Project map</span><span aria-hidden>⟷</span></div>
+          <div className="case-figure work-case-canvas">
+            <CaseFigure slug={item.slug} />
           </div>
-          <CaseFigure slug={item.slug} />
         </div>
       </Reveal>
 
       {/* ── Two-column reading layout: sticky TOC + body (section 5.3) ──── */}
-      <div className="mt-14 grid grid-cols-1 gap-12 min-[1100px]:grid-cols-[220px_minmax(0,1fr)] min-[1100px]:gap-16">
-        <aside className="min-w-0 self-start min-[1100px]:sticky min-[1100px]:top-28">
-          <div className="hidden min-[1100px]:block">
-            <CaseToc sections={item.sections.map((section) => ({ id: section.id, heading: section.heading }))} />
-          </div>
+      <div className="work-case-reading">
+        <aside className="work-case-toc min-w-0 self-start min-[1100px]:sticky min-[1100px]:top-28">
+          <CaseToc sections={item.sections.map((section) => ({ id: section.id, heading: section.heading }))} />
+          <details className="work-case-toc-mobile">
+            <summary>On this page</summary>
+            <ol>
+              {item.sections.map((section) => (
+                <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>
+              ))}
+            </ol>
+          </details>
         </aside>
 
         <div className="min-w-0">
@@ -240,13 +249,13 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
             </Reveal>
           ) : null}
 
-          <Reveal as="div" delay={220} y={0} className="mt-14 flex max-w-[74ch] flex-col gap-12">
+          <Reveal as="div" delay={220} y={0} className="work-case-chapters">
             {item.sections.map((section, i) => {
               const findings = item.slug === "llm-agent-security-lab" && section.id === "findings-and-controls"
                 ? parseFindings(section.paragraphs)
                 : null;
               return (
-                <section key={section.id} id={section.id} className="scroll-mt-32">
+                <section key={section.id} id={section.id} className="work-case-chapter scroll-mt-32">
                   <div className="flex items-center gap-3">
                     <span aria-hidden className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">
                       {String(i + 1).padStart(2, "0")}
