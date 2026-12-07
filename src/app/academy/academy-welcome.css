@@ -88,3 +88,17 @@
 .academy-welcome .aw-code summary:focus-visible { outline: 3px solid var(--aw-blue); outline-offset: 3px; }
 .academy-welcome .aw-access-confirmation { border-radius: 8px; padding: .8rem; background: #edf5ec; }
 .academy-welcome .aw-access-confirmation p { margin-top: .3rem; }
+
+.academy-welcome .aw-program ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.academy-welcome .aw-program li { border-top: 3px solid #9baaf4; }
+.academy-welcome .aw-program li .aw-phase {
+  color: var(--aw-blue); font: 700 .76rem/1.35 var(--font-mono, monospace); text-transform: uppercase; letter-spacing: .06em;
+}
+.academy-welcome .aw-program li h3 { font-size: clamp(1.28rem, 2vw, 1.55rem); }
+.academy-welcome .aw-lab { margin-top: 1rem; padding: clamp(1rem, 2.5vw, 1.45rem); border-radius: 11px; background: #edf0fc; }
+.academy-welcome .aw-lab h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.033em; }
+.academy-welcome .aw-lab p { max-width: 69ch; margin-top: .35rem; color: var(--aw-muted); line-height: 1.5; }
+.academy-welcome .aw-admission { padding-top: 0; }
+@media (max-width: 660px) {
+  .academy-welcome .aw-program ol { grid-template-columns: 1fr; }
+}
