@@ -155,7 +155,23 @@ export default async function HomePage({
               </p>
               <p>
                 <Link className="plain about-link" href="/about">
-                  More about my background{" "}<span className="about-link-arrow" aria-hidden="true">↗</span>
+                  More about my background{" "}
+                  <svg
+                    className="about-link-arrow"
+                    aria-hidden="true"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M3 13 13 3M5 3h8v8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </Link>
               </p>
             </div>
