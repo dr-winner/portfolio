@@ -202,3 +202,50 @@
 }
 .error-diagram strong { color:#c5ff55; font-size:clamp(3.5rem,9vw,8rem); line-height:1; }
 @media(max-width:700px) { .editorial-error { grid-template-columns:minmax(0,1fr); } }
+
+/* Display-only, self-hosted. Body copy and the existing serif accents stay put. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --editorial-display: "Space Grotesk", system-ui, sans-serif;
+}
+.premium-home :is(.hero h1, .hero-role, .hero-tagline, .heading, .case-info h3),
+.editorial-public :is(h1, .editorial-heading, .depth-card h3),
+.academy-shell :is(#academy-title, #clinic-title) {
+  font-family: var(--editorial-display);
+  letter-spacing: -.048em;
+}
+.editorial-public :is(.work-atlas h1, .work-case-hero h1, .profile-hero h1, .tool-masthead h1, .editorial-error h1) {
+  letter-spacing: -.048em;
+}
+.premium-home .hero h1 { font-weight: 700; }
+.editorial-public .depth-card h3 { letter-spacing: -.032em; }
+
+/* Project cards respond on either hover or focus without taking focus themselves. */
+.editorial-public .depth-card {
+  transition: border-color .22s ease, box-shadow .24s ease, transform .25s ease;
+}
+.editorial-public .depth-card:focus-visible {
+  outline: 2px solid #213fdd;
+  outline-offset: 4px;
+}
+.editorial-public .depth-card:is(:hover,:focus-visible) {
+  border-color: #8d9bde;
+  box-shadow: 0 16px 28px -20px #26389a94;
+}
+.editorial-public .depth-card .depth-visual {
+  overflow: hidden;
+}
+.editorial-public .depth-card .depth-visual > * {
+  transition: transform .46s cubic-bezier(.2,.8,.25,1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-public .depth-card:is(:hover,:focus-visible) .depth-visual > * {
+    transform: scale(1.035);
+  }
+}

@@ -1147,3 +1147,55 @@
   display: inline-block;
   vertical-align: -.15em;
 }
+
+/* Give the glyph a spring and a little lean without moving its hitbox. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .premium-home .name-letter { --glyph-lean: -5deg; }
+  .premium-home .name-letter:nth-child(even) { --glyph-lean: 5deg; }
+  .premium-home .name-letter > span {
+    transition: transform 370ms cubic-bezier(.18,1.55,.38,1), color 170ms ease;
+  }
+  .premium-home .name-letter:hover > span {
+    transform: translateY(-.2em) scale(1.18) rotate(var(--glyph-lean));
+  }
+  .premium-home .name-letter:has(+ .name-letter:hover) > span,
+  .premium-home .name-letter:hover + .name-letter > span {
+    transform: translateY(-.065em) scale(1.04);
+  }
+}
+.premium-home .case-art { overflow: hidden; }
+.premium-home .case-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,transparent 26%,#a8c4ff25 49%,transparent 71%);
+  pointer-events: none;
+  transform: translateX(-110%);
+}
+.premium-home .case-art-accent {
+  transition: filter .2s ease;
+}
+.premium-home .case-links .case-arrow,
+.premium-home .work-index-link .case-arrow {
+  transition: transform .23s cubic-bezier(.2,.8,.25,1);
+}
+.premium-home .case-tile:is(:hover,:focus-within) .case-art-accent {
+  filter: drop-shadow(0 0 4px var(--art-accent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .premium-home .case-tile:is(:hover,:focus-within) { transform: translateY(-5px); }
+  .premium-home .case-tile:is(:hover,:focus-within) .case-art::after {
+    animation: portfolio-case-light .82s ease-out both;
+  }
+  .premium-home .case-links a:is(:hover,:focus-visible) .case-arrow,
+  .premium-home .work-index-link:is(:hover,:focus-visible) .case-arrow {
+    transform: translate(3px,-3px);
+  }
+}
+@keyframes portfolio-case-light {
+  to { transform: translateX(110%); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .premium-home .hero-role::after { transition: width .35s cubic-bezier(.2,.8,.25,1); }
+  .premium-home .hero-role:hover::after { width: clamp(75px,45%,240px); }
+}
