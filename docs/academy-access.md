@@ -41,3 +41,14 @@ the admin queue, use the database-backed approval flow for all new students.
 
 Previously public copies, older deployments, and public Git history aren't
 made private by this access system.
+
+### Existing portfolio Neon schema
+
+For the original portfolio deployment with a Neon `DATABASE_URL` scoped to
+`schema=portfolio`, the owner can opt in with
+`ACADEMY_USE_PORTFOLIO_DATABASE=1` in Production instead of supplying a new URL.
+For the first production deployment only, set
+`ACADEMY_BOOTSTRAP_PORTFOLIO_DATABASE=1`. That build adds and verifies only
+`portfolio.academy_waitlist_requests`, stopping before publishing if preparation
+fails. Disable the bootstrap flag after activation. A dedicated
+`ACADEMY_DATABASE_URL` still takes precedence over reuse.
