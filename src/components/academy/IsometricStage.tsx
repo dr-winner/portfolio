@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import type { AcademyLesson, LessonStep } from "@/content/academy-lessons";
 
 interface IsometricStageProps {
   step: LessonStep;
   lesson?: AcademyLesson;
   isPaused: boolean;
-  onTogglePause: () => void;
-  onReplay: () => void;
-  onToggleFullscreen?: () => void;
-  isFullscreen?: boolean;
+  zoomed: boolean;
 }
 
 const INK = "#211e1b";
@@ -646,8 +643,8 @@ export function IsometricStage({
   step,
   lesson,
   isPaused,
+  zoomed,
 }: IsometricStageProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [replayCount, setReplayCount] = useState(0);
 
   useEffect(() => {
@@ -1885,14 +1882,16 @@ export function IsometricStage({
     };
   }, [lesson, step, isPaused]);
 
+  const [left, top, width, height] = scene.viewBox.split(/[\s,]+/).map(Number);
+  const viewBox = zoomed && width > 0 && height > 0
+    ? [left + width / 6, top + height / 6, width * 2 / 3, height * 2 / 3].join(" ")
+    : scene.viewBox;
+
   return (
-    <div
-      ref={containerRef}
-      className="relative overflow-hidden bg-[#f5efe6] w-full min-h-[380px] sm:min-h-[460px] flex items-center justify-center select-none"
-    >
+    <div className="academy-scene">
       <svg
         key={`stage-${lesson?.id ?? "default"}-${replayCount}`}
-        viewBox={scene.viewBox}
+        viewBox={viewBox}
         className="h-full w-full object-contain"
         preserveAspectRatio="xMidYMid meet"
       >

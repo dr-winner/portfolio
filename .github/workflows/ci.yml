@@ -22,6 +22,16 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm audit --audit-level=moderate
+      - run: npm run build
+      - name: Verify framework scripts match the document CSP
+        shell: bash
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3030 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --silent --show-error --fail \
+            http://127.0.0.1:3030/sitemap.xml > /dev/null
+          node scripts/check-document-csp.mjs http://127.0.0.1:3030
       - name: Record portfolio CI evidence
         shell: bash
         run: |
@@ -31,6 +41,6 @@ jobs:
             printf '[Workflow run %s, attempt %s](%s/%s/actions/runs/%s/attempts/%s)\n\n' \
               "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SERVER_URL" \
               "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-            printf 'Passed: dependency install, type check, lint, portfolio tests and dependency audit.\n\n'
+            printf 'Passed: dependency install, type check, lint, portfolio tests, dependency audit, production build and document CSP checks.\n\n'
             printf 'Scope: this portfolio repository only. Not evidence of a standalone lab run, alert delivery or production verification.\n'
           } >> "$GITHUB_STEP_SUMMARY"

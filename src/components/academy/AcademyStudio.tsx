@@ -151,13 +151,22 @@ const additionalCurriculumChapters = [
   { id: "chapter-9", number: "09", title: "Case Studies", lessonCount: 4, color: "slate" },
 ];
 
+const studioTabs = [
+  { key: "interactive", label: "Learn", icon: "book" },
+  { key: "practice", label: "Practice", icon: "settings" },
+  { key: "lab", label: "Design Lab", icon: "window" },
+  { key: "cheatsheets", label: "Cheatsheets", icon: "sheets" },
+  { key: "cohort", label: "Cohort 1", icon: "sparkles" },
+] as const;
+
 export function AcademyStudio() {
   const [activeLessonId, setActiveLessonId] = useState<string>("lesson-1-1");
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [zoomed, setZoomed] = useState(false);
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activeTab, setActiveTab] = useState<"interactive" | "practice" | "lab" | "cheatsheets" | "cohort">("interactive");
@@ -169,6 +178,9 @@ export function AcademyStudio() {
 
   const guideContentRef = useRef<HTMLDivElement>(null);
   const studioRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLElement>(null);
+  const expandRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
 
   // Sync theme
   useEffect(() => {
@@ -186,8 +198,9 @@ export function AcademyStudio() {
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      document.documentElement.dataset.layout =
-        w >= 1200 && h >= 560 ? "desktop" : w >= 960 && h >= 600 ? "tablet" : "stack";
+      const layout = w >= 1200 && h >= 560 ? "desktop" : w >= 960 && h >= 600 ? "tablet" : "stack";
+      document.documentElement.dataset.layout = layout;
+      if (layout === "desktop") setSidebarOpen(false);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -279,43 +292,107 @@ export function AcademyStudio() {
     setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
   };
 
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false);
+    menuRef.current?.focus();
+  }, []);
+
   const toggleSidebar = () => {
-    const next = !sidebarOpen;
-    setSidebarOpen(next);
-    document.documentElement.classList.toggle("is-drawer", next);
+    if (sidebarOpen) {
+      closeSidebar();
+      return;
+    }
+    setActiveTab("interactive");
+    setSidebarOpen(true);
   };
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!sidebarOpen) return;
+    root.classList.add("is-drawer");
+    const focusFrame = window.requestAnimationFrame(() =>
+      studioRef.current?.querySelector<HTMLButtonElement>("#drawer-close")?.focus(),
+    );
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      root.classList.remove("is-drawer");
+    };
+  }, [sidebarOpen]);
+
+  const closeFullscreen = useCallback(() => {
+    setIsFullscreen(false);
+    expandRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const root = document.documentElement;
+    root.classList.add("has-full");
+    expandRef.current?.focus({ preventScroll: true });
+    return () => root.classList.remove("has-full");
+  }, [isFullscreen]);
+
+  const replayStep = useCallback(() => {
+    setIsPaused(false);
+    window.dispatchEvent(new Event("scale-replay-step"));
+  }, []);
+
+  const fitDiagram = useCallback(() => setZoomed(false), []);
+
+  const selectStudioTab = (tab: (typeof studioTabs)[number]["key"]) => {
+    setActiveTab(tab);
+    if (sidebarOpen) closeSidebar();
+  };
+
+  const tabButtons = studioTabs.map(({ key, label, icon }) => (
+    <button
+      key={key}
+      className={`nav__item ${activeTab === key ? "btn-pop is-active" : ""}`}
+      type="button"
+      aria-pressed={activeTab === key}
+      onClick={() => selectStudioTab(key)}
+    >
+      <DtsIcon name={icon} size={17} />
+      <span>{label}</span>
+    </button>
+  ));
 
   // Keyboard navigation matching Designed to Scale
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       const activeEl = document.activeElement;
-      if (
-        activeEl instanceof HTMLInputElement ||
-        activeEl instanceof HTMLTextAreaElement ||
-        activeEl instanceof HTMLSelectElement ||
-        searchOpen
-      ) {
-        return;
-      }
-
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen((prev) => !prev);
-        return;
-      }
-
       if (e.key === "Escape") {
         if (searchOpen) setSearchOpen(false);
-        if (isFullscreen) setIsFullscreen(false);
-        if (document.documentElement.classList.contains("is-drawer")) {
-          document.documentElement.classList.remove("is-drawer");
-          setSidebarOpen(false);
+        else if (isFullscreen) closeFullscreen();
+        else if (sidebarOpen) closeSidebar();
+        return;
+      }
+
+      if (isFullscreen && e.key === "Tab") {
+        const buttons = stageRef.current?.querySelectorAll<HTMLButtonElement>(".stage__tools button:not(:disabled)");
+        if (!buttons?.length) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (!stageRef.current?.contains(activeEl) || (e.shiftKey && activeEl === first) || (!e.shiftKey && activeEl === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+        return;
+      }
+      if (isFullscreen && (e.key === "ArrowRight" || e.key === "ArrowLeft")) return;
+      if (activeEl instanceof HTMLInputElement || activeEl instanceof HTMLTextAreaElement || activeEl instanceof HTMLSelectElement || searchOpen) return;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        if (!isFullscreen) {
+          e.preventDefault();
+          setSearchOpen(true);
         }
         return;
       }
 
       const studio = studioRef.current?.getBoundingClientRect();
-      if (!studio || studio.top > window.innerHeight * 0.38 || studio.bottom < 120) return;
+      if (!isFullscreen && (!studio || studio.top > window.innerHeight * 0.38 || studio.bottom < 120)) return;
+      if (activeTab !== "interactive") return;
       if (e.key === " " && (activeEl instanceof HTMLButtonElement || activeEl instanceof HTMLAnchorElement)) return;
 
       if (e.key === "ArrowRight") {
@@ -326,19 +403,19 @@ export function AcademyStudio() {
         goToPrevStep();
       } else if (e.key === "r" || e.key === "R") {
         e.preventDefault();
-        setIsPaused(false);
+        replayStep();
       } else if (e.key === " ") {
         e.preventDefault();
         setIsPaused((p) => !p);
       } else if (e.key === "0") {
         e.preventDefault();
-        // Fit
+        fitDiagram();
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goToNextStep, goToPrevStep, searchOpen, isFullscreen]);
+  }, [goToNextStep, goToPrevStep, searchOpen, isFullscreen, sidebarOpen, activeTab, closeFullscreen, closeSidebar, fitDiagram, replayStep]);
 
   const isLastStep = activeStepIdx === currentLesson.steps.length - 1;
   const nextButtonLabel = isLastStep
@@ -359,6 +436,7 @@ export function AcademyStudio() {
           aria-expanded={sidebarOpen}
           aria-controls="sidebar"
           onClick={toggleSidebar}
+          ref={menuRef}
         >
           <DtsIcon name="menu" size={19} stroke={2.2} />
         </button>
@@ -377,46 +455,7 @@ export function AcademyStudio() {
         </Link>
 
         <nav className="nav" aria-label="Academy navigation">
-          <button
-            className={`nav__item ${activeTab === "interactive" ? "btn-pop is-active" : ""}`}
-            type="button"
-            onClick={() => setActiveTab("interactive")}
-          >
-            <DtsIcon name="book" size={17} />
-            <span>Learn</span>
-          </button>
-          <button
-            className={`nav__item ${activeTab === "practice" ? "btn-pop is-active" : ""}`}
-            type="button"
-            onClick={() => setActiveTab("practice")}
-          >
-            <DtsIcon name="settings" size={17} />
-            <span>Practice</span>
-          </button>
-          <button
-            className={`nav__item ${activeTab === "lab" ? "btn-pop is-active" : ""}`}
-            type="button"
-            onClick={() => setActiveTab("lab")}
-          >
-            <DtsIcon name="window" size={17} />
-            <span>Design Lab</span>
-          </button>
-          <button
-            className={`nav__item ${activeTab === "cheatsheets" ? "btn-pop is-active" : ""}`}
-            type="button"
-            onClick={() => setActiveTab("cheatsheets")}
-          >
-            <DtsIcon name="sheets" size={17} />
-            <span>Cheatsheets</span>
-          </button>
-          <button
-            className={`nav__item ${activeTab === "cohort" ? "btn-pop is-active" : ""}`}
-            type="button"
-            onClick={() => setActiveTab("cohort")}
-          >
-            <DtsIcon name="sparkles" size={17} />
-            <span>Cohort 1</span>
-          </button>
+          {tabButtons}
         </nav>
 
         <button
@@ -499,14 +538,16 @@ export function AcademyStudio() {
                 type="button"
                 aria-label="Close menu"
                 onClick={() => {
-                  document.documentElement.classList.remove("is-drawer");
-                  setSidebarOpen(false);
+                  closeSidebar();
                 }}
               >
                 <DtsIcon name="close" size={18} stroke={2.2} />
               </button>
             </div>
 
+            <nav className="drawer-nav" aria-label="Academy tools">
+              {tabButtons}
+            </nav>
             <nav className="course" id="course">
               {academyChapters.map((chapter) => {
                 const isOpen = openChapters[chapter.id] ?? false;
@@ -660,8 +701,7 @@ export function AcademyStudio() {
             className="drawer-backdrop"
             id="drawer-backdrop"
             onClick={() => {
-              document.documentElement.classList.remove("is-drawer");
-              setSidebarOpen(false);
+              closeSidebar();
             }}
           />
 
@@ -694,7 +734,13 @@ export function AcademyStudio() {
             </div>
 
             {/* Stage Canvas Card */}
-            <section className="card stage">
+            <section
+              ref={stageRef}
+              className={`card stage${isFullscreen ? " is-full" : ""}`}
+              role={isFullscreen ? "dialog" : undefined}
+              aria-modal={isFullscreen ? true : undefined}
+              aria-label="Lesson diagram"
+            >
               {/* Floating HUD Chips */}
               <div className="stage__hud" id="hud">
                 {currentStep.hudMetrics.map((metric, i) => {
@@ -723,17 +769,32 @@ export function AcademyStudio() {
                   id="fit"
                   type="button"
                   title="Back to the whole diagram (0)"
-                  onClick={() => {}}
+                  onClick={fitDiagram}
+                  aria-label="Fit whole diagram"
+                  disabled={!zoomed}
                 >
                   <DtsIcon name="zoomOut" size={15} stroke={2} />
                   <span>Fit</span>
                 </button>
                 <button
                   className="tool"
+                  id="zoom"
+                  type="button"
+                  title="Zoom in on the center"
+                  aria-label="Zoom in on the diagram"
+                  onClick={() => setZoomed(true)}
+                  disabled={zoomed}
+                >
+                  <DtsIcon name="zoomIn" size={15} stroke={2} />
+                  <span>Zoom</span>
+                </button>
+                <button
+                  className="tool"
                   id="replay"
                   type="button"
                   title="Replay this step (R)"
-                  onClick={() => setIsPaused(false)}
+                  aria-label="Replay this step"
+                  onClick={replayStep}
                 >
                   <DtsIcon name="replay" size={15} stroke={2} />
                   <span>Replay</span>
@@ -742,7 +803,8 @@ export function AcademyStudio() {
                   className={`tool ${isPaused ? "is-on" : ""}`}
                   id="pause"
                   type="button"
-                  title="Pause traffic (Space)"
+                  title={isPaused ? "Resume traffic (Space)" : "Pause traffic (Space)"}
+                  aria-label={isPaused ? "Resume traffic" : "Pause traffic"}
                   onClick={() => setIsPaused((p) => !p)}
                 >
                   <DtsIcon name={isPaused ? "play" : "pause"} size={15} stroke={2} />
@@ -752,9 +814,11 @@ export function AcademyStudio() {
                   className="tool tool--expand"
                   id="expand"
                   type="button"
-                  title="Full screen"
-                  aria-label="Show the diagram full screen"
-                  onClick={() => setIsFullscreen((f) => !f)}
+                  title={isFullscreen ? "Exit full screen" : "Full screen"}
+                  aria-label={isFullscreen ? "Exit full screen" : "Show the diagram full screen"}
+                  aria-pressed={isFullscreen}
+                  ref={expandRef}
+                  onClick={() => isFullscreen ? closeFullscreen() : setIsFullscreen(true)}
                 >
                   <DtsIcon name={isFullscreen ? "collapse" : "expand"} size={15} stroke={2} />
                 </button>
@@ -766,10 +830,7 @@ export function AcademyStudio() {
                   step={currentStep}
                   lesson={currentLesson}
                   isPaused={isPaused}
-                  onTogglePause={() => setIsPaused((p) => !p)}
-                  onReplay={() => setIsPaused(false)}
-                  isFullscreen={isFullscreen}
-                  onToggleFullscreen={() => setIsFullscreen((f) => !f)}
+                  zoomed={zoomed}
                 />
               </div>
 
