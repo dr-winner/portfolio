@@ -643,12 +643,6 @@
 }
 
 /* Motion follows the content hierarchy and the simulated security decision. */
-.premium-home .hero-intro h1 span {
-  display: inline-block;
-  animation: portfolio-name-arrive 720ms cubic-bezier(.18,.8,.22,1) both;
-}
-.premium-home .hero-intro h1 span:nth-child(2) { animation-delay: 140ms; }
-.premium-home .hero-intro h1 span:nth-child(3) { animation-delay: 280ms; }
 .premium-home .hero .console {
   animation: portfolio-enter 580ms cubic-bezier(.18,.8,.22,1) both;
 }
@@ -825,7 +819,7 @@
 .premium-home .hero-surface {
   --plot: repeating-linear-gradient(90deg, #c7d3ff1c 0 1px, transparent 1px 48px),
     repeating-linear-gradient(0deg, #c7d3ff1c 0 1px, transparent 1px 48px);
-  --cobalt-field: radial-gradient(ellipse at 92% 20%, #4866f2 0%, transparent 65%),
+  --cobalt-field: radial-gradient(ellipse at 52% 50%, #688affc9 0%, #4c6ffc8c 22%, transparent 61%),
     linear-gradient(148deg, #203bd1, #172b91 58%, #101a54);
   position: relative;
   isolation: isolate;
@@ -939,10 +933,6 @@
 }
 .premium-home .hero-focus li:nth-child(2) { animation-delay: 690ms; }
 .premium-home .hero-focus li:nth-child(3) { animation-delay: 860ms; }
-@keyframes portfolio-name-arrive {
-  from { transform: translateY(13px); color: #243eaf; }
-  to { transform: translateY(0); color: inherit; }
-}
 @keyframes portfolio-role-rule {
   from { transform: scaleX(.1); }
   to { transform: scaleX(1); }
@@ -952,38 +942,49 @@
   to { transform: translateY(0); }
 }
 
-/* Move the accent through the role's actual lettering, not an extra UI element. */
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  /* The inline gradient leaves the existing underline separate. */
-  .premium-home .hero-role .role-text {
-    background-image: linear-gradient(100deg,
-      #213fdd 0 35%, #111f6b 43%, #223dc0 50%, #213fdd 59% 100%);
-    background-size: 260% 100%;
-    background-position: 100% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: portfolio-role-sweep 7.9s ease-in-out infinite paused;
+/* Keep layout and pointer hitboxes steady while just the hovered glyph lifts. */
+.premium-home .name-word,
+.premium-home .name-letter,
+.premium-home .name-letter > span {
+  display: inline-block;
+}
+.premium-home .name-letter > span {
+  transform-origin: center 78%;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .premium-home .name-letter > span {
+    transition: transform 340ms cubic-bezier(.2,1.48,.35,1), color 170ms ease;
   }
-  .premium-home .hero:has(.hero-demo .console[data-playing="true"]) .role-text {
-    animation-play-state: running;
+  .premium-home .name-letter:has(+ .name-letter:hover) > span,
+  .premium-home .name-letter:hover + .name-letter > span {
+    transform: translateY(-.045em) scale(1.035);
+  }
+  .premium-home .name-letter:hover > span {
+    position: relative;
+    z-index: 1;
+    color: var(--blue);
+    transform: translateY(-.15em) scale(1.13);
   }
 }
-/* The role enters even on a narrow screen where the demo starts below the fold. */
-.premium-home .hero-intro .hero-role {
-  animation: portfolio-role-arrive 790ms cubic-bezier(.18,.8,.22,1) 230ms both;
+.premium-home .hero-surface::before,
+.premium-home .hero-demo::before {
+  background-size: auto, auto, 175% 160%, 100% 100%;
+  background-position: 0 0, 0 0, 7% 14%, center;
+  animation: portfolio-field-drift 15s ease-in-out infinite paused;
 }
-@keyframes portfolio-role-arrive {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(0); }
+.premium-home .hero-surface:has(.console[data-playing="true"])::before,
+.premium-home .hero-demo:has(.console[data-playing="true"])::before {
+  animation-play-state: running;
 }
-@keyframes portfolio-role-sweep {
-  0% { background-position: 100% 50%; }
-  25%, 100% { background-position: 0% 50%; }
+@keyframes portfolio-field-drift {
+  0%, 100% { background-position: 0 0, 0 0, 7% 14%, center; }
+  50% { background-position: 0 0, 0 0, 28% 80%, center; }
 }
-@media (forced-colors: active) {
-  .premium-home .hero-role .role-text {
-    background: none;
-    color: CanvasText;
+@media (prefers-reduced-motion: reduce) {
+  .premium-home .name-letter:hover > span,
+  .premium-home .name-letter:has(+ .name-letter:hover) > span,
+  .premium-home .name-letter:hover + .name-letter > span {
+    transform: none;
   }
 }
