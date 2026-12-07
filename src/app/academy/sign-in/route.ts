@@ -35,14 +35,14 @@ export async function POST(request: NextRequest) {
   }
 
   const next = academyDestination(form.get("next"));
-  if (!academyMemberAccessReady()) return go(`/academy?next=${next}&error=unavailable`);
+  if (!academyMemberAccessReady()) return go(`/academy/access?next=${next}&error=unavailable`);
   let session: string | null;
   try {
     session = await createAcademyMemberSession(form.get("code")?.trim() ?? "");
   } catch {
-    return go(`/academy?next=${next}&error=unavailable`);
+    return go(`/academy/access?next=${next}&error=unavailable`);
   }
-  if (!session) return go(`/academy?next=${next}&error=invalid`);
+  if (!session) return go(`/academy/access?next=${next}&error=invalid`);
 
   const response = go(academyMemberPath(next));
   response.cookies.set(academyCookie, session, {

@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 function go(next: string, status: string) {
   return new NextResponse(null, {
     status: 303,
-    headers: { Location: `/academy?next=${next}&request=${status}`, "Cache-Control": "private, no-store" },
+    headers: { Location: `/academy/access?next=${next}&request=${status}`, "Cache-Control": "private, no-store" },
   });
 }
 

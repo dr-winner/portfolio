@@ -16,7 +16,7 @@ for (const [path, next] of [["/academy/studio", "studio"], ["/academy/resilient-
       assert.match(result.headers.get("content-type"), /text\/x-component/);
     } else {
       assert.equal(result.status, 307);
-      assert.equal(location(result).pathname, "/academy");
+      assert.equal(location(result).pathname, "/academy/access");
       assert.equal(location(result).searchParams.get("next"), next);
     }
     assert.match(result.headers.get("cache-control"), /no-store/);
@@ -26,7 +26,15 @@ for (const [path, next] of [["/academy/studio", "studio"], ["/academy/resilient-
 
 const publicPage = await check("/academy");
 assert.equal(publicPage.status, 200);
-assert.match(await publicPage.text(), /Student sign-in/);
+const landing = await publicPage.text();
+assert.match(landing, /One program, two stages/);
+assert.doesNotMatch(landing, /Student sign-in|name="code"|mailto:|email Richard to ask for an invite/i);
+assert.match(landing, /href="(?:#program|\/academy\/access)"/);
+const access = await check("/academy/access");
+assert.equal(access.status, 200);
+const entry = await access.text();
+assert.match(entry, /Academy access/);
+assert.doesNotMatch(entry, /mailto:|email Richard to ask for an invite/i);
 for (const path of ["/", "/work", "/about", "/contact"]) assert.equal((await check(path)).status, 200);
 
 // Lesson data belongs in authenticated responses, not public bundles.
