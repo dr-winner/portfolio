@@ -56,17 +56,21 @@ export default async function HomePage({
         <div className="hero-surface">
           <section className="wrap hero" aria-labelledby="hero-title">
             <div className="hero-intro">
-              <h1 id="hero-title">
+              <h1 id="hero-title" aria-label={site.name}>
                 {site.name.split(" ").map((word, index) => (
                   <Fragment key={word}>
                     {index > 0 ? " " : null}
-                    <span>{word}</span>
+                    <span className="name-word" aria-hidden="true">
+                      {Array.from(word).map((letter, offset) => (
+                        <span className="name-letter" key={offset}>
+                          <span>{letter}</span>
+                        </span>
+                      ))}
+                    </span>
                   </Fragment>
                 ))}
               </h1>
-              <p className="hero-role">
-                <span className="role-text">Application &amp; AI/LLM Security Engineer</span>
-              </p>
+              <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
               <ul className="hero-focus" aria-label="Focus areas" role="list">
                 <li>Web &amp; API Pentesting</li>
                 <li>AI Agent Security</li>
