@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MergeRoom } from "@/components/site/MergeRoom";
-import { SectionLabel } from "@/components/site/SectionLabel";
+import "../tool-pages.css";
 
 export const metadata: Metadata = {
   title: "The Merge Room",
@@ -11,27 +11,40 @@ export const metadata: Metadata = {
 
 export default function MergeRoomPage() {
   return (
-    <div className="shell pb-[clamp(72px,9vw,128px)] pt-[clamp(40px,7vh,76px)]">
-      <header className="max-w-3xl">
-        <SectionLabel title="Product security review" />
-        <h1 className="editorial-heading">
-          The Merge Room.
-        </h1>
-        <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--signal)]">
-          Ticket 409 · AI-assisted refunds · 90-second review
-        </p>
-        <p className="mt-4 max-w-[62ch] text-pretty leading-[var(--leading-body)] text-[var(--fg-muted)]">
-          A support assistant can suggest a $450 refund. You’re reviewing the pull request before the feature
-          ships. What would you require?
-        </p>
+    <div className="tool-page merge-review">
+      <header className="tool-masthead">
+        <div className="editorial-container tool-masthead-grid">
+          <div>
+            <p className="tool-eyebrow">Product security / Review exercise</p>
+            <h1>The <em>Merge Room.</em></h1>
+            <p className="tool-deck">A support assistant can suggest a $450 refund. You’re reviewing the pull request before it ships. What would you require?</p>
+          </div>
+          <div className="tool-docket">
+            <p className="tool-eyebrow">Review brief</p>
+            <dl>
+              <div><dt>Ticket</dt><dd>409 / Refund assistant</dd></div>
+              <div><dt>Format</dt><dd>Fictional · Read-only</dd></div>
+              <div><dt>Length</dt><dd>About 90 seconds</dd></div>
+            </dl>
+            <a className="tool-jump" href="#merge-room-brief">Open the review <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
       </header>
-      <MergeRoom />
-      <Link
-        href="/work/llm-agent-security-lab"
-        className="mt-8 inline-block underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--signal)]"
-      >
-        Read the agent security case study <span aria-hidden="true">→</span>
-      </Link>
+
+      <div className="editorial-container tool-content merge-workspace">
+        <MergeRoom />
+        <section className="tool-section tool-banner">
+          <div>
+            <p className="tool-eyebrow">Related / Case study</p>
+            <h2>From decision to evidence.</h2>
+            <p>See how the agent security lab documents policy checks and audit evidence.</p>
+          </div>
+          <div className="tool-actions">
+            <Link className="tool-primary" href="/work/llm-agent-security-lab">Read the case study <span aria-hidden="true">↗</span></Link>
+            <Link href="/release-room">Try the release review <span aria-hidden="true">↗</span></Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

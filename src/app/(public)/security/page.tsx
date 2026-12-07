@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Reveal } from "@/components/motion/Reveal";
-import { CaseToc } from "@/components/site/CaseToc";
 import { CopyButton } from "@/components/site/CopyButton";
-import { SectionLabel } from "@/components/site/SectionLabel";
+import "../tool-pages.css";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -64,107 +62,65 @@ const protections: { label: string; text: string }[] = [
 
 export default function SecurityPage() {
   return (
-    <div className="shell pb-[clamp(72px,9vw,128px)] pt-[clamp(40px,7vh,76px)]">
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-        <header className="min-w-0">
-          <Reveal y={8}>
-            <SectionLabel title="Security" />
-          </Reveal>
-          <h1 className="editorial-heading">How this site is secured.</h1>
-        </header>
-        <Reveal delay={200} y={10}>
-          <p className="max-w-[52ch] text-pretty text-[length:var(--step-0)] leading-[var(--leading-body)] text-[var(--fg-muted)] lg:justify-self-end">
-            This is a personal site, but I hold it to the standard I would expect from a product team. Here is exactly
-            what it sends and what that buys.
-          </p>
-        </Reveal>
-      </div>
-
-      <div className="mt-12 grid grid-cols-1 gap-12 min-[1100px]:grid-cols-[220px_minmax(0,1fr)] min-[1100px]:gap-16">
-        <aside className="min-w-0 self-start min-[1100px]:sticky min-[1100px]:top-28">
-          <div className="hidden min-[1100px]:block">
-            <CaseToc
-              sections={[
-                { id: "headers", heading: "Response headers" },
-                { id: "protections", heading: "What they buy" },
-                { id: "report", heading: "Report an issue" },
-              ]}
-            />
+    <div className="tool-page security-review">
+      <header className="tool-masthead">
+        <div className="editorial-container tool-masthead-grid">
+          <div>
+            <p className="tool-eyebrow">Portfolio / Security notes</p>
+            <h1>How this site <em>is secured.</em></h1>
+            <p className="tool-deck">What the site sends on every response, what each control does, and how to report an issue.</p>
           </div>
-        </aside>
-
-        <div className="min-w-0">
-          <section id="headers" className="scroll-mt-32">
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">01</span>
-              <span aria-hidden className="h-px flex-1 bg-[var(--line)]" />
-            </div>
-            <h2 className="mt-3 text-[length:var(--step-2)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em]">
-              The real response headers
-            </h2>
-            <p className="mt-3 max-w-[62ch] text-pretty text-[13.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-              Copied from the live server response. The nonce is regenerated for every request, so what you see below
-              stands in for the rotating value.
-            </p>
-            <div className="shiki-host shiki-plain mt-6">
-              <div className="absolute right-2.5 top-2.5 z-10">
-                <CopyButton value={headersSnippet()} />
-              </div>
-              <pre className="font-mono text-[11.5px] leading-[1.7]">
-                <code className="overflow-wrap-anywhere">{headersSnippet()}</code>
-              </pre>
-            </div>
-          </section>
-
-          <section id="protections" className="mt-16 scroll-mt-32">
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">02</span>
-              <span aria-hidden className="h-px flex-1 bg-[var(--line)]" />
-            </div>
-            <h2 className="mt-3 text-[length:var(--step-2)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em]">
-              What each header buys
-            </h2>
-            <dl className="mt-6 grid gap-3">
-              {protections.map((item) => (
-                <div key={item.label} className="panel-quiet grid gap-1.5 p-5 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-6">
-                  <dt className="text-[13.5px] font-medium text-[var(--fg)]">{item.label}</dt>
-                  <dd className="text-pretty text-[13px] leading-[var(--leading-body)] text-[var(--fg-muted)]">{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section id="report" className="mt-16 scroll-mt-32">
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">03</span>
-              <span aria-hidden className="h-px flex-1 bg-[var(--line)]" />
-            </div>
-            <h2 className="mt-3 text-[length:var(--step-2)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em]">
-              Report an issue
-            </h2>
-            <div className="panel mt-6 border-[var(--amber)]/40 p-6">
-              <p className="text-pretty text-[13.5px] leading-[var(--leading-body)]">
-                If you find a security issue on this site, email{" "}
-                <a
-                  href={`mailto:${site.email}`}
-                  className="link-sweep is-active py-4 text-[var(--fg)] underline decoration-[var(--amber)] decoration-2 underline-offset-4 no-underline"
-                >
-                  {site.email}
-                </a>{" "}
-                with the details. Please don&apos;t run scanners against it, try to take it down, or access data that
-                isn&apos;t yours. I&apos;ll reply, and I&apos;m happy to credit you here if you&apos;d like.
-              </p>
-              <p className="mt-4">
-                <Link
-                  href="/.well-known/security.txt"
-                  className="link-sweep inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--signal)] no-underline"
-                >
-                  security.txt
-                </Link>
-              </p>
-            </div>
-          </section>
+          <div className="tool-docket">
+            <p className="tool-eyebrow">Surface / This website</p>
+            <ol>
+              <li><a href="#headers"><span>01</span> View response headers</a></li>
+              <li><a href="#protections"><span>02</span> Read the control notes</a></li>
+              <li><a href="#report"><span>03</span> Report a finding</a></li>
+            </ol>
+          </div>
         </div>
+      </header>
+
+      <div className="editorial-container tool-content">
+        <section id="headers" className="tool-section tool-headers">
+          <div>
+            <p className="tool-eyebrow">01 / Response</p>
+            <h2>The real response headers.</h2>
+            <p>The nonce is regenerated per request. The placeholder below stands in for that rotating value.</p>
+          </div>
+          <div className="tool-code">
+            <div className="tool-code-head">
+              <span className="tool-eyebrow">HTTP response / Security</span>
+              <CopyButton value={headersSnippet()} />
+            </div>
+            <pre tabIndex={0} aria-label="Security response headers"><code>{headersSnippet()}</code></pre>
+          </div>
+        </section>
+
+        <section id="protections" className="tool-section">
+          <p className="tool-eyebrow">02 / Controls</p>
+          <h2>What each header buys.</h2>
+          <dl className="tool-controls">
+            {protections.map((item, index) => (
+              <div key={item.label}>
+                <span className="tool-eyebrow" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <dt>{item.label}</dt><dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="report" className="tool-section tool-banner">
+          <div>
+            <p className="tool-eyebrow">03 / Responsible disclosure</p>
+            <h2>Report an issue.</h2>
+            <p>Please don’t run scanners, disrupt the site, or access data that isn’t yours. I’ll reply and can credit you if you’d like.</p>
+          </div>
+          <div className="tool-actions">
+            <a className="tool-primary" href={`mailto:${site.email}`}>Email a finding <span aria-hidden="true">↗</span></a>
+            <Link href="/.well-known/security.txt">Read security.txt <span aria-hidden="true">↗</span></Link>
+          </div>
+        </section>
       </div>
     </div>
   );
