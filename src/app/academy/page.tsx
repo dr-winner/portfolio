@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { academyWaitlistReady } from "@/lib/academy-enrollment";
 import { hasAcademySession } from "@/lib/academy-member";
@@ -25,8 +24,8 @@ const program = [
 
 const accessSteps = [
   { title: "Enter your email", detail: "Send a request to join." },
-  { title: "Wait for approval", detail: "Richard reviews requests and sends approved learners an invite code." },
-  { title: "Open the lab", detail: "Sign in with your code and start with the first lesson." },
+  { title: "Wait for approval", detail: "Richard reviews each request. Approved learners get instructions for entering the workspace." },
+  { title: "Open the lab", detail: "Continue to the Academy and start with the first lesson." },
 ];
 
 export default async function AcademyPage({
@@ -48,13 +47,6 @@ export default async function AcademyPage({
 
   return (
     <div className="academy-welcome">
-      <a className="skip-link aw-skip" href="#main">Skip to content</a>
-      <header className="aw-header">
-        <div className="aw-wrap">
-          <Link href="/academy" className="aw-brand"><span aria-hidden="true">RW</span> drWinner Academy</Link>
-          <Link className="aw-text-link" href="/">Back to portfolio <span aria-hidden="true">↗</span></Link>
-        </div>
-      </header>
       <main className="aw-wrap" id="main" tabIndex={-1}>
         <section className="aw-intro aw-intro-public" aria-labelledby="academy-title">
           <div className="aw-intro-copy">
@@ -68,6 +60,15 @@ export default async function AcademyPage({
             ) : (
               <a className="aw-button" href="#program">Explore the program <span aria-hidden="true">↓</span></a>
             )}
+          </div>
+          <div className="aw-workbench-preview" aria-label="Inside the learning workspace">
+            <div className="aw-preview-header"><span>Learning workspace</span><span><i /> Self-paced</span></div>
+            <ol role="list">
+              <li><span aria-hidden="true">01</span><div><strong>Learn the model</strong><p>Visual lessons make each boundary easier to follow.</p></div></li>
+              <li><span aria-hidden="true">02</span><div><strong>Make a decision</strong><p>Choose how a control should handle a simulated situation.</p></div></li>
+              <li><span aria-hidden="true">03</span><div><strong>Review your reasoning</strong><p>See the tradeoffs and compare with the reference design.</p></div></li>
+            </ol>
+            <div className="aw-preview-footer">Simulated exercises · no live systems</div>
           </div>
         </section>
         <section className="aw-practice aw-program" id="program" tabIndex={-1} aria-labelledby="practice-title">
@@ -100,9 +101,6 @@ export default async function AcademyPage({
           </ol>
         </section>
       </main>
-      <footer className="aw-wrap aw-footer">
-        <span>Academy by Richard Winner Duvor</span>
-      </footer>
     </div>
   );
 }

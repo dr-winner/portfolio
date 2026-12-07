@@ -4,7 +4,8 @@ import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
 import type { AcademyChapter, AcademyLesson, LessonStep } from "@/content/academy-lessons";
 import type { PracticeChallenge, CheatsheetSection, ThreatScenario } from "@/content/academy-member-material";
-import { IsometricStage } from "./IsometricStage";
+import { AcademyStudyStage } from "./AcademyStudyStage";
+import "./academy-study.css";
 import { AcademyWaitlist } from "./AcademyWaitlist";
 import { AcademyFaq } from "./AcademyFaq";
 import { AcademyPractice } from "./AcademyPractice";
@@ -13,118 +14,10 @@ import { AcademyCheatsheets } from "./AcademyCheatsheets";
 import { AcademyCommandPalette } from "./AcademyCommandPalette";
 import { DtsIcon, DtsFolder } from "./AcademyIcons";
 
-// ── Hud formatting utilities ────────────────────────────────────────────────
-function formatHudLabel(label: string): string {
-  const map: Record<string, string> = {
-    "HOP TYPE": "HOP",
-    "PROTOCOL / PORT": "PROTO",
-    "IDENTITY AUTH": "AUTH",
-    "INSPECTION GATE": "GATE",
-    "PACKET STATE": "STATE",
-    "NETWORK POSITION": "POS",
-    "PACKET SIGNATURE": "SIG",
-    "VPC EGRESS RULE": "EGRESS",
-    "TRANSIT ROUTE": "ROUTE",
-    "NETWORK LATENCY": "LATENCY",
-    "ZERO TRUST STATE": "ZERO TRUST",
-    "PERIMETER STATUS": "PERIMETER",
-    "POLICY VIOLATIONS": "POLICY",
-    "JWT ALGORITHM": "ALG",
-    "SIGNATURE VALID": "SIG CHECK",
-    "TENANT ID": "TENANT",
-    "TOKEN EXPIRY": "EXPIRY",
-    "REVOCATION CHECK": "REVOKE",
-    "CRYPTO STRENGTH": "CRYPTO",
-    "SIGNATURE STATUS": "STATUS",
-    "ATTACK VECTOR": "VECTOR",
-    "TOKEN TAMPERING": "TAMPER",
-    "SIGNING METHOD": "SIGNING",
-    "KEY PINNING": "PINNING",
-    "CONFORMANCE TEST": "AUDIT",
-    "SECURITY POSTURE": "POSTURE",
-    "INPUT TYPE": "INPUT",
-    "PARSER SINK": "PARSER",
-    "PARSER CONTEXT": "CONTEXT",
-    "EXECUTION IMPACT": "IMPACT",
-    "CONTROL PLANE": "CONTROL",
-    "AST STRUCTURE": "AST",
-    "ATTACK SEVERITY": "SEVERITY",
-    "SAST RULE": "SAST",
-    "SECURITY GATE": "GATE",
-    "AST INTEGRITY": "INTEGRITY",
-    "INVARIANT STATUS": "INVARIANT",
-    "TARGET URL": "TARGET",
-    "DESTINATION IP": "DEST IP",
-    "SUPPLIED URL": "URL",
-    "SECURITY FILTER": "FILTER",
-    "PROMPT INPUT": "PROMPT",
-    "TOOL EXECUTION": "EXECUTION",
-  };
-  if (map[label]) return map[label];
-  const firstWord = label.split(" ")[0];
-  return firstWord.length <= 9 ? firstWord : firstWord.slice(0, 9);
-}
-
-function formatHudValue(val: string): string {
-  const map: Record<string, string> = {
-    "Encrypted Service Mesh": "Encrypted",
-    "mTLS (SPIFFE/SPIRE X.509)": "SPIFFE Cert",
-    "Signed Ed25519 JWT": "Ed25519",
-    "Zero Trust Verified": "Verified",
-    "Enforced Defense-in-Depth": "Enforced",
-    "End-to-End Zero Trust": "Zero Trust",
-    "100% Rejected (401)": "401 Reject",
-    "Least-Privilege": "Scoped",
-    "Lateral Movement Blocked": "Blocked",
-    "Compliant (NIST 800-207)": "NIST Pass",
-    "100% Blocked": "Blocked",
-    "0.0 (Mitigated)": "0.0 / Safe",
-    "NIST 800-207": "NIST Pass",
-    "['RS256'] (Pinned)": "RS256 Pin",
-    "Enforced via RSA Public Key": "Enforced",
-    "Rejected (401 Invalid Signature)": "401 Reject",
-    "Rejected (401 None Alg)": "401 Reject",
-    "Cryptographically Verified": "Verified",
-    "8 / 8 Vectors Passing": "8/8 Pass",
-    "Deterministic State": "Valid",
-    "Stateful Session Cookie": "Cookie",
-    "Tampered Signature": "Tampered",
-    "alg: none Bypass": "Exploited",
-    "RS256 Enforced": "Enforced",
-    "String Concatenation (+)": "Raw Concat",
-    "Corrupted AST": "Corrupted",
-    "8.6 HIGH": "8.6 High",
-    "9.8 CRITICAL": "9.8 Crit",
-    "Semgrep SAST Guard": "Semgrep",
-    "Verified Clean": "Verified",
-    "200 OK (LEAKED DATA)": "200 Leak",
-    "403 Forbidden": "403 Block",
-    "WHERE id = ? AND tenant_id = ?": "Scoped RLS",
-    "Prepared Statements (Binary Wire Protocol)": "Prepared",
-    "Treated as Literal String Data": "Literal",
-    "Immutable & Pre-Compiled": "Immutable",
-    "100% Parameterized Immunity": "Immune",
-    "http://169.254.169.254/latest/meta-data/": "169.254...",
-    "AWS Instance Metadata (Link-Local)": "AWS IMDS",
-    "HTTP 200 OK (JSON Credentials)": "200 Stolen",
-    "IMDSv2 (Session Token Required)": "IMDSv2",
-    "SSRF Blocked at Network Boundary": "Blocked",
-    "Strict CSP (nonce-based)": "Strict CSP",
-    "Prompt Injection Thwarted": "Blocked",
-    "Human Approval Required": "Human Gate",
-    "Zero Unauthorized Execution": "Protected",
-    "Deterministic AST Filter": "AST Gate",
-  };
-  if (map[val]) return map[val];
-  if (val.length <= 14) return val;
-  const prefix = val.split(/[(),]/)[0].trim();
-  return prefix.length <= 13 ? prefix : prefix.slice(0, 12);
-}
-
 function stepTone(kindLabel: string): string {
   const lower = (kindLabel || "").toLowerCase();
-  if (lower.includes("problem") || lower.includes("attack") || lower.includes("breach") || lower.includes("threat") || lower.includes("flaw")) return "red";
-  if (lower.includes("solution") || lower.includes("mitigat") || lower.includes("defense") || lower.includes("hardened") || lower.includes("enforce")) return "green";
+  if (lower.includes("risk") || lower.includes("gap") || lower.includes("problem") || lower.includes("attack") || lower.includes("breach") || lower.includes("threat") || lower.includes("flaw")) return "red";
+  if (lower.includes("design the control") || lower.includes("verify") || lower.includes("solution") || lower.includes("mitigat") || lower.includes("defense") || lower.includes("hardened") || lower.includes("enforce")) return "green";
   if (lower.includes("technique") || lower.includes("boundary") || lower.includes("token") || lower.includes("ast")) return "blue";
   if (lower.includes("trade-off") || lower.includes("tradeoff") || lower.includes("limit")) return "amber";
   if (lower.includes("insight") || lower.includes("invariant") || lower.includes("key")) return "violet";
@@ -153,7 +46,7 @@ const studioTabs = [
   { key: "practice", label: "Practice", icon: "settings" },
   { key: "lab", label: "Design Lab", icon: "window" },
   { key: "cheatsheets", label: "Cheatsheets", icon: "sheets" },
-  { key: "cohort", label: "Cohort 1", icon: "sparkles" },
+  { key: "cohort", label: "Mentorship", icon: "sparkles" },
 ] as const;
 
 export function AcademyStudio({
@@ -268,6 +161,7 @@ export function AcademyStudio({
       setCompletedLessons((prev) => new Set([...prev, currentLesson.id]));
       if (nextLesson) {
         setActiveLessonId(nextLesson.id);
+        setOpenChapters((prev) => ({ ...prev, [nextLesson.chapterId]: true }));
         setActiveStepIdx(0);
       }
     }
@@ -278,19 +172,23 @@ export function AcademyStudio({
       setActiveStepIdx((s) => s - 1);
     } else if (prevLesson) {
       setActiveLessonId(prevLesson.id);
+      setOpenChapters((prev) => ({ ...prev, [prevLesson.chapterId]: true }));
       setActiveStepIdx(prevLesson.steps.length - 1);
     }
   }, [activeStepIdx, prevLesson]);
 
   const selectLesson = useCallback((lessonId: string, stepIdx = 0) => {
+    const target = allLessons.find((lesson) => lesson.id === lessonId);
+    if (!target) return;
+    setOpenChapters((prev) => ({ ...prev, [target.chapterId]: true }));
     setActiveLessonId(lessonId);
-    setActiveStepIdx(stepIdx);
+    setActiveStepIdx(Math.min(Math.max(stepIdx, 0), target.steps.length - 1));
     setActiveTab("interactive");
     if (window.innerWidth < 1200) {
       document.documentElement.classList.remove("is-drawer");
       setSidebarOpen(false);
     }
-  }, []);
+  }, [allLessons]);
 
   const toggleChapter = (chapterId: string) => {
     setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
@@ -424,8 +322,8 @@ export function AcademyStudio({
   const isLastStep = activeStepIdx === currentLesson.steps.length - 1;
   const nextButtonLabel = isLastStep
     ? nextLesson
-      ? `Next: ${nextLesson.title.split("&")[0].trim()}`
-      : "Finish lesson"
+      ? `Next: ${nextLesson.title}`
+      : completedLessons.has(currentLesson.id) ? "Lesson completed" : "Finish lesson"
     : `Next: ${currentLesson.steps[activeStepIdx + 1]?.subtitle || "Continue"}`;
 
   return (
@@ -484,29 +382,17 @@ export function AcademyStudio({
           <DtsIcon name={theme === "dark" ? "sun" : "moon"} size={16} stroke={2} />
         </button>
 
-        <Link
-          className="credit"
-          href="/"
-          target="_blank"
-          rel="noopener"
-          title="designed by @drWinner"
-        >
-          <span className="credit__x" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </span>
-          <span className="credit__text">
-            <small>designed by</small>
-            <b><span>@drWinner</span></b>
-          </span>
-        </Link>
+
       </header>
 
       {/* ── BODY (3-COLUMN OR COMPONENT ROUTER) ── */}
-      {activeTab === "practice" ? (
+      <div className="study-tab-panel" hidden={activeTab !== "practice"}>
         <AcademyPractice practiceChallenges={practiceChallenges} onReturnToStudio={() => setActiveTab("interactive")} />
-      ) : activeTab === "lab" ? (
+      </div>
+      <div className="study-tab-panel" hidden={activeTab !== "lab"}>
         <AcademyDesignLab threatScenarios={threatScenarios} onReturnToStudio={() => setActiveTab("interactive")} />
-      ) : activeTab === "cheatsheets" ? (
+      </div>
+      {activeTab === "practice" || activeTab === "lab" ? null : activeTab === "cheatsheets" ? (
         <AcademyCheatsheets cheatsheetSections={cheatsheetSections} onReturnToStudio={() => setActiveTab("interactive")} />
       ) : activeTab === "cohort" ? (
         <div className="academy-cohort">
@@ -560,7 +446,7 @@ export function AcademyStudio({
                   chapter.number === "01" ? "sand" : chapter.number === "02" ? "green" : "violet";
 
                 return (
-                  <section className="mod" key={chapter.id} data-mod={chapter.id}>
+                  <section className={`mod${isOpen ? " is-open" : ""}`} key={chapter.id} data-mod={chapter.id}>
                     <button
                       className="mod__head"
                       type="button"
@@ -598,6 +484,7 @@ export function AcademyStudio({
                                 >
                                   <button
                                     type="button"
+                                    aria-current={isCurrent ? "true" : undefined}
                                     onClick={() => selectLesson(lesson.id)}
                                     style={{
                                       display: "flex",
@@ -636,7 +523,7 @@ export function AcademyStudio({
                                         fontWeight: isCurrent ? 700 : 500,
                                       }}
                                     >
-                                      {lesson.title.split("&")[0].trim()}
+                                      {lesson.title}
                                     </span>
                                   </button>
                                 </li>
@@ -650,22 +537,14 @@ export function AcademyStudio({
                 );
               })}
 
-              {/* Additional Chapters from Roadmap */}
-              {additionalCurriculumChapters.map((ch) => (
-                <section className="mod" key={ch.id} data-mod={ch.id} style={{ opacity: 0.7 }}>
-                  <div
-                    className="mod__head"
-                    style={{ cursor: "default", opacity: 0.8 }}
-                  >
-                    <DtsIcon name="chevronRight" size={15} stroke={2.2} className="mod__chev" />
-                    <DtsFolder color={ch.color} />
-                    <span className="mod__title" title={ch.title}>
-                      {ch.number}. {ch.title}
-                    </span>
-                    <span className="mod__count">0/{ch.lessonCount}</span>
-                  </div>
-                </section>
-              ))}
+              <details className="study-roadmap">
+                <summary>Planned topics · not yet available</summary>
+                <ul>
+                  {additionalCurriculumChapters.map((chapter) => (
+                    <li key={chapter.id}>{chapter.number}. {chapter.title}</li>
+                  ))}
+                </ul>
+              </details>
             </nav>
 
             <section className="card progress" id="progress">
@@ -689,15 +568,7 @@ export function AcademyStudio({
                 <DtsIcon name="globe" size={16} stroke={2} />
                 <span className="lang__code">English</span>
               </div>
-              <Link className="credit" href="/" target="_blank" rel="noopener">
-                <span className="credit__x">
-                  <svg width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </span>
-                <span className="credit__text">
-                  <small>designed by</small>
-                  <b><span>@drWinner</span></b>
-                </span>
-              </Link>
+
             </div>
           </aside>
 
@@ -743,29 +614,8 @@ export function AcademyStudio({
               className={`card stage${isFullscreen ? " is-full" : ""}`}
               role={isFullscreen ? "dialog" : undefined}
               aria-modal={isFullscreen ? true : undefined}
-              aria-label="Lesson diagram"
+              aria-label={`${currentLesson.title} diagram`}
             >
-              {/* Floating HUD Chips */}
-              <div className="stage__hud" id="hud">
-                {currentStep.hudMetrics.map((metric, i) => {
-                  const level =
-                    metric.status === "danger"
-                      ? "bad"
-                      : metric.status === "warning"
-                        ? "warn"
-                        : metric.status === "success"
-                          ? "good"
-                          : "none";
-
-                  return (
-                    <div className="chip" key={i} data-k={metric.label} data-level={level}>
-                      <span className="chip__label">{formatHudLabel(metric.label)}</span>
-                      <span className="chip__value">{formatHudValue(metric.value)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-
               {/* Stage Tools */}
               <div className="stage__tools">
                 <button
@@ -807,8 +657,8 @@ export function AcademyStudio({
                   className={`tool ${isPaused ? "is-on" : ""}`}
                   id="pause"
                   type="button"
-                  title={isPaused ? "Resume traffic (Space)" : "Pause traffic (Space)"}
-                  aria-label={isPaused ? "Resume traffic" : "Pause traffic"}
+                  title={isPaused ? "Resume diagram motion (Space)" : "Pause diagram motion (Space)"}
+                  aria-label={isPaused ? "Resume diagram motion" : "Pause diagram motion"}
                   onClick={() => setIsPaused((p) => !p)}
                 >
                   <DtsIcon name={isPaused ? "play" : "pause"} size={15} stroke={2} />
@@ -830,7 +680,7 @@ export function AcademyStudio({
 
               {/* Interactive Stage Canvas */}
               <div className="stage__canvas" id="canvas">
-                <IsometricStage
+                <AcademyStudyStage
                   step={currentStep}
                   lesson={currentLesson}
                   isPaused={isPaused}
@@ -838,12 +688,6 @@ export function AcademyStudio({
                 />
               </div>
 
-              {/* Stage Legend */}
-              <div className="stage__legend" id="legend">
-                <span><i className="lg lg--req"></i>request</span>
-                <span><i className="lg lg--res"></i>response</span>
-                <span><i className="lg lg--slow"></i>threat / blocked</span>
-              </div>
             </section>
 
             {/* Timeline Scrubber Card */}
@@ -883,6 +727,7 @@ export function AcademyStudio({
                           type="button"
                           onClick={() => setActiveStepIdx(idx)}
                           title={st.title}
+                          aria-current={isCurrent ? "step" : undefined}
                         >
                           <span className={`timeline__dot chapter-dot--${stepTone(st.kindLabel)}`}>
                             {idx + 1}
@@ -974,7 +819,7 @@ export function AcademyStudio({
                   id="next"
                   type="button"
                   onClick={goToNextStep}
-                  disabled={isLastStep && !nextLesson}
+                  disabled={isLastStep && !nextLesson && completedLessons.has(currentLesson.id)}
                 >
                   <span className="btn-next__label">{nextButtonLabel}</span>
                   <DtsIcon
@@ -997,17 +842,9 @@ export function AcademyStudio({
             <section className="card goals" id="goals">
               <div className="eyebrow">You’ll learn</div>
               <ul>
-                {currentLesson.learningObjectives.map((obj, idx) => {
-                  const isHit = activeStepIdx >= idx;
-                  return (
-                    <li key={idx} className={isHit ? "is-hit" : ""}>
-                      <span className={`check ${isHit ? "is-on" : ""}`}>
-                        <DtsIcon name="check" size={11} stroke={3} />
-                      </span>
-                      <span>{obj}</span>
-                    </li>
-                  );
-                })}
+                {currentLesson.learningObjectives.map((objective) => (
+                  <li key={objective}><span>{objective}</span></li>
+                ))}
               </ul>
             </section>
           </aside>

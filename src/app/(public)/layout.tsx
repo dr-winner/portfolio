@@ -1,5 +1,7 @@
 import { EditorialFooter, EditorialHeader } from "@/components/site/EditorialNavigation";
 
+import { PortfolioAnalytics } from "@/components/site/PortfolioAnalytics";
+
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="editorial-public">
@@ -9,6 +11,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         {children}
       </main>
       <EditorialFooter />
+      {process.env.VERCEL ? <PortfolioAnalytics /> : null}
     </div>
   );
 }

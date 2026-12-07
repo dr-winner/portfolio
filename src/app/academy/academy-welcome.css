@@ -116,3 +116,79 @@
 
 /* Keep anchor jumps immediate so they never compete with wheel scrolling. */
 html:has(.academy-welcome) { scroll-behavior: auto; }
+
+/* The public Academy cover introduces the learning workspace, not the portfolio. */
+.academy-welcome .aw-intro.aw-intro-public {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  gap: clamp(1.25rem,5vw,4rem);
+  isolation: isolate;
+  position: relative;
+}
+.academy-welcome .aw-workbench-preview {
+  background:
+    repeating-linear-gradient(90deg,#a9c0ff13 0 1px,transparent 1px 34px),
+    linear-gradient(145deg,#273fa1,#151f50 72%);
+  align-self: center;
+  border: 1px solid #576cbd;
+  border-radius: 13px;
+  box-shadow: 0 15px 42px -25px #263b8a;
+  color: #f5f8ff;
+  overflow: hidden;
+}
+.academy-welcome .aw-preview-header,
+.academy-welcome .aw-preview-footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  justify-content: space-between;
+  padding: .85rem 1rem;
+  color: #d3dfff;
+  font: 640 .67rem/1.3 var(--font-mono,monospace);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.academy-welcome .aw-preview-header { border-bottom: 1px solid #a6b8ff55; }
+.academy-welcome .aw-preview-header i {
+  display: inline-block;
+  width: .4rem;
+  height: .4rem;
+  border-radius: 50%;
+  background: #c5ff55;
+  margin-inline-end: .25rem;
+}
+.academy-welcome .aw-preview-footer { border-top: 1px solid #a6b8ff55; }
+.academy-welcome .aw-workbench-preview ol { list-style:none; margin:0; padding:.2rem 1rem; }
+.academy-welcome .aw-workbench-preview li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 2rem minmax(0,1fr);
+  gap: .8rem;
+  padding: .8rem 0;
+  align-items: center;
+}
+.academy-welcome .aw-workbench-preview li + li { border-top: 1px solid #a6b8ff38; }
+.academy-welcome .aw-workbench-preview li > span {
+  border: 1px solid #acbaff57;
+  border-radius: 6px;
+  background: #b6c4ff21;
+  display: grid;
+  min-height: 2rem;
+  place-items: center;
+  color:#e1e9ff;
+  font: 620 .76rem/1 var(--font-mono,monospace);
+}
+.academy-welcome .aw-workbench-preview li strong { font-size: .91rem; }
+.academy-welcome .aw-workbench-preview li p { color:#d2ddff; font-size:.76rem; line-height:1.46; margin:.16rem 0 0; }
+.academy-welcome .aw-program:focus { outline: none; }
+@media (max-width: 680px) {
+  .academy-welcome .aw-intro.aw-intro-public { grid-template-columns: minmax(0,1fr); }
+}
+
+.academy-welcome h1.aw-access-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  margin: .4rem 0 .65rem;
+  text-wrap: pretty;
+}

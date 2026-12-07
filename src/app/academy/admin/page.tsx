@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { academyAdminCookie, readAcademyAdminConfig, verifyAcademyAdminSession } from "@/lib/academy-admin";
 import { isAcademyDatabaseConfigured, listAcademyRequests } from "@/lib/academy-waitlist-db";
+import { academyEmailSettings } from "@/lib/academy-email";
 import { AcademyAdminQueue } from "./queue";
 
 export const runtime = "nodejs";
@@ -18,6 +19,7 @@ type AdminPageProps = { searchParams: Promise<{ error?: string | string[] }> };
 export default async function AcademyAdmin({ searchParams }: AdminPageProps) {
   const store = await cookies();
   const authorized = verifyAcademyAdminSession(readAcademyAdminConfig(), store.get(academyAdminCookie)?.value);
+  const emailLinks = Boolean(academyEmailSettings());
   const params = await searchParams;
 
   let rows: Awaited<ReturnType<typeof listAcademyRequests>> | null = null;
@@ -37,7 +39,7 @@ export default async function AcademyAdmin({ searchParams }: AdminPageProps) {
           <p className="text-xs font-semibold uppercase tracking-widest text-[#c6d5ff]">Owner workspace</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Academy admin</h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#dce5ff]">
-            {authorized ? "Review applications, issue access codes, and revoke access from one place." : "Sign in with your admin access code."}
+            {authorized ? (emailLinks ? "Review requests, email sign-in links, and revoke access from one place." : "Review applications, issue access codes, and revoke access from one place.") : "Sign in with your admin access code."}
           </p>
         </div>
         {authorized && (
@@ -59,7 +61,7 @@ export default async function AcademyAdmin({ searchParams }: AdminPageProps) {
       ) : rows === null ? (
         <p role="status" className="mt-6 rounded-xl border border-[#cdd4ed] bg-white p-5 text-sm">The waitlist is unavailable right now. Try again shortly.</p>
       ) : (
-        <AcademyAdminQueue initialRequests={rows} />
+        <AcademyAdminQueue initialRequests={rows} emailLinks={emailLinks} />
       )}
     </main>
   );

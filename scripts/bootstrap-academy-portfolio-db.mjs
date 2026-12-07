@@ -6,6 +6,9 @@ export async function migrateAcademyPortfolio(sql) {
   const migration = (await readFile(new URL("../migrations/001_academy_waitlist.sql", import.meta.url), "utf8"))
     .replace(/^(?:BEGIN|COMMIT);\s*$/gm, "");
 
+  const emailLinks = (await readFile(new URL("../migrations/002_academy_email_links.sql", import.meta.url), "utf8"))
+    .replace(/^(?:BEGIN|COMMIT);\s*$/gm, "");
+
   return sql.begin(async (tx) => {
     await tx`SELECT pg_advisory_xact_lock(913046021, 1)`;
     const [schema] = await tx`SELECT EXISTS (
@@ -18,6 +21,8 @@ export async function migrateAcademyPortfolio(sql) {
       // Fixed migration checked into this repository. No request inputs.
       await tx.unsafe(migration);
     }
+    await tx`SET LOCAL search_path TO portfolio`;
+    await tx.unsafe(emailLinks);
     const constraints = await tx`
       SELECT constraint_name FROM information_schema.table_constraints
       WHERE table_schema = 'portfolio' AND table_name = 'academy_waitlist_requests'
@@ -26,7 +31,7 @@ export async function migrateAcademyPortfolio(sql) {
     for (const name of ["academy_waitlist_requests_pkey", "academy_waitlist_requests_email_key", "academy_waitlist_requests_invite_digest_key", "academy_waitlist_status", "academy_waitlist_approved_digest"]) {
       if (!names.has(name)) throw new Error("Academy table has an unexpected schema.");
     }
-    await tx`SELECT id, email, status, invite_digest, created_at FROM portfolio.academy_waitlist_requests LIMIT 0`;
+    await tx`SELECT id, email, status, invite_digest, created_at, approval_link_digest, approval_link_expires, login_link_digest, login_link_expires FROM portfolio.academy_waitlist_requests LIMIT 0`;
     return !table.present;
   });
 }

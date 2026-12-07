@@ -4,7 +4,6 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import "./editorial.css";
-import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
 
@@ -106,9 +105,6 @@ export default async function RootLayout({
     >
       <body className="font-sans antialiased overflow-x-clip">
         {children}
-        {/* Vercel Analytics only where the edge actually serves its script:
-            locally the 404 fetch painted console errors (bp audit). */}
-        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

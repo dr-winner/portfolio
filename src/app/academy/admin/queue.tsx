@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 
 type RequestStatus = "pending" | "approved" | "revoked";
 type AcademyRequest = { id: string; email: string; status: RequestStatus; createdAt: string };
-type QueueAction = "approve" | "rotate" | "revoke";
+type QueueAction = "approve" | "rotate" | "resend" | "revoke";
 
 const buttonClass = "min-h-11 rounded-lg border border-[#788acd] bg-white px-3 text-sm font-semibold text-[#213ca8] hover:bg-[#edf2ff] disabled:opacity-60";
 const formatter = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 
-export function AcademyAdminQueue({ initialRequests }: { initialRequests: AcademyRequest[] }) {
+export function AcademyAdminQueue({ initialRequests, emailLinks }: { initialRequests: AcademyRequest[]; emailLinks: boolean }) {
   const [ready, setReady] = useState(false);
   const [rows, setRows] = useState(initialRequests);
   const [busy, setBusy] = useState(false);
@@ -20,7 +20,7 @@ export function AcademyAdminQueue({ initialRequests }: { initialRequests: Academ
 
   async function update(row: AcademyRequest, action: QueueAction) {
     if (busy) return;
-    if (action !== "approve" && !window.confirm(action === "revoke"
+    if (action !== "approve" && action !== "resend" && !window.confirm(action === "revoke"
       ? "Revoke Academy access for this applicant?"
       : "Replace this applicant’s current code? The previous code will stop working.")) return;
 
@@ -34,14 +34,16 @@ export function AcademyAdminQueue({ initialRequests }: { initialRequests: Academ
         credentials: "same-origin",
         cache: "no-store",
       });
-      const data = await response.json() as { error?: string; status?: RequestStatus; code?: string };
-      if (!response.ok || !data.status || (action !== "revoke" && !data.code)) {
+      const data = await response.json() as { error?: string; status?: RequestStatus; code?: string; emailQueued?: boolean };
+      if (!response.ok || !data.status || (action !== "revoke" && !emailLinks && !data.code)) {
         setFeedback(data.error || "Could not save the change.");
         return;
       }
       const status = data.status;
       setRows((prior) => prior.map((item) => item.id === row.id ? { ...item, status } : item));
-      if (data.code) {
+      if (emailLinks && action !== "revoke") {
+        setFeedback(data.emailQueued ? "Approved. The sign-in email was queued." : "Access approved, but the email couldn’t be sent. Use Send sign-in link to retry.");
+      } else if (data.code) {
         setInvite({ email: row.email, code: data.code });
         setFeedback("New invite code ready. Copy it before leaving this page.");
       } else {
@@ -99,7 +101,7 @@ export function AcademyAdminQueue({ initialRequests }: { initialRequests: Academ
                 <div className="flex flex-wrap gap-2">
                   {row.status === "approved" ? (
                     <>
-                      <button disabled={!ready || busy} className={buttonClass} type="button" onClick={() => update(row, "rotate")}>Rotate code</button>
+                      <button disabled={!ready || busy} className={buttonClass} type="button" onClick={() => update(row, emailLinks ? "resend" : "rotate")}>{emailLinks ? "Send sign-in link" : "Rotate code"}</button>
                       <button disabled={!ready || busy} className={buttonClass} type="button" onClick={() => update(row, "revoke")}>Revoke access</button>
                     </>
                   ) : row.status === "pending" ? (

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { academyAdminCookie, newAcademyInvite, readAcademyAdminConfig, verifyAcademyAdminSession } from "@/lib/academy-admin";
+import { academyEmailSettings, newAcademyEmailLink, sendAcademyEmail } from "@/lib/academy-email";
 import { sameAcademyOrigin } from "@/lib/academy-request";
-import { approveAcademyRequest, isAcademyDatabaseConfigured, revokeAcademyRequest } from "@/lib/academy-waitlist-db";
+import { approveAcademyRequest, clearAcademyLink, isAcademyDatabaseConfigured, issueAcademyApprovalLink, revokeAcademyRequest } from "@/lib/academy-waitlist-db";
 
 export const runtime = "nodejs";
 function json(body: object, status = 200) {
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
   }
   if (!payload || typeof payload !== "object" || !("id" in payload) || !("action" in payload) ||
       typeof payload.id !== "string" || !/^[a-z0-9][a-z0-9_-]{0,127}$/i.test(payload.id) ||
-      !["approve", "rotate", "revoke"].some((action) => action === payload.action)) {
+      !["approve", "rotate", "resend", "revoke"].some((action) => action === payload.action)) {
     return json({ error: "Invalid request." }, 400);
   }
   try {
@@ -36,6 +37,21 @@ export async function POST(request: NextRequest) {
     if (payload.action === "revoke") {
       return await revokeAcademyRequest(payload.id) ? json({ status: "revoked" }) : json({ error: "Request no longer available." }, 404);
     }
+    const settings = academyEmailSettings();
+    if (settings) {
+      if (payload.action !== "approve" && payload.action !== "resend") return json({ error: "Invalid action." }, 400);
+      const { token, digest } = newAcademyEmailLink();
+      const email = await issueAcademyApprovalLink(payload.id, digest, newAcademyInvite().digest, payload.action === "resend");
+      if (!email) return json({ error: "Refresh the queue before retrying. Wait one minute between sends." }, 409);
+      try {
+        await sendAcademyEmail(settings, email, token, "studio", true);
+        return json({ status: "approved", emailQueued: true });
+      } catch {
+        await clearAcademyLink(digest, true).catch(() => {});
+        return json({ status: "approved", emailQueued: false });
+      }
+    }
+    if (payload.action === "resend") return json({ error: "Email delivery isn’t configured." }, 503);
     const { code, digest } = newAcademyInvite();
     return await approveAcademyRequest(payload.id, digest)
       ? json({ status: "approved", code })

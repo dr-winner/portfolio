@@ -20,7 +20,7 @@ for (const [path, next] of [["/academy/studio", "studio"], ["/academy/resilient-
       assert.equal(location(result).searchParams.get("next"), next);
     }
     assert.match(result.headers.get("cache-control"), /no-store/);
-    assert.doesNotMatch(await result.text(), /Work through a system|Make the calls|Foundations & Trust Boundaries|appointment assistant needs record details/);
+    assert.doesNotMatch(await result.text(), /Work through a system|id="clinic-work-title"|Foundations & Trust Boundaries|appointment assistant needs record details/);
   }
 }
 
@@ -34,7 +34,8 @@ const access = await check("/academy/access");
 assert.equal(access.status, 200);
 const entry = await access.text();
 assert.match(entry, /Academy access/);
-assert.doesNotMatch(entry, /mailto:|email Richard to ask for an invite/i);
+assert.match(entry, /class="academy-masthead"/);
+assert.doesNotMatch(entry, /href="\/"|mailto:|email Richard to ask for an invite/i);
 for (const path of ["/", "/work", "/about", "/contact"]) assert.equal((await check(path)).status, 200);
 
 // Lesson data belongs in authenticated responses, not public bundles.
@@ -74,11 +75,14 @@ if (code) {
   assert(!setCookie.includes(code));
 
   const cookie = setCookie.split(";")[0];
-  for (const [path, title] of [["/academy/studio", /Work through a system/], ["/academy/resilient-clinic", /Make the calls/]]) {
+  for (const [path, title] of [["/academy/studio", /Work through a system/], ["/academy/resilient-clinic", /id="clinic-work-title"/]]) {
     const result = await check(path, { headers: { cookie } });
     assert.equal(result.status, 200);
     assert.match(result.headers.get("cache-control"), /no-store/);
-    assert.match(await result.text(), title);
+    const html = await result.text();
+    assert.match(html, title);
+    assert.match(html, /class="academy-masthead"/);
+    assert.doesNotMatch(html, /href="\/"/);
   }
   const out = await submit("/academy/sign-out", {}, base.origin, cookie);
   assert.equal(out.status, 303);
