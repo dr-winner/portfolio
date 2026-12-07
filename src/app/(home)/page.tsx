@@ -69,6 +69,14 @@ export default async function HomePage({
                 I review how web apps, APIs, and AI agents handle trust, then turn
                 what I find into fixes engineers can ship.
               </p>
+              <div className="hero-method">
+                <p className="mono" id="hero-method-title">How I work</p>
+                <ol aria-labelledby="hero-method-title" role="list">
+                  <li><span aria-hidden="true">01</span> Trace request</li>
+                  <li><span aria-hidden="true">02</span> Check access</li>
+                  <li><span aria-hidden="true">03</span> Verify result</li>
+                </ol>
+              </div>
               <div className="actions">
                 <a className="primary" href="#work">
                   Explore selected work{" "}
