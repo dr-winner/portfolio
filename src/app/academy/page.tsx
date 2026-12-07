@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { academyEmailSettings } from "@/lib/academy-email";
 import { academyWaitlistReady } from "@/lib/academy-enrollment";
 import { hasAcademySession } from "@/lib/academy-member";
 import "./academy-welcome.css";
@@ -23,10 +24,10 @@ const program = [
   },
 ];
 
-const accessSteps = [
+const defaultAccessSteps = [
   { title: "Enter your email", detail: "Send a request to join." },
-  { title: "Wait for approval", detail: "Richard reviews requests and sends approved learners an invite code." },
-  { title: "Open the lab", detail: "Sign in with your code and start with the first lesson." },
+  { title: "Wait for approval", detail: "Richard reviews each request before granting access." },
+  { title: "Open the lab", detail: "Sign in and start with the first lesson." },
 ];
 
 export default async function AcademyPage({
@@ -45,6 +46,12 @@ export default async function AcademyPage({
 
   const signedIn = await hasAcademySession();
   const enrollmentOpen = academyWaitlistReady();
+  const emailSignIn = Boolean(academyEmailSettings());
+  const accessSteps = emailSignIn ? [
+    { title: "Enter your email", detail: "Send a request to join." },
+    { title: "Wait for approval", detail: "Once Richard approves you, the Academy emails a private sign-in link." },
+    { title: "Open the lab", detail: "Use the link in your inbox to sign in and start learning." },
+  ] : defaultAccessSteps;
 
   return (
     <div className="academy-welcome">
