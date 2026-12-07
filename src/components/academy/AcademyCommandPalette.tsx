@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
-import { academyChapters } from "@/content/academy-lessons";
+import type { AcademyChapter } from "@/content/academy-lessons";
 import { DtsIcon, DtsFolder } from "./AcademyIcons";
 
 interface CommandPaletteProps {
+  academyChapters: AcademyChapter[];
   isOpen: boolean;
   onClose: () => void;
   onSelectLesson: (lessonId: string, stepIdx?: number) => void;
 }
 
 export function AcademyCommandPalette({
+  academyChapters,
   isOpen,
   onClose,
   onSelectLesson,
@@ -89,7 +91,7 @@ export function AcademyCommandPalette({
     });
 
     return items;
-  }, []);
+  }, [academyChapters]);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return allItems.slice(0, 10);

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { requireAcademyMember } from "@/lib/academy-member";
+import { clinicDecisions } from "@/content/academy-member-material";
 import { ResilientClinic } from "@/components/academy/ResilientClinic";
 import { EditorialFooter, EditorialHeader } from "@/components/site/EditorialNavigation";
 
 export const metadata: Metadata = {
   title: "The Resilient Clinic · Security Design",
   description: "Decide what a fictional clinic can keep doing offline and which workflows must wait for current authorization.",
-  alternates: { canonical: "/academy/resilient-clinic" },
+  robots: { index: false, follow: false },
 };
 
-export default function ResilientClinicPage() {
+export default async function ResilientClinicPage() {
+  await requireAcademyMember("clinic");
   return (
     <div className="ac-clinic-page">
       <EditorialHeader />
@@ -17,7 +19,7 @@ export default function ResilientClinicPage() {
         <div className="clinic-hero">
           <div className="ac-width clinic-hero__layout">
             <div>
-              <Link href="/academy" className="clinic-back">← Academy</Link>
+              <a href="/academy/studio" className="clinic-back">← Academy studio</a>
               <p className="ac-kicker"><span /> Design exercise / 01</p>
               <h1 id="clinic-title">The Resilient<br /><em>Clinic.</em></h1>
               <p>It’s Monday morning at a fictional clinic. The internet drops halfway through check-in. A receptionist has moved to a different team, and the appointment assistant is asking to open a record. What should keep working?</p>
@@ -33,7 +35,7 @@ export default function ResilientClinicPage() {
             </div>
           </div>
         </div>
-        <ResilientClinic />
+        <ResilientClinic decisions={clinicDecisions} />
       </main>
       <EditorialFooter />
     </div>
