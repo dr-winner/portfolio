@@ -237,3 +237,13 @@
 .academy-shell .ac-workbench .lesson-head__row {flex-wrap:wrap;gap:7px 12px;}
 .academy-shell .ac-workbench .lesson-head .title,
 .academy-shell .ac-workbench .lesson-head .subtitle {white-space:normal;}
+
+.academy-shell .ac-workbench .academy-scene { width:100%;height:100%;min-height:0;overflow:hidden;background:#f5efe6;border-radius:inherit; }
+.academy-shell .ac-workbench .academy-scene > svg { display:block;width:100%;height:100%; }
+.academy-shell .ac-workbench .tool--expand { display:inline-flex; }
+.academy-shell .ac-workbench .stage.is-full { height:100dvh!important;max-height:none;min-height:0; }
+.academy-shell .ac-workbench .stage.is-full .stage__tools { gap:4px; }
+.academy-shell .ac-workbench .stage__tools { z-index:3; }
+.academy-shell .ac-workbench .tool:disabled { opacity:.55;cursor:default; }
+:root:not([data-layout="desktop"]) .academy-shell .ac-workbench .stage__legend { inset-inline-end:182px; }
+.academy-shell .ac-workbench .stage button { scroll-margin-block:70px; }

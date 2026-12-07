@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getWaitlistCount, addWaitlistEntry } from "./waitlist.ts";
+import { academyApplicationHref } from "./academy-application.ts";
+import { GET, POST } from "../app/api/waitlist/route.ts";
 import { academyCohort } from "../content/academy.ts";
 import { academyChapters } from "../content/academy-lessons.ts";
 
@@ -34,29 +35,25 @@ test("academy cohort content integrity", () => {
   assert.ok(academyCohort.faqs.length >= 4, "Must have comprehensive FAQs");
 });
 
-test("waitlist count is seeded properly and responds", async () => {
-  const count = await getWaitlistCount();
-  assert.ok(typeof count === "number");
-  assert.ok(count >= 24, "Seeded count should be at least 24");
+test("the academy application link opens a draft with a stable recipient and encoded text", () => {
+  const url = new URL(academyApplicationHref("cohort@example.com"));
+  assert.equal(url.protocol, "mailto:");
+  assert.equal(url.pathname, "cohort@example.com");
+  assert.deepEqual(Array.from(url.searchParams.keys()), ["subject", "body"]);
+  assert.match(url.searchParams.get("subject") ?? "", /Mentorship Cohort Application/);
+  assert.match(url.searchParams.get("body") ?? "", /Learning focus \(AppSec, AI\/LLM security, or both\):/);
 });
 
-test("addWaitlistEntry normalizes email and deduplicates", async () => {
-  const testEmail = `test_engineer_${Date.now()}@example.com`;
-  const res1 = await addWaitlistEntry({
-    email: testEmail.toUpperCase(),
-    name: "Alex Security",
-    role: "Full-Stack Engineer",
-    focus: "both",
-    note: "Excited for AI security",
-  });
-  assert.equal(res1.success, true);
-  assert.ok(!res1.alreadyExists);
-
-  // Duplicate submission
-  const res2 = await addWaitlistEntry({
-    email: testEmail.toLowerCase(),
-    name: "Alex Security",
-  });
-  assert.equal(res2.success, true);
-  assert.equal(res2.alreadyExists, true);
+test("the retired waitlist never reports that applications were stored", async () => {
+  for (const handler of [GET, POST]) {
+    const response = handler();
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    const body = await response.json();
+    assert.equal(body.status, "retired");
+    assert.equal(body.academyPath, "/academy");
+    assert.match(body.error, /email draft/);
+    assert.ok(!("count" in body));
+    assert.ok(!("success" in body));
+  }
 });

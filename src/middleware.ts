@@ -23,9 +23,7 @@ function buildCsp(nonce: string, isDev: boolean) {
   ].join("; ");
 }
 
-function applyDocumentHeaders(response: NextResponse, req: NextRequest, nonce: string) {
-  const isDev = process.env.NODE_ENV !== "production";
-  const csp = buildCsp(nonce, isDev);
+function applyDocumentHeaders(response: NextResponse, req: NextRequest, csp: string) {
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "DENY");
@@ -58,7 +56,10 @@ function notFound() {
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const nonce = btoa(crypto.randomUUID());
+  const csp = buildCsp(nonce, process.env.NODE_ENV !== "production");
   const requestHeaders = new Headers(req.headers);
+  // Next.js reads the incoming policy to apply this nonce to its own scripts.
+  requestHeaders.set("content-security-policy", csp);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("x-pathname", pathname);
 
@@ -77,7 +78,7 @@ export function middleware(req: NextRequest) {
   }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-  return applyDocumentHeaders(response, req, nonce);
+  return applyDocumentHeaders(response, req, csp);
 }
 
 export const config = {

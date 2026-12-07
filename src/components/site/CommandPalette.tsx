@@ -184,7 +184,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         id: "act-academy",
         group: "Quick Actions",
         label: "Explore AppSec & AI Academy",
-        hint: "Curriculum & Waitlist",
+        hint: "Curriculum & Cohort",
         keywords: "academy mentorship course training cohort syllabus appsec ai llm learning",
         kind: "action",
         run: () => go("/academy"),
