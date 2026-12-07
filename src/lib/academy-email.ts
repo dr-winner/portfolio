@@ -10,8 +10,8 @@ export function newAcademyEmailLink() {
 }
 
 export function academyEmailSettings() {
-  const apiKey = process.env.ACADEMY_RESEND_API_KEY;
-  const from = process.env.ACADEMY_EMAIL_FROM;
+  const apiKey = process.env.ACADEMY_RESEND_API_KEY?.trim() || process.env.RESEND_API_KEY?.trim();
+  const from = process.env.ACADEMY_EMAIL_FROM?.trim();
   if (process.env.ACADEMY_EMAIL_LINKS !== "1" || !apiKey || !from || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(from)) return null;
   return { apiKey, from };
 }
