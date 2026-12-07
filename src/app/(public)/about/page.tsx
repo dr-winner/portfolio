@@ -18,6 +18,30 @@ const tracks = [
   { group: "engineering", heading: "Engineering experience", id: "engineering-experience", number: "02" },
 ] as const;
 
+const evidence = [
+  {
+    label: "Assess / Web & API",
+    title: "From finding to fix",
+    detail: "An authorized training assessment of a simulated healthcare portal. The report connects severity to remediation.",
+    artifact: "Assessment report",
+    href: "/work/healthcare-portal-pentest-lab",
+  },
+  {
+    label: "Build / AI & LLM",
+    title: "When an agent needs approval",
+    detail: "Five synthetic test scenarios show how policy controls decide what an AI agent can do. No live model calls.",
+    artifact: "Agent security lab",
+    href: "/work/llm-agent-security-lab",
+  },
+  {
+    label: "Verify / Cloud",
+    title: "Detections as reviewable code",
+    detail: "Six AWS detections defined in Terraform, mapped to MITRE ATT&CK, and checked in CI.",
+    artifact: "Detection case study",
+    href: "/work/aws-threat-detection-as-code",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <div className="profile-editorial">
@@ -57,7 +81,7 @@ export default function AboutPage() {
           <div className="profile-prose">
             <p>My frontend work at Synchora Health includes role-based staff views and input validation across patient and staff workflows. It shapes how I think about security: a finding is more useful when the team can turn it into a fix.</p>
             <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. At TechBiz Security, I trained on the ethical hacking and SOC tracks.</p>
-            <p>My independent projects include a TypeScript AI agent security lab with five scenarios and an AWS threat detection lab with six detections defined in Terraform and checked in CI.</p>
+            <p>Outside of training, I build small labs to test how controls behave and make the results easy for someone else to review.</p>
           </div>
         </section>
 
@@ -73,6 +97,23 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="profile-evidence" id="evidence" aria-labelledby="evidence-title">
+          <p className="profile-label">Selected evidence</p>
+          <h2 id="evidence-title">What that looks like in practice.</h2>
+          <ul className="profile-card-grid">
+            {evidence.map(({ label, title, detail, artifact, href }) => (
+              <li key={href}>
+                <Link className="profile-feature-card" href={href}>
+                  <span className="profile-label">{label}</span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  <span className="profile-card-action">{artifact} <span aria-hidden="true">→</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="profile-tracks">

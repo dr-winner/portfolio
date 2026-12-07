@@ -1280,3 +1280,16 @@
 @media (prefers-reduced-motion: reduce) {
   .premium-home .contact .primary:is(:hover, :focus-visible) .button-icon { transform: none; }
 }
+
+.premium-home .closing-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 15px;
+}
+.premium-home .closing-contact-actions .plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+}

@@ -191,26 +191,29 @@ export default async function HomePage({
                 </a>
               </h2>
             </div>
-            <a className="primary" href={mailto}>
-              Email Richard{" "}
-              <span aria-hidden="true">
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="button-icon"
-                >
-                  <path
-                    d="M3 13 13 3M5 3h8v8"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
+            <div className="closing-contact-actions">
+              <a className="primary" href={mailto}>
+                Email Richard{" "}
+                <span aria-hidden="true">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className="button-icon"
+                  >
+                    <path
+                      d="M3 13 13 3M5 3h8v8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+              <Link className="plain" href="/contact#email-topics">More ways to reach me</Link>
+            </div>
           </div>
         </section>
       </main>

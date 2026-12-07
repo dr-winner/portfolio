@@ -292,3 +292,66 @@
   .profile-editorial .profile-surface::before { display: none; }
   .profile-editorial :is(a,button):focus-visible { outline-color: Highlight; }
 }
+
+/* Real artifacts and editable email drafts share one quiet, readable card treatment. */
+.profile-editorial .profile-card-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 13px;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.profile-editorial :is(.profile-evidence, .profile-first-note) { scroll-margin-top: 28px; }
+.profile-editorial .profile-panel-intro {
+  color: var(--profile-muted);
+  max-width: 62ch;
+  margin-top: 12px;
+}
+.profile-editorial .profile-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  height: 100%;
+  padding: clamp(18px,3vw,34px);
+  border: 1px solid var(--profile-border);
+  border-radius: 11px;
+  background: linear-gradient(145deg,#fffefa 50%,#e7edff);
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 260ms cubic-bezier(.2,.8,.25,1);
+}
+.profile-editorial .profile-feature-card h3 {
+  font-size: clamp(1.25rem,2vw,1.7rem);
+  line-height: 1.14;
+  letter-spacing: -.045em;
+  margin-top: 12px;
+}
+.profile-editorial .profile-feature-card p {
+  color: var(--profile-muted);
+  margin: 9px 0 16px;
+  line-height: 1.55;
+}
+.profile-editorial .profile-feature-card:is(:hover,:focus-within,:focus-visible) {
+  border-color: #8194ee;
+  box-shadow: 0 12px 26px -16px #25369055;
+}
+.profile-editorial .profile-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--profile-blue);
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.profile-editorial .profile-card-action > span { transition: transform 230ms ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .profile-editorial .profile-feature-card:hover { transform: translateY(-4px); }
+  .profile-editorial .profile-feature-card:hover .profile-card-action > span { transform: translateX(4px); }
+}
+@media (max-width: 730px) {
+  .profile-editorial .profile-card-grid { grid-template-columns: 1fr; }
+}
