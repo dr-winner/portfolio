@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyEmail } from "@/components/site/CopyEmail";
+import { contactTopics, draftHref } from "@/content/contact-topics";
 import { cvHref, mailto, site } from "@/content/site";
 import "../about/profile-editorial.css";
 
@@ -16,35 +17,6 @@ const links = [
   { href: site.links.x, label: "X", detail: "@dr_winner6", icon: "X", external: true },
   { href: cvHref, label: "Download CV", detail: "PDF résumé", icon: "CV", external: false },
 ];
-
-const topics = [
-  {
-    title: "Hiring for a role",
-    detail: "Application security, product security, or AI/LLM security roles.",
-    action: "Draft a hiring email",
-    subject: "AppSec role inquiry",
-    fields: ["Role and team:", "What the team is working on:", "Remote or onsite:", "Timeline:"],
-  },
-  {
-    title: "Working together",
-    detail: "A project involving web apps, APIs, or AI features.",
-    action: "Draft a project email",
-    subject: "Security project inquiry",
-    fields: ["What you’re building:", "What you’d like to discuss:", "Timeline:"],
-  },
-  {
-    title: "Discussing the work",
-    detail: "A question about a case study, a lab, or how I approached a problem.",
-    action: "Draft a question",
-    subject: "Question about your portfolio",
-    fields: ["Case study or project:", "My question:"],
-  },
-] as const;
-
-function draftHref(subject: string, fields: readonly string[]) {
-  const body = ["Hi Richard,", "", ...fields, "", "Thanks,"].join("\r\n");
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 export default function ContactPage() {
   return (
@@ -85,7 +57,7 @@ export default function ContactPage() {
           <h2 id="first-note-title">What’s on your mind?</h2>
           <p className="profile-panel-intro">Choose a topic to open an editable draft in your email app. Nothing is sent until you send it.</p>
           <ul className="profile-card-grid">
-            {topics.map(({ title, detail, action, subject, fields }, index) => (
+            {contactTopics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
                 <div className="profile-feature-card">
                   <span className="profile-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

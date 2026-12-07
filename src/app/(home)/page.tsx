@@ -4,6 +4,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { contactTopics, draftHref } from "@/content/contact-topics";
+import { CopyEmail } from "@/components/site/CopyEmail";
 import { cvDownloadName, cvHref, mailto, site } from "@/content/site";
 import {
   personSchema,
@@ -22,6 +24,30 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
 };
+
+const aboutHighlights = [
+  {
+    label: "01 / Engineering",
+    title: "Build with access in mind",
+    detail: "I build role-aware staff views and validate form inputs in patient and staff workflows.",
+    href: "/about#engineering-experience",
+    action: "Engineering experience",
+  },
+  {
+    label: "02 / Web & API",
+    title: "Make findings fixable",
+    detail: "In an authorized training assessment, I turned findings into a severity-rated report with practical fixes.",
+    href: "/work/healthcare-portal-pentest-lab",
+    action: "Assessment case study",
+  },
+  {
+    label: "03 / AI & LLM",
+    title: "Keep agents within bounds",
+    detail: "My TypeScript lab shows how server-side policy decides which actions an AI agent is allowed to take.",
+    href: "/work/llm-agent-security-lab",
+    action: "Agent lab case study",
+  },
+] as const;
 
 export default async function HomePage({
   searchParams,
@@ -146,12 +172,15 @@ export default async function HomePage({
             </div>
             <div>
               <p>
-                I came to AppSec through software engineering. That means I care
-                about how a finding gets fixed just as much as how it was found.
+                I came to AppSec through frontend engineering. At Synchora Health,
+                I build role-aware interfaces for staff and work on input validation
+                across patient and staff workflows. That work taught me to ask not
+                just what the interface shows, but what the system actually allows.
               </p>
               <p>
-                Open to application security and product security work,
-                including with remote teams.
+                I bring that perspective to web apps, APIs, and AI agents. I want
+                the team reading a finding to know why it matters, what to change,
+                and how to check that the fix holds.
               </p>
               <p>
                 <Link className="plain about-link" href="/about">
@@ -176,6 +205,18 @@ export default async function HomePage({
               </p>
             </div>
           </div>
+          <ul className="wrap closing-grid about-highlights" aria-label="How I work" role="list">
+            {aboutHighlights.map(({ label, title, detail, href, action }) => (
+              <li key={href}>
+                <Link className="closing-card" href={href}>
+                  <span className="mono closing-card-label">{label}</span>
+                  <h3>{title}</h3>
+                  <span className="closing-card-copy">{detail}</span>
+                  <span className="closing-card-action">{action} <span aria-hidden="true">→</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
         <section
           id="contact"
@@ -190,30 +231,54 @@ export default async function HomePage({
                   <span>Let’s <span className="contact-title-accent">talk.</span></span>
                 </a>
               </h2>
+              <p className="closing-contact-intro">
+                I’m open to application security and product security roles, including remote
+                work. If you’re building a web app, API, or AI feature and want to talk security,
+                or you have a question about one of my projects, send me a note.
+              </p>
             </div>
-            <div className="closing-contact-actions">
-              <a className="primary" href={mailto}>
-                Email Richard{" "}
-                <span aria-hidden="true">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="button-icon"
-                  >
-                    <path
-                      d="M3 13 13 3M5 3h8v8"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-              </a>
-              <Link className="plain" href="/contact#email-topics">More ways to reach me</Link>
+            <div className="closing-contact-panel">
+              <p className="mono section-kicker">Direct email</p>
+              <a className="closing-contact-email" href={mailto}>{site.email}</a>
+              <div className="closing-contact-actions">
+                <a className="primary" href={mailto}>
+                  Email Richard{" "}
+                  <span aria-hidden="true">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="button-icon"
+                    >
+                      <path
+                        d="M3 13 13 3M5 3h8v8"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </a>
+                <CopyEmail variant="icon" />
+              </div>
+              <Link className="plain more-contact" href="/contact">More ways to reach me</Link>
             </div>
+          </div>
+          <div className="wrap closing-topics">
+            <p className="mono section-kicker" id="contact-topics-title">Start with a draft</p>
+            <ul className="closing-grid" aria-labelledby="contact-topics-title" role="list">
+              {contactTopics.map(({ title, detail, action, subject, fields }) => (
+                <li key={subject}>
+                  <a className="closing-card" href={draftHref(subject, fields)}>
+                    <h3>{title}</h3>
+                    <span className="closing-card-copy">{detail}</span>
+                    <span className="closing-card-action">{action} <span aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
