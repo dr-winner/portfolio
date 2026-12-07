@@ -1199,3 +1199,84 @@
   .premium-home .hero-role::after { transition: width .35s cubic-bezier(.2,.8,.25,1); }
   .premium-home .hero-role:hover::after { width: clamp(75px,45%,240px); }
 }
+
+/* Finish the page with the same responsive type as the hero, at a quieter scale. */
+.premium-home .closing-heading {
+  line-height: 1.03;
+  letter-spacing: -.078em;
+}
+.premium-home .closing-word,
+.premium-home .closing-word > span,
+.premium-home .contact-title-link,
+.premium-home .contact-title-link > span,
+.premium-home .about-link-arrow {
+  display: inline-block;
+}
+.premium-home .closing-word > span,
+.premium-home .contact-title-link > span {
+  pointer-events: none;
+}
+.premium-home .closing-accent { color: #c3d1ff; }
+.premium-home .contact-title-accent { color: var(--blue); }
+.premium-home .contact-title-link {
+  position: relative;
+}
+.premium-home .contact-title-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -.09em;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+}
+.premium-home .contact-title-link:is(:hover, :focus-visible)::after { opacity: 1; }
+.premium-home .about .about-link:is(:hover, :focus-visible),
+.premium-home .editorial-footer .foot-group a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.premium-home .contact .primary:focus-visible {
+  background: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .premium-home .contact-title-link > span,
+  .premium-home .about-link-arrow,
+  .premium-home .contact .primary .button-icon {
+    transition: transform 330ms cubic-bezier(.18,1.45,.38,1);
+  }
+  .premium-home .contact-title-link::after {
+    transform: scaleX(.22);
+    transform-origin: left;
+    transition: transform 380ms cubic-bezier(.2,.8,.25,1), opacity 180ms ease;
+  }
+  .premium-home .contact-title-link:focus-visible > span {
+    transform: translateY(-.07em);
+  }
+  .premium-home .contact-title-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .premium-home .about-link:focus-visible .about-link-arrow,
+  .premium-home .contact .primary:focus-visible .button-icon {
+    transform: translate(3px,-3px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .premium-home .closing-word:hover { color: #e2e9ff; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .premium-home .closing-word > span {
+    transition: transform 370ms cubic-bezier(.18,1.45,.38,1), color 180ms ease;
+  }
+  .premium-home .closing-word:hover > span { transform: translateY(-.13em) rotate(-2deg); }
+  .premium-home .contact-title-link:hover > span { transform: translateY(-.10em) rotate(-1.2deg); }
+  .premium-home .about-link:hover .about-link-arrow,
+  .premium-home .contact .primary:hover .button-icon {
+    transform: translate(3px,-3px);
+  }
+  .premium-home .editorial-footer .foot-group a {
+    transition: color 160ms ease, transform 230ms ease;
+  }
+  .premium-home .editorial-footer .foot-group a:hover { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-home .contact .primary:is(:hover, :focus-visible) .button-icon { transform: none; }
+}
