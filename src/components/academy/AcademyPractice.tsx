@@ -21,34 +21,34 @@ export function AcademyPractice({ onReturnToStudio, practiceChallenges }: { onRe
   }).length;
 
   return (
-    <div className="academy-pane study-pane max-w-4xl mx-auto w-full py-4 space-y-6">
+    <div className="academy-pane max-w-4xl mx-auto w-full py-4 space-y-6">
       <div className="scale-card">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#26201b]/10 pb-4 mb-6 gap-3">
           <div>
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#10b981]">
-              <span>PRACTICE / CHECK UNDERSTANDING</span>
+              <span>⚙️ PRACTICE LAB</span>
               <span>•</span>
-              <span>{practiceChallenges.length} short checks</span>
+              <span>{practiceChallenges.length} Interactive Drills</span>
             </div>
             <h3 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
-              Choose the control.
+              Security Architecture Drills
             </h3>
             <p className="mt-1.5 text-[13.5px] text-[#26201b]/70 max-w-[60ch]">
-              Use the evidence in each fictional case to pick a control. Every answer explains the reasoning.
+              Diagnose real-world AppSec, Cloud, and LLM architecture vulnerabilities. Inspect backend code, trace trust boundary failures, and select the deterministic defense.
             </p>
           </div>
 
           <div className="flex items-center gap-3 self-start sm:self-auto">
             <span className="font-mono text-[12px] font-bold px-3 py-1.5 rounded-lg border border-[#26201b]/30 bg-[#ffffff]">
-              {score} correct · {Object.keys(revealed).length}/{practiceChallenges.length} answered
+              Score: {score} / {practiceChallenges.length}
             </span>
             <button
               type="button"
               onClick={onReturnToStudio}
               className="scale-btn-back"
             >
-              ← Return to lessons
+              ← Back to Studio
             </button>
           </div>
         </div>
@@ -79,15 +79,10 @@ export function AcademyPractice({ onReturnToStudio, practiceChallenges }: { onRe
                   {ch.scenario}
                 </p>
 
-                <div className="study-lab-result">
-                  <p className="study-pane__label">Evidence</p>
-                  <p>{ch.evidence}</p>
-                </div>
-                {isAnswered && (
-                  <p className="font-semibold" role="status">
-                    {ch.options.find((option) => option.id === chosenId)?.isCorrect ? "Correct control." : "Not quite. Review the control below."}
-                  </p>
-                )}
+                {/* Code Block */}
+                <pre className="rounded-xl border border-[#26201b]/20 bg-[#fbf8f3] p-3.5 font-mono text-[12px] leading-relaxed text-[#26201b] overflow-x-auto">
+                  <code>{ch.evidence}</code>
+                </pre>
 
                 {/* Options List */}
                 <div className="space-y-2 pt-1">
@@ -129,12 +124,6 @@ export function AcademyPractice({ onReturnToStudio, practiceChallenges }: { onRe
                     );
                   })}
                 </div>
-                {isAnswered && (
-                  <button className="scale-btn-back" type="button" onClick={() => {
-                    setRevealed((previous) => Object.fromEntries(Object.entries(previous).filter(([id]) => id !== ch.id)));
-                    setSelectedAnswers((previous) => Object.fromEntries(Object.entries(previous).filter(([id]) => id !== ch.id)));
-                  }}>Retry this check</button>
-                )}
               </div>
             );
           })}

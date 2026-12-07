@@ -18,7 +18,6 @@ export const studioChapters = academyChapters.map((chapter) => ({
     if (!scene) throw new Error(`Missing studio storyboard for ${lesson.id}`);
     return {
       ...lesson,
-      title: scene.title,
       subhead: scene.summary,
       learningObjectives: [scene.summary, "Explain what the control must enforce and what evidence would verify it."],
       steps: phases.map((phase, index): LessonStep => ({
@@ -27,11 +26,14 @@ export const studioChapters = academyChapters.map((chapter) => ({
         title: `${phase.name}: ${scene.nodes[index === 0 ? 0 : index === 4 ? 2 : 1]}`,
         subtitle: phase.name,
         kind: phase.kind,
-        kindLabel: phase.name,
+        kindLabel: ["Setup", "Risk", "Root cause", "Remediation", "Verification"][index],
         explanation: scene.steps[index],
         activeStageNode: index === 0 ? "client" : index === 4 ? "sink" : "edge",
         trafficState: index < 1 ? "benign" : index < 3 ? "malicious" : "remediated",
-        hudMetrics: [],
+        hudMetrics: [
+          { label: "Phase", value: phase.name, status: index < 1 ? "neutral" : index < 3 ? "warning" : "success" },
+          { label: "Focus", value: scene.nodes[index === 0 ? 0 : index === 4 ? 2 : 1], status: "neutral" },
+        ],
         diffTitle: "",
         diff: [],
         checklistCompletedIdx: 0,

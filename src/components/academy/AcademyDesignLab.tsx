@@ -1,65 +1,135 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+
 import type { ThreatScenario } from "@/content/academy-member-material";
 
 export function AcademyDesignLab({ onReturnToStudio, threatScenarios }: { onReturnToStudio: () => void; threatScenarios: ThreatScenario[] }) {
-  const [scenarioId, setScenarioId] = useState(threatScenarios[0]?.id);
-  const [enabled, setEnabled] = useState<Record<string, boolean>>({});
-  const [result, setResult] = useState<{ id: string; protected: boolean }>();
-  const scenario = threatScenarios.find((item) => item.id === scenarioId);
-  const isEnabled = scenario ? !!enabled[scenario.id] : false;
-  const outcome = result?.id === scenario?.id ? result : undefined;
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>("idor");
+  const [defenses, setDefenses] = useState<Record<string, boolean>>({});
+  const [showResult, setShowResult] = useState(false);
+  const currentScenario = threatScenarios.find((s) => s.id === selectedScenarioId) ?? threatScenarios[0];
+  const isDefenseActive = Boolean(defenses[currentScenario.id]);
 
-  if (!scenario) return <p className="academy-pane">No policy exercises are available yet.</p>;
+  const toggleDefense = () => {
+    setShowResult(false);
+    setDefenses((prev) => ({ ...prev, [currentScenario.id]: !prev[currentScenario.id] }));
+  };
 
   return (
-    <section className="academy-pane study-pane max-w-4xl mx-auto w-full py-4 space-y-5" aria-labelledby="design-lab-title">
-      <div className="scale-card study-pane__head">
-        <header>
-          <p className="study-pane__label">Design Lab / Policy comparisons</p>
-          <h2 id="design-lab-title">Review a security decision.</h2>
-          <p>Choose a scenario, add its relevant control, and compare the expected result. These are simulated outcomes, not live requests.</p>
-        </header>
-        <button type="button" onClick={onReturnToStudio} className="scale-btn-back">← Return to lessons</button>
-      </div>
-      <div className="scale-card space-y-4">
-        <h3>01 / Choose a boundary</h3>
-        <div className="study-lab-controls">
-          {threatScenarios.map((item) => (
-            <button key={item.id} type="button" aria-pressed={scenario.id === item.id} className="study-lab-card"
-              onClick={() => { setScenarioId(item.id); setResult(undefined); }}>
-              <span className="study-pane__label">{item.category}</span>
-              <strong className="block">{item.name}</strong>
-            </button>
-          ))}
+    <div className="academy-pane max-w-4xl mx-auto w-full py-4 space-y-6">
+      <aside className="scale-card">
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#245d45]">New design exercise</p>
+        <h2 className="mt-1 font-bold">The Resilient Clinic</h2>
+        <p className="my-2 text-sm">A fictional clinic goes offline. Decide what can still work and what must wait for fresh authorization.</p>
+        <a href="/academy/resilient-clinic" className="text-sm font-semibold text-[#245d45] underline underline-offset-4">Open the clinic exercise →</a>
+      </aside>
+
+      <div className="scale-card">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#26201b]/10 pb-4 mb-6 gap-3">
+          <div>
+            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#10b981]">
+              <span>📐 THREAT MODELING LAB</span>
+              <span>•</span>
+              <span>Interactive Simulator</span>
+            </div>
+            <h3 className="mt-1 text-[24px] sm:text-[28px] font-mono font-bold text-[#26201b]">
+              Interactive Defense Simulator
+            </h3>
+            <p className="mt-1.5 text-[13.5px] text-[#26201b]/70 max-w-[60ch]">
+              Select a scenario and compare the expected behavior with its control off or on.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onReturnToStudio}
+            className="scale-btn-back self-start sm:self-auto"
+          >
+            ← Back to Studio
+          </button>
         </div>
-        <h3>02 / Review the control</h3>
-        <p>{scenario.requestSummary}</p>
-        <button type="button" aria-pressed={isEnabled} className="study-lab-card"
-          onClick={() => { setEnabled((previous) => ({ ...previous, [scenario.id]: !isEnabled })); setResult(undefined); }}>
-          <strong>{scenario.defenseLabel}</strong> · {isEnabled ? "On" : "Off"}
-        </button>
-        <h3>03 / See the expected outcome</h3>
-        <button type="button" className="scale-btn-next" onClick={() => setResult({ id: scenario.id, protected: isEnabled })}>
-          Review outcome
-        </button>
-        <div role="status">
-          {outcome && (
-            <div className="study-lab-result">
-              <strong>{outcome.protected ? "Expected: request denied" : "Expected: boundary at risk"}</strong>
-              <p>{outcome.protected ? scenario.mitigatedExplanation : scenario.vulnerableExplanation}</p>
+
+        {/* Threat Scenarios Selection Pills */}
+        <div>
+          <label className="block font-mono text-[11px] font-bold text-[#26201b]/70 uppercase tracking-wider mb-2">
+            1. Select Scenario
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {threatScenarios.map((sc) => (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => {
+                  setSelectedScenarioId(sc.id);
+                  setShowResult(false);
+                }}
+                className={`rounded-xl border-[1.5px] p-3 text-left transition-all ${
+                  selectedScenarioId === sc.id
+                    ? "border-[#26201b] bg-[#c5e8b7] text-[#1b4332] shadow-sm font-bold"
+                    : "border-[#26201b]/20 bg-[#ffffff] text-[#26201b]/80 hover:border-[#26201b]"
+                }`}
+              >
+                <span className="font-mono text-[10px] uppercase opacity-75">{sc.category}</span>
+                <p className="text-[12.5px] font-bold leading-snug mt-0.5">{sc.name}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Defense Controls */}
+        <div className="pt-2">
+          <label className="block font-mono text-[11px] font-bold text-[#26201b]/70 uppercase tracking-wider mb-2">
+            2. Toggle Architectural Defenses
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <button type="button" onClick={toggleDefense} aria-pressed={isDefenseActive}
+              className={`rounded-xl border-[1.5px] p-2.5 text-left transition-all font-mono text-[11.5px] ${isDefenseActive ? "border-[#10b981] bg-[#dcfce7] text-[#14532d] font-bold" : "border-[#26201b]/20 bg-[#ffffff] text-[#26201b]/60"}`}>
+              <div className="flex items-center justify-between gap-2">
+                <span>{currentScenario.defenseLabel}</span>
+                <span>{isDefenseActive ? "ON" : "OFF"}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* Simulation Sandbox Box */}
+        <div className="rounded-xl border-[1.5px] border-[#26201b] bg-[#ffffff] p-5 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b border-[#26201b]/10 pb-3">
+            <div>
+              <span className="font-mono text-[10px] font-bold text-[#10b981] uppercase">ACTIVE SCENARIO</span>
+              <p className="font-mono text-[12px] font-bold text-[#26201b] mt-0.5">{currentScenario.requestSummary}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowResult(true)}
+              className="scale-btn-next !py-2 !px-5 !text-[12.5px]"
+            >
+              Run simulation
+            </button>
+          </div>
+
+          {/* Outcome Status */}
+          {showResult && (
+            <div role="status"
+              className={`rounded-xl border-2 p-4 text-[13px] leading-relaxed transition-all ${
+                isDefenseActive
+                  ? "border-[#10b981] bg-[#dcfce7] text-[#14532d]"
+                  : "border-[#ef4444] bg-[#fee2e2] text-[#991b1b]"
+              }`}
+            >
+              <div className="flex items-center gap-2 font-mono text-[12px] font-extrabold uppercase mb-1">
+                <span>{isDefenseActive ? "EXPECTED: REQUEST DENIED" : "EXPECTED: CONTROL MISSING"}</span>
+              </div>
+              <p className="mt-1 font-mono text-[12.5px]">
+                {isDefenseActive ? currentScenario.mitigatedExplanation : currentScenario.vulnerableExplanation}
+              </p>
             </div>
           )}
         </div>
       </div>
-      <aside className="scale-card">
-        <p className="study-pane__label">Related case / Offline authorization</p>
-        <h3>The Resilient Clinic</h3>
-        <p>A fictional clinic goes offline. Decide what can continue and what needs fresh authorization.</p>
-        <Link href="/academy/resilient-clinic" className="underline underline-offset-4 font-semibold">Open the clinic exercise →</Link>
-      </aside>
-    </section>
+    </div>
   );
 }

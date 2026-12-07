@@ -33,9 +33,16 @@ export default async function AcademyAccessPage({
 
   return (
     <div className="academy-welcome">
+      <a className="skip-link aw-skip" href="#main">Skip to content</a>
+      <header className="aw-header">
+        <div className="aw-wrap">
+          <Link href="/academy" className="aw-brand"><span aria-hidden="true">RW</span> drWinner Academy</Link>
+          <Link className="aw-text-link" href="/academy">Back to Academy <span aria-hidden="true">↗</span></Link>
+        </div>
+      </header>
       <main className="aw-wrap aw-access-page" id="main" tabIndex={-1}>
         <section className="aw-access" aria-labelledby="access-title" tabIndex={-1}>
-          <h1 className="aw-access-title" id="access-title">{signedIn ? "Welcome back" : "Academy access"}</h1>
+          <h2 id="access-title">{signedIn ? "Welcome back" : "Academy access"}</h2>
           {signedIn ? (
             <div className="aw-member-actions">
               <a className="aw-button" href={academyMemberPath(destination)}>Continue learning</a>

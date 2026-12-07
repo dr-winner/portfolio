@@ -5,7 +5,7 @@ import { AcademyStudio } from "@/components/academy/AcademyStudio";
 import { studioChapters as academyChapters } from "@/content/academy-studio-chapters";
 import { practiceChallenges, cheatsheetSections, threatScenarios } from "@/content/academy-member-material";
 
-const modules = [
+const tracks = [
   { title: "Foundations", description: "Follow identities, requests, and trust boundaries." },
   { title: "Application security", description: "Understand where application controls belong." },
   { title: "AI & LLM defense", description: "Keep data access and tool calls within scope." },
@@ -23,7 +23,7 @@ export default async function AcademyStudioPage() {
             <div className="ac-cover__copy">
               <p className="ac-kicker"><span /> drWinner / Academy</p>
               <h1 id="academy-title">Security<br /><em>by design.</em></h1>
-              <p>One application security program, organized into three modules. Trace a boundary, design a control, and identify the evidence that would verify it.</p>
+              <p>Learn where trust breaks and how to design controls that hold. Step through a system, change your perspective, then see what a good defense looks like.</p>
               <div className="ac-actions">
                 <a className="ac-link ac-link--primary" href="#academy-studio">Open the studio <span aria-hidden="true">↘</span></a>
                 <a className="ac-link" href="/academy/resilient-clinic">Open the clinic exercise <span aria-hidden="true">↗</span></a>
@@ -31,10 +31,10 @@ export default async function AcademyStudioPage() {
               </div>
             </div>
 
-            <div className="ac-map" aria-label="The three Academy modules">
-              <div className="ac-map__heading"><span>Program map</span><span>{academyChapters.length} modules</span></div>
+            <div className="ac-map" aria-label="The three modules in the Academy program">
+              <div className="ac-map__heading"><span>Study map</span><span>{academyChapters.length} modules</span></div>
               <ol>
-                {modules.map(({title, description}, index) => (
+                {tracks.map(({title, description}, index) => (
                   <li key={title}>
                     <span className="ac-map__number">0{index + 1}</span>
                     <div><strong>{title}</strong><p>{description}</p></div>
