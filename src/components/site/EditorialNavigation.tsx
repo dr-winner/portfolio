@@ -52,8 +52,7 @@ export function EditorialFooter() {
           </div>
         </div>
         <div className="editorial-foot-tail">
-          <span>drWinner / Portfolio</span>
-          <a href="#main">Back to content <span aria-hidden="true">↑</span></a>
+          <a className="ml-auto" href="#main">Back to content <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
