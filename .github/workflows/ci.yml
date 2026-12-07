@@ -26,12 +26,16 @@ jobs:
       - name: Verify framework scripts match the document CSP
         shell: bash
         run: |
+          export TEST_ACADEMY_INVITE=$(node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("base64url"))')
+          export ACADEMY_SESSION_SECRET=$(openssl rand -hex 32)
+          export ACADEMY_APPROVED_INVITES="test-member:$(printf '%s' "$TEST_ACADEMY_INVITE" | sha256sum | cut -d' ' -f1)"
           npm run start -- --hostname 127.0.0.1 --port 3030 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 15 --retry-connrefused --retry-delay 1 --silent --show-error --fail \
             http://127.0.0.1:3030/sitemap.xml > /dev/null
           node scripts/check-document-csp.mjs http://127.0.0.1:3030
+          node scripts/check-academy-access.mjs http://127.0.0.1:3030
       - name: Record portfolio CI evidence
         shell: bash
         run: |

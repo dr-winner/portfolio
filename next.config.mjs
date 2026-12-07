@@ -50,6 +50,10 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/academy/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
         source: "/cv.pdf",
         headers: [
           { key: "Content-Type", value: "application/pdf" },

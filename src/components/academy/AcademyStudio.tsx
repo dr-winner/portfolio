@@ -2,11 +2,8 @@
 
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
-import {
-  academyChapters,
-  type AcademyLesson,
-  type LessonStep,
-} from "@/content/academy-lessons";
+import type { AcademyChapter, AcademyLesson, LessonStep } from "@/content/academy-lessons";
+import type { PracticeChallenge, CheatsheetSection, ThreatScenario } from "@/content/academy-member-material";
 import { IsometricStage } from "./IsometricStage";
 import { AcademyWaitlist } from "./AcademyWaitlist";
 import { AcademyFaq } from "./AcademyFaq";
@@ -159,7 +156,14 @@ const studioTabs = [
   { key: "cohort", label: "Cohort 1", icon: "sparkles" },
 ] as const;
 
-export function AcademyStudio() {
+export function AcademyStudio({
+  academyChapters, practiceChallenges, cheatsheetSections, threatScenarios,
+}: {
+  academyChapters: AcademyChapter[];
+  practiceChallenges: PracticeChallenge[];
+  cheatsheetSections: CheatsheetSection[];
+  threatScenarios: ThreatScenario[];
+}) {
   const [activeLessonId, setActiveLessonId] = useState<string>("lesson-1-1");
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
@@ -233,7 +237,7 @@ export function AcademyStudio() {
   // Lessons Lookup
   const allLessons = useMemo<AcademyLesson[]>(
     () => academyChapters.flatMap((ch) => ch.lessons),
-    []
+    [academyChapters]
   );
 
   const currentLesson: AcademyLesson = useMemo(() => {
@@ -441,7 +445,7 @@ export function AcademyStudio() {
           <DtsIcon name="menu" size={19} stroke={2.2} />
         </button>
 
-        <Link className="brand" href="/academy" aria-label="Security Design — home">
+        <Link className="brand" href="/academy/studio" aria-label="Security Design — member studio">
           <svg className="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>
             <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="currentColor" strokeWidth="1.8"/>
@@ -499,11 +503,11 @@ export function AcademyStudio() {
 
       {/* ── BODY (3-COLUMN OR COMPONENT ROUTER) ── */}
       {activeTab === "practice" ? (
-        <AcademyPractice onReturnToStudio={() => setActiveTab("interactive")} />
+        <AcademyPractice practiceChallenges={practiceChallenges} onReturnToStudio={() => setActiveTab("interactive")} />
       ) : activeTab === "lab" ? (
-        <AcademyDesignLab onReturnToStudio={() => setActiveTab("interactive")} />
+        <AcademyDesignLab threatScenarios={threatScenarios} onReturnToStudio={() => setActiveTab("interactive")} />
       ) : activeTab === "cheatsheets" ? (
-        <AcademyCheatsheets onReturnToStudio={() => setActiveTab("interactive")} />
+        <AcademyCheatsheets cheatsheetSections={cheatsheetSections} onReturnToStudio={() => setActiveTab("interactive")} />
       ) : activeTab === "cohort" ? (
         <div className="academy-cohort">
           <section className="card">
@@ -1012,6 +1016,7 @@ export function AcademyStudio() {
 
       {/* ── COMMAND PALETTE SEARCH MODAL (⌘K) ── */}
       <AcademyCommandPalette
+        academyChapters={academyChapters}
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectLesson={selectLesson}
