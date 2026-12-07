@@ -1,5 +1,6 @@
 import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
 import type { Viewport } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -55,8 +56,17 @@ export default async function HomePage({
         <div className="hero-surface">
           <section className="wrap hero" aria-labelledby="hero-title">
             <div className="hero-intro">
-              <h1 id="hero-title">{site.name}</h1>
-              <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
+              <h1 id="hero-title">
+                {site.name.split(" ").map((word, index) => (
+                  <Fragment key={word}>
+                    {index > 0 ? " " : null}
+                    <span>{word}</span>
+                  </Fragment>
+                ))}
+              </h1>
+              <p className="hero-role">
+                <span className="role-text">Application &amp; AI/LLM Security Engineer</span>
+              </p>
               <ul className="hero-focus" aria-label="Focus areas" role="list">
                 <li>Web &amp; API Pentesting</li>
                 <li>AI Agent Security</li>
@@ -69,14 +79,6 @@ export default async function HomePage({
                 I review how web apps, APIs, and AI agents handle trust, then turn
                 what I find into fixes engineers can ship.
               </p>
-              <div className="hero-method">
-                <p className="mono" id="hero-method-title">How I work</p>
-                <ol aria-labelledby="hero-method-title" role="list">
-                  <li><span aria-hidden="true">01</span> Trace request</li>
-                  <li><span aria-hidden="true">02</span> Check access</li>
-                  <li><span aria-hidden="true">03</span> Verify result</li>
-                </ol>
-              </div>
               <div className="actions">
                 <a className="primary" href="#work">
                   Explore selected work{" "}
