@@ -8,6 +8,24 @@ export const metadata: Metadata = {
   title: "Application Security Academy",
   description: "A learning workspace for cybersecurity foundations, application security, and AI security.",
   alternates: { canonical: "/academy" },
+  applicationName: "Application Security Academy",
+  appleWebApp: { capable: true, title: "AppSec Academy" },
+  classification: "Security education",
+  manifest: null,
+  openGraph: {
+    title: "Application Security Academy",
+    description: "A hands-on program in cybersecurity foundations and application security.",
+    url: "/academy",
+    siteName: "Application Security Academy",
+    type: "website",
+    images: [{ url: "/academy-social.png", width: 1200, height: 630, alt: "Application Security Academy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Application Security Academy",
+    description: "A hands-on program in cybersecurity foundations and application security.",
+    images: ["/academy-social.png"],
+  },
 };
 
 export default function AcademyLayout({ children }: { children: React.ReactNode }) {
