@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { requireAcademyMember } from "@/lib/academy-member";
 import { clinicDecisions } from "@/content/academy-member-material";
 import { ResilientClinic } from "@/components/academy/ResilientClinic";
-import { EditorialFooter, EditorialHeader } from "@/components/site/EditorialNavigation";
 
 export const metadata: Metadata = {
   title: "The Resilient Clinic · Security Design",
@@ -14,7 +13,6 @@ export default async function ResilientClinicPage() {
   await requireAcademyMember("clinic");
   return (
     <div className="ac-clinic-page">
-      <EditorialHeader />
       <main id="main" tabIndex={-1} className="clinic-main">
         <div className="clinic-hero">
           <div className="ac-width clinic-hero__layout">
@@ -37,7 +35,6 @@ export default async function ResilientClinicPage() {
         </div>
         <ResilientClinic decisions={clinicDecisions} />
       </main>
-      <EditorialFooter />
     </div>
   );
 }

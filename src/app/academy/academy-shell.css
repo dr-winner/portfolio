@@ -1,0 +1,96 @@
+/* Route-level chrome. These selectors never mount on portfolio pages. */
+.academy-app-shell {
+  background: var(--paper, #f6f5f0);
+  color: var(--ink, #151516);
+  color-scheme: light;
+  min-height: 100dvh;
+  width: 100%;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+:root[data-theme="dark"] .academy-app-shell { color-scheme: dark; }
+.academy-app-shell .academy-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.academy-app-shell .academy-content > .academy-welcome { flex: 1; min-height: 0; }
+.academy-app-shell .academy-content:focus { outline: none; }
+.academy-app-shell .academy-shell-skip {
+  position: absolute;
+  z-index: 55;
+  inset-block-start: 8px;
+  inset-inline-start: 10px;
+  transform: translateY(-160%);
+  padding: .6rem .74rem;
+  border-radius: 6px;
+  background: #273dc5;
+  color: #fff;
+  font: 650 .88rem/1.25 var(--font-sans, system-ui);
+}
+.academy-app-shell .academy-shell-skip:focus { transform: none; }
+.academy-app-shell .academy-masthead,
+.academy-app-shell .academy-app-footer {
+  background: var(--sheet, #fcfbf8);
+  font-family: var(--font-sans, system-ui);
+}
+.academy-app-shell .academy-masthead { border-bottom: 1px solid var(--line, #d6d4ce); }
+.academy-app-shell .academy-masthead__inner {
+  width: min(1320px, calc(100% - 48px));
+  margin-inline: auto;
+  min-height: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.academy-app-shell .academy-masthead__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--c-24521c, #213fdd);
+}
+.academy-app-shell .academy-masthead__brand svg { flex: none; }
+.academy-app-shell .academy-masthead__brand strong,
+.academy-app-shell .academy-masthead__brand small { display: block; }
+.academy-app-shell .academy-masthead__brand strong {
+  color: var(--ink, #151516);
+  font-size: .92rem;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.academy-app-shell .academy-masthead__brand small {
+  margin-top: 3px;
+  font: 650 .59rem/1.1 var(--font-mono, monospace);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.academy-app-shell .academy-masthead nav { display: flex; align-items: center; gap: clamp(.3rem, 2.2vw, 1.45rem); }
+.academy-app-shell .academy-masthead nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .35rem;
+  padding-inline: .3rem;
+  color: var(--ink, #151516);
+  font-weight: 650;
+  font-size: .84rem;
+  text-decoration: none;
+}
+.academy-app-shell .academy-masthead nav a:hover,
+.academy-app-shell .academy-app-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.academy-app-shell .academy-masthead a.academy-masthead__access { color: var(--c-24521c, #213fdd); }
+.academy-app-shell :is(.academy-masthead,.academy-app-footer) a:focus-visible { outline: 2px solid var(--c-24521c, #213fdd); outline-offset: 3px; }
+.academy-app-shell .academy-app-footer {
+  border-top: 1px solid var(--line, #d6d4ce);
+  font-size: .8rem;
+  color: var(--muted, #50525d);
+}
+.academy-app-shell .academy-app-footer a { color: var(--c-24521c, #213fdd); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 420px) {
+  .academy-app-shell .academy-masthead__inner { width: calc(100% - 30px); min-height: 58px; }
+  .academy-app-shell .academy-masthead__brand { gap: 7px; }
+  .academy-app-shell .academy-masthead__brand strong { font-size: .77rem; }
+  .academy-app-shell .academy-masthead__brand svg { width: 26px; height: 26px; }
+  .academy-app-shell .academy-masthead nav a { font-size: .72rem; padding-inline: .15rem; }
+  .academy-app-shell .academy-app-footer { font-size: .73rem; }
+}

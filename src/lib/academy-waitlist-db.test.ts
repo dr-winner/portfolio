@@ -6,6 +6,10 @@ import postgres from "postgres";
 import {
   addAcademyRequest,
   approveAcademyRequest,
+  clearAcademyLink,
+  consumeAcademyEmailLink,
+  issueAcademyApprovalLink,
+  issueAcademyLoginLink,
   findAcademyInviteByDigest,
   findAcademyInviteById,
   isAcademyDatabaseConfigured,
@@ -57,6 +61,7 @@ test("PostgreSQL deduplication, approval, rotation, digest lookup and revocation
   try {
     await sql`CREATE SCHEMA ${sql(schema)}`;
     await sql.unsafe(await readFile(new URL("../../migrations/001_academy_waitlist.sql", import.meta.url), "utf8"));
+    await sql.unsafe(await readFile(new URL("../../migrations/002_academy_email_links.sql", import.meta.url), "utf8"));
     process.env.ACADEMY_DATABASE_URL = url.toString();
 
     await Promise.all(Array.from({ length: 8 }, (_, i) =>
@@ -84,6 +89,34 @@ test("PostgreSQL deduplication, approval, rotation, digest lookup and revocation
     assert.equal(await findAcademyInviteByDigest(anotherDigest), null);
     assert.equal(await findAcademyInviteById(first.id), null);
     assert.equal(await approveAcademyRequest(first.id, digest), false);
+    const second = requests.find((request) => request.email === "second@example.com");
+    assert.ok(second);
+    const a = "a".repeat(64);
+    const b = "b".repeat(64);
+    const c = "c".repeat(64);
+    const d = "d".repeat(64);
+    const s = "0".repeat(64);
+    assert.equal(await issueAcademyLoginLink(second.email, b), false);
+    assert.equal(await issueAcademyApprovalLink(second.id, a, s, false), second.email);
+    assert.equal(await issueAcademyApprovalLink(second.id, c, s, true), null);
+    const sends = await Promise.all([issueAcademyLoginLink(second.email, b), issueAcademyLoginLink(second.email, d)]);
+    assert.equal(sends.filter(Boolean).length, 1);
+    const login = sends[0] ? b : d;
+    const approved = await Promise.all([consumeAcademyEmailLink(a), consumeAcademyEmailLink(a)]);
+    assert.deepEqual(approved.filter(Boolean), [{ id: second.id, digest: s }]);
+    assert.deepEqual(await consumeAcademyEmailLink(login), { id: second.id, digest: s });
+    assert.equal(await consumeAcademyEmailLink(login), null);
+    await sql`UPDATE academy_waitlist_requests SET login_link_expires = now() - interval '1 second' WHERE id = ${second.id}`;
+    assert.equal(await issueAcademyLoginLink(second.email, c), true);
+    await clearAcademyLink(c, false);
+    assert.equal(await consumeAcademyEmailLink(c), null);
+    assert.equal(await issueAcademyLoginLink(second.email, c), true);
+    await sql`UPDATE academy_waitlist_requests SET login_link_expires = now() - interval '1 second' WHERE id = ${second.id}`;
+    assert.equal(await consumeAcademyEmailLink(c), null);
+    assert.equal(await issueAcademyLoginLink(second.email, c), true);
+    assert.equal(await revokeAcademyRequest(second.id), true);
+    assert.equal(await consumeAcademyEmailLink(c), null);
+    assert.equal(await findAcademyInviteById(second.id), null);
     await addAcademyRequest("LEARNER@example.com");
     assert.equal((await listAcademyRequests()).find((request) => request.id === first.id)?.status, "revoked");
   } finally {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { academyEmailSettings } from "@/lib/academy-email";
 import { academyMemberAccessReady, createAcademyMemberSession } from "@/lib/academy-member";
 import { sameAcademyOrigin, secureAcademyRequest } from "@/lib/academy-request";
 import {
@@ -18,6 +19,7 @@ function go(path: string) {
 }
 
 export async function POST(request: NextRequest) {
+  if (academyEmailSettings()) return go("/academy/access");
   const size = Number(request.headers.get("content-length") ?? "0");
   if (!sameAcademyOrigin(request) ||
       request.headers.get("content-type")?.split(";")[0].trim() !== "application/x-www-form-urlencoded" ||

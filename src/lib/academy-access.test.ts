@@ -48,3 +48,19 @@ test("bad configuration fails closed and destinations cannot point off-site", ()
   assert.equal(academyMemberPath(academyDestination("https://example.com")), "/academy/studio");
   assert.equal(academyMemberPath(academyDestination("clinic")), "/academy/resilient-clinic");
 });
+
+test("email sessions remember a browser for 30 days and use a distinct member scope", async () => {
+  const { issueVerifiedAcademySession, academyEmailSessionSeconds } = await import("./academy-access.ts");
+  const secret = "a".repeat(64);
+  const digest = "b".repeat(64);
+  const member = "mail-7b91b285-692d-4268-ba57-21885eeccb4a";
+  const config = academyAccessConfig(secret, `${member}:${digest}`);
+  assert.ok(config);
+  const now = 1_800_000_000;
+  const value = issueVerifiedAcademySession(config, member, now);
+  assert.ok(value);
+  assert.equal(verifyAcademySession(config, value, now + 86400), true);
+  assert.equal(verifyAcademySession(config, value, now + academyEmailSessionSeconds), false);
+  assert.equal(verifyAcademySession(academyAccessConfig(secret, `${member}:${"c".repeat(64)}`), value, now), false);
+  assert.equal(issueVerifiedAcademySession(config, "legacy", now), null);
+});

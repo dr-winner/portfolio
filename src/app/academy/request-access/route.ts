@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { academyDestination } from "@/lib/academy-access";
 import { academyWaitlistReady } from "@/lib/academy-enrollment";
 import { sameAcademyOrigin, secureAcademyRequest } from "@/lib/academy-request";
-import { addAcademyRequest, normalizeAcademyEmail } from "@/lib/academy-waitlist-db";
+import { academyEmailSettings, newAcademyEmailLink, sendAcademyEmail } from "@/lib/academy-email";
+import { addAcademyRequest, clearAcademyLink, issueAcademyLoginLink, normalizeAcademyEmail } from "@/lib/academy-waitlist-db";
 
 export const runtime = "nodejs";
 
@@ -32,6 +33,23 @@ export async function POST(request: NextRequest) {
   try {
     // The duplicate and new-request flows deliberately return the same result.
     await addAcademyRequest(email);
+    const settings = academyEmailSettings();
+    if (settings) {
+      after(async () => {
+        const { token, digest } = newAcademyEmailLink();
+        try {
+          if (await issueAcademyLoginLink(email, digest)) {
+            try {
+              await sendAcademyEmail(settings, email, token, next, false);
+            } catch {
+              await clearAcademyLink(digest, false);
+            }
+          }
+        } catch {
+          // The public response never discloses account status or mail-provider state.
+        }
+      });
+    }
     const result = go(next, "received");
     result.cookies.set("academy_request_received", "1", {
       httpOnly: true,

@@ -2,6 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const academyCookie = "academy_member";
 export const academySessionSeconds = 8 * 60 * 60;
+export const academyEmailSessionSeconds = 30 * 24 * 60 * 60;
 const codePattern = /^[A-Za-z0-9_-]{43}$/;
 const memberPattern = /^[a-z0-9][a-z0-9_-]{1,63}$/;
 
@@ -42,13 +43,20 @@ export function issueAcademySession(config: AcademyConfig, code: string, now = M
   return `${member}.${expiry}.${signature(config, member, expiry, candidate)}`;
 }
 
+export function issueVerifiedAcademySession(config: AcademyConfig, member: string, now = Math.floor(Date.now() / 1000)) {
+  const digest = config.members.get(member);
+  if (!member.startsWith("mail-") || !digest) return null;
+  const expiry = now + academyEmailSessionSeconds;
+  return `${member}.${expiry}.${signature(config, member, expiry, digest)}`;
+}
+
 export function verifyAcademySession(config: AcademyConfig | null, value: string | undefined, now = Math.floor(Date.now() / 1000)) {
   if (!config || !value || value.length > 130) return false;
   const [member, expires, mac, extra] = value.split(".");
   if (extra !== undefined || !memberPattern.test(member) || !expires || !/^\d{1,12}$/.test(expires) || !mac || !codePattern.test(mac)) return false;
   const digest = config.members.get(member);
   const expiry = Number(expires);
-  return !!digest && expiry > now && expiry <= now + academySessionSeconds && match(mac, signature(config, member, expiry, digest));
+  return !!digest && expiry > now && expiry <= now + (member.startsWith("mail-") ? academyEmailSessionSeconds : academySessionSeconds) && match(mac, signature(config, member, expiry, digest));
 }
 
 export function readAcademyConfig() {

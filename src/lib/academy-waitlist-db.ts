@@ -119,3 +119,62 @@ export async function findAcademyInviteById(id: string): Promise<AcademyInvite |
   `;
   return rows[0] ?? null;
 }
+
+/** First approval and resend use a separate slot from self-service login. */
+export async function issueAcademyApprovalLink(id: string, digest: string, sessionDigest: string, resend: boolean): Promise<string | null> {
+  if (!ID.test(id) || !DIGEST.test(digest) || !DIGEST.test(sessionDigest)) return null;
+  const expected = resend ? "approved" : "pending";
+  const { sql, table } = db();
+  const [row] = await sql<{ email: string }[]>`
+    UPDATE ${table}
+    SET status = 'approved',
+        invite_digest = COALESCE(invite_digest, ${sessionDigest}),
+        approval_link_digest = ${digest},
+        approval_link_expires = now() + interval '48 hours'
+    WHERE id = ${id} AND status = ${expected}
+      AND (approval_link_expires IS NULL OR approval_link_expires <= now() + interval '47 hours 59 minutes')
+    RETURNING email
+  `;
+  return row?.email ?? null;
+}
+
+export async function issueAcademyLoginLink(email: string, digest: string): Promise<boolean> {
+  if (!normalizeAcademyEmail(email) || !DIGEST.test(digest)) return false;
+  const { sql, table } = db();
+  const rows = await sql`
+    UPDATE ${table}
+    SET login_link_digest = ${digest}, login_link_expires = now() + interval '15 minutes'
+    WHERE email = ${email} AND status = 'approved'
+      AND (login_link_expires IS NULL OR login_link_expires <= now())
+    RETURNING id
+  `;
+  return rows.length === 1;
+}
+
+export async function clearAcademyLink(digest: string, approval: boolean) {
+  const { sql, table } = db();
+  if (approval) {
+    await sql`UPDATE ${table} SET approval_link_digest = NULL, approval_link_expires = NULL WHERE approval_link_digest = ${digest}`;
+  } else {
+    await sql`UPDATE ${table} SET login_link_digest = NULL, login_link_expires = NULL WHERE login_link_digest = ${digest}`;
+  }
+}
+
+export async function consumeAcademyEmailLink(digest: string): Promise<AcademyInvite | null> {
+  if (!DIGEST.test(digest)) return null;
+  const { sql, table } = db();
+  const [approval] = await sql<AcademyInvite[]>`
+    UPDATE ${table}
+    SET approval_link_digest = NULL
+    WHERE approval_link_digest = ${digest} AND approval_link_expires > now() AND status = 'approved'
+    RETURNING id, invite_digest AS digest
+  `;
+  if (approval) return approval;
+  const [login] = await sql<AcademyInvite[]>`
+    UPDATE ${table}
+    SET login_link_digest = NULL, login_link_expires = LEAST(login_link_expires, now() + interval '30 seconds')
+    WHERE login_link_digest = ${digest} AND login_link_expires > now() AND status = 'approved'
+    RETURNING id, invite_digest AS digest
+  `;
+  return login ?? null;
+}
