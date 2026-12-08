@@ -160,21 +160,27 @@ export async function clearAcademyLink(digest: string, approval: boolean) {
   }
 }
 
-export async function consumeAcademyEmailLink(digest: string): Promise<AcademyInvite | null> {
+/** Claim a one-time link and prepare its session as one transaction. */
+export async function consumeAcademyEmailLink<T>(
+  digest: string,
+  prepare: (member: AcademyInvite) => T,
+): Promise<T | null> {
   if (!DIGEST.test(digest)) return null;
   const { sql, table } = db();
-  const [approval] = await sql<AcademyInvite[]>`
-    UPDATE ${table}
-    SET approval_link_digest = NULL
-    WHERE approval_link_digest = ${digest} AND approval_link_expires > now() AND status = 'approved'
-    RETURNING id, invite_digest AS digest
-  `;
-  if (approval) return approval;
-  const [login] = await sql<AcademyInvite[]>`
-    UPDATE ${table}
-    SET login_link_digest = NULL, login_link_expires = LEAST(login_link_expires, now() + interval '30 seconds')
-    WHERE login_link_digest = ${digest} AND login_link_expires > now() AND status = 'approved'
-    RETURNING id, invite_digest AS digest
-  `;
-  return login ?? null;
+  return sql.begin(async (tx) => {
+    const [approval] = await tx<AcademyInvite[]>`
+      UPDATE ${table}
+      SET approval_link_digest = NULL
+      WHERE approval_link_digest = ${digest} AND approval_link_expires > now() AND status = 'approved'
+      RETURNING id, invite_digest AS digest
+    `;
+    if (approval) return prepare(approval);
+    const [login] = await tx<AcademyInvite[]>`
+      UPDATE ${table}
+      SET login_link_digest = NULL, login_link_expires = LEAST(login_link_expires, now() + interval '30 seconds')
+      WHERE login_link_digest = ${digest} AND login_link_expires > now() AND status = 'approved'
+      RETURNING id, invite_digest AS digest
+    `;
+    return login ? prepare(login) : null;
+  }) as Promise<T | null>;
 }
