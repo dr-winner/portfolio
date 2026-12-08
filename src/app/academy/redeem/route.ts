@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { academyCookie, academyDestination, academyEmailSessionSeconds, academyMemberPath } from "@/lib/academy-access";
 import { academyEmailSettings, academyLinkTokenPattern, digestAcademyLink } from "@/lib/academy-email";
 import { academyWaitlistReady } from "@/lib/academy-enrollment";
-import { createVerifiedAcademyMemberSession } from "@/lib/academy-member";
+import { academyDatabaseAccessReady, createVerifiedAcademyMemberSession, hasAcademySession } from "@/lib/academy-member";
 import { sameAcademyOrigin, secureAcademyRequest } from "@/lib/academy-request";
 import { consumeAcademyEmailLink } from "@/lib/academy-waitlist-db";
 
@@ -24,17 +24,33 @@ export async function POST(request: NextRequest) {
   const token = form.get("token") ?? "";
   const next = academyDestination(form.get("next"));
   const error = `/academy/open?next=${next}&error=`;
-  if (body.length > 512 || !academyLinkTokenPattern.test(token)) return go(error + "invalid");
+  if (await hasAcademySession()) return go(academyMemberPath(next));
+  if (body.length > 512 || !academyLinkTokenPattern.test(token)) {
+    console.warn("academy.redeem.invalid_format");
+    return go(error + "invalid");
+  }
+  if (!academyDatabaseAccessReady()) {
+    console.error("academy.redeem.session_config_unavailable");
+    return go(error + "unavailable");
+  }
   try {
-    const member = await consumeAcademyEmailLink(digestAcademyLink(token));
-    const session = member && createVerifiedAcademyMemberSession(member);
-    if (!session) return go(error + "invalid");
+    const session = await consumeAcademyEmailLink(digestAcademyLink(token), (member) => {
+      const signed = createVerifiedAcademyMemberSession(member);
+      if (!signed) throw new Error("academy_session_unavailable");
+      return signed;
+    });
+    if (!session) {
+      console.warn("academy.redeem.link_not_current");
+      return go(error + "invalid");
+    }
     const response = go(academyMemberPath(next));
     response.cookies.set(academyCookie, session, {
       httpOnly: true, secure: secureAcademyRequest(request), sameSite: "lax", path: "/academy", maxAge: academyEmailSessionSeconds,
     });
     return response;
-  } catch {
+  } catch (errorCause) {
+    console.error(errorCause instanceof Error && errorCause.message === "academy_session_unavailable"
+      ? "academy.redeem.session_unavailable" : "academy.redeem.database_unavailable");
     return go(error + "unavailable");
   }
 }
