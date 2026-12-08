@@ -2,10 +2,26 @@ export type Writeup = {
   slug: string;
   title: string;
   draft: boolean;
+  date?: string;
+  description?: string;
+};
+
+export type PublishedWriteup = Writeup & {
+  draft: false;
+  date: string;
+  description: string;
 };
 
 /** Drafts stay unpublished until Richard writes them. One published post turns the section on. */
 export const writeups: Writeup[] = [
+  {
+    slug: "csp-img-src-redirect",
+    title: "What img src self blocked, and what still reached the second origin",
+    draft: false,
+    date: "2026-12-08",
+    description:
+      "I wanted to know a narrow thing. If a page sets CSP img src to 'self', and an image URL on that origin answers 302 to a second origin, does the browser still fetch that second origin?",
+  },
   { slug: "how-this-site-is-secured", title: "How this site is secured", draft: true },
   { slug: "idor-access-control-portswigger", title: "IDOR and access control", draft: true },
   { slug: "username-enumeration-timing", title: "Username enumeration and timing", draft: true },
@@ -19,6 +35,14 @@ export const writeups: Writeup[] = [
   },
 ];
 
+export function publishedWriteups(): PublishedWriteup[] {
+  return writeups.filter((item): item is PublishedWriteup => item.draft === false && Boolean(item.date && item.description));
+}
+
 export function hasPublishedWriteups() {
-  return writeups.some((item) => !item.draft);
+  return publishedWriteups().length > 0;
+}
+
+export function getPublishedWriteup(slug: string) {
+  return publishedWriteups().find((item) => item.slug === slug);
 }

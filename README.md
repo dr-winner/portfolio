@@ -33,7 +33,7 @@ Public content is versioned directly in [`src/content/`](./src/content):
 - [`src/content/experience.ts`](./src/content/experience.ts) — work and internship timeline.
 - [`src/content/certifications.ts`](./src/content/certifications.ts) — earned certifications and active training.
 - [`src/content/skills.ts`](./src/content/skills.ts) — grouped AppSec, AI/LLM security, cloud detection, and tooling skills.
-- [`src/content/writeups.ts`](./src/content/writeups.ts) — write-ups index (unpublished while all entries are marked `draft: true`).
+- [`src/content/writeups.ts`](./src/content/writeups.ts) — write-ups index. Drafts stay off the site. A published entry is listed at `/writing`.
 - [`src/lab/llm-agent-security/`](./src/lab/llm-agent-security) — deterministic RAG & tool-using agent security lab engine and OWASP LLM Top 10 regression test suite.
 - [`public/cv.pdf`](./public/cv.pdf) — downloadable CV served with `Content-Disposition: inline; filename="Richard-Winner-Duvor-AppSec-CV.pdf"`.
 
