@@ -36,7 +36,20 @@ const entry = await access.text();
 assert.match(entry, /Academy access/);
 assert.match(entry, /class="aw-brand"/);
 assert.doesNotMatch(entry, /href="\/"|mailto:|email Richard to ask for an invite/i);
-for (const path of ["/", "/work", "/about", "/contact"]) assert.equal((await check(path)).status, 200);
+// Keep Academy discoverable from the public portfolio footer, not from headers or page CTAs.
+const academyLink = /<a\b[^>]*\bhref=["']\/(?:academy|mentorship)(?=[/?"'#])[^>]*>/gi;
+for (const path of ["/", "/work", "/about", "/contact", "/security", "/merge-room", "/release-room", "/work/healthcare-portal-pentest-lab"]) {
+  const response = await check(path);
+  assert.equal(response.status, 200, `Expected a public page at ${path}`);
+  const html = await response.text();
+  const footers = [...html.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)];
+  assert.equal(footers.flatMap(([footer]) => [...footer.matchAll(academyLink)]).length, 1, `Expected a single Academy link in the footer at ${path}`);
+  assert.doesNotMatch(html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, ""), academyLink, `Unexpected Academy link outside the footer at ${path}`);
+}
+
+const sitemap = await check("/sitemap.xml");
+assert.equal(sitemap.status, 200);
+assert.doesNotMatch(await sitemap.text(), /<loc>[^<]*\/(?:academy|mentorship)(?:[/?#][^<]*)?<\/loc>/i);
 
 // Lesson data belongs in authenticated responses, not public bundles.
 async function scan(directory) {

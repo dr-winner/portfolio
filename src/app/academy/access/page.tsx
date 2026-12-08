@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function AcademyAccessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; next?: string; request?: string }>;
+  searchParams: Promise<{ error?: string; next?: string; request?: string; mode?: string }>;
 }) {
   const params = await searchParams;
   const destination = academyDestination(params.next);
@@ -25,8 +25,11 @@ export default async function AcademyAccessPage({
   const emailLinks = Boolean(academyEmailSettings());
   const enabled = !emailLinks && academyMemberAccessReady();
   const databaseReady = academyWaitlistReady();
+  const intent = emailLinks && params.mode === "sign-in" ? "sign-in" : "apply";
+  const applyUrl = `/academy/access?next=${destination}`;
+  const signInUrl = `${applyUrl}&mode=sign-in`;
   const received = databaseReady && params.request === "received" &&
-    (await cookies()).get("academy_request_received")?.value === "1";
+    (await cookies()).get("academy_request_received")?.value === intent;
   const error = params.error === "invalid"
     ? "That code didn’t work. Check that you copied the whole code."
     : params.error === "unavailable" ? "Sign-in isn’t open yet." : null;
@@ -42,7 +45,7 @@ export default async function AcademyAccessPage({
       </header>
       <main className="aw-wrap aw-access-page" id="main" tabIndex={-1}>
         <section className="aw-access" aria-labelledby="access-title" tabIndex={-1}>
-          <h2 id="access-title">{signedIn ? "Welcome back" : "Academy access"}</h2>
+          <h2 id="access-title">{signedIn ? "Welcome back" : intent === "sign-in" ? "Sign in to the Academy" : "Academy access"}</h2>
           {signedIn ? (
             <div className="aw-member-actions">
               <a className="aw-button" href={academyMemberPath(destination)}>Continue learning</a>
@@ -52,32 +55,41 @@ export default async function AcademyAccessPage({
             <>
               {received ? (
                 <div className="aw-access-confirmation" role="status">
-                  {emailLinks ? (
+                  {intent === "sign-in" ? (
                     <>
-                      <strong>Check your email.</strong>
-                      <p>If you already have access, look for a sign-in link. Otherwise, you’re on the waitlist and we’ll email you when you’re approved.</p>
-                      <Link className="aw-text-link" href={`/academy/access?next=${destination}`}>Use a different email</Link>
+                      <strong>Check your email if you’ve been approved.</strong>
+                      <p>Only approved members can receive a sign-in link. If you haven’t applied yet, request access first.</p>
+                      <Link className="aw-text-link" href={signInUrl}>Try a different email</Link>
                     </>
                   ) : (
                     <>
-                      <strong>You’re on the waitlist.</strong>
-                      <p>Richard reviews new requests. If you’re approved, he’ll send you an invite code.</p>
+                      <strong>Access request received.</strong>
+                      <p>No sign-in link is sent from this form. If this is your first request, you’re on the waitlist. {emailLinks ? "You’ll receive a link only after Richard approves you." : "Richard reviews new requests and sends an invite code after approval."}</p>
+                      <Link className="aw-text-link" href={applyUrl}>Use a different email</Link>
                     </>
                   )}
                 </div>
               ) : databaseReady ? (
                 <form className="aw-form" method="post" action="/academy/request-access">
                   <input type="hidden" name="next" value={destination} />
+                  <input type="hidden" name="intent" value={intent} />
                   <label htmlFor="academy-email">Email address</label>
                   <input id="academy-email" type="email" name="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required maxLength={254} aria-describedby="academy-email-help" />
-                  <p id="academy-email-help">{emailLinks ? "Enter your email to sign in or request access." : "We’ll use your email to review your access request."}</p>
+                  <p id="academy-email-help">{intent === "sign-in" ? "Enter the email address Richard already approved." : "Submit your email for review. New applicants can’t sign in until Richard approves them."}</p>
                   <div hidden><input name="website" tabIndex={-1} autoComplete="off" /></div>
                   {params.request === "invalid" && <p role="alert">Enter a valid email address.</p>}
-                  {params.request === "unavailable" && <p role="alert">We couldn’t save your request. Try again later.</p>}
-                  <button className="aw-button" type="submit">Continue</button>
+                  {params.request === "unavailable" && <p role="alert">We couldn’t process your request. Try again later.</p>}
+                  <button className="aw-button" type="submit">{intent === "sign-in" ? "Email me a sign-in link" : "Request access"}</button>
                 </form>
               ) : (
                 <p role="status">Enrollment isn’t open yet.</p>
+              )}
+              {emailLinks && databaseReady && (
+                <p className="aw-access-mode">
+                  <Link className="aw-text-link" href={intent === "sign-in" ? applyUrl : signInUrl}>
+                    {intent === "sign-in" ? "New here? Request access" : "Already approved? Sign in"}
+                  </Link>
+                </p>
               )}
               {enabled && (
                 <details className="aw-code" open={error ? true : undefined}>

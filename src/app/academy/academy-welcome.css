@@ -116,3 +116,5 @@
 
 /* Keep anchor jumps immediate so they never compete with wheel scrolling. */
 html:has(.academy-welcome) { scroll-behavior: auto; }
+
+.academy-shell .aw-access-mode { margin: 1.1rem 0 0; }

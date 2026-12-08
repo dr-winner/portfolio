@@ -41,6 +41,10 @@ jobs:
           ACADEMY_TEST_DATABASE_URL: postgres://academy_test:local_ci_only@localhost:5432/academy_waitlist_test
       - run: npm audit --audit-level=moderate
       - run: npm run build
+      - name: Verify approval-gated Academy email flow
+        run: node scripts/check-academy-email-flow.mjs
+        env:
+          ACADEMY_TEST_DATABASE_URL: postgres://academy_test:local_ci_only@localhost:5432/academy_waitlist_test
       - name: Verify framework scripts match the document CSP
         shell: bash
         run: |
