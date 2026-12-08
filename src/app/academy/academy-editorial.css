@@ -258,3 +258,80 @@
 .ac-access-form button { margin-top:.4rem; }
 .ac-access-form [role="alert"] { color:#9e2119; }
 .ac-access-apply { margin-block:clamp(2rem,7vw,6rem); }
+
+/* Resilient Clinic storyboard. Leave the studio and public Academy shells alone. */
+.academy-shell .clinic-steps {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.academy-shell .clinic-steps button,.academy-shell .clinic-stage__controls button,.academy-shell .clinic-navigation button,.academy-shell .clinic-foot button {min-height:44px;border:1px solid #c8d1ea;background:#fff;color:#18234a;border-radius:8px;padding:7px 11px;font:650 .78rem/1.25 var(--font-sans,sans-serif);cursor:pointer}
+.academy-shell .clinic-steps button {display:flex;align-items:center;gap:7px;text-align:left}
+.academy-shell .clinic-steps button span {display:grid;place-items:center;flex:none;min-width:26px;height:25px;border-radius:5px;background:#eff2fa;color:#3f527f;font:650 .66rem var(--font-mono,monospace)}
+.academy-shell .clinic-steps button[data-answered="true"] span {background:#d3eee0;color:#14533c}
+.academy-shell .clinic-steps button[aria-current="step"] {background:#1b2f68;color:#fff;border-color:#1b2f68}
+.academy-shell .clinic-steps button:not([aria-current="step"]):hover,.academy-shell .clinic-stage__controls button:hover,.academy-shell .clinic-navigation button:not(:disabled):hover,.academy-shell .clinic-foot button:hover {border-color:#6278b1}
+.academy-shell :is(.clinic-steps,.clinic-stage__controls,.clinic-navigation,.clinic-foot) button:focus-visible {outline:2px solid #355de7;outline-offset:2px}
+.academy-shell .clinic-story {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(265px,1fr);gap:12px;align-items:stretch}
+.academy-shell .clinic-stage,.academy-shell .clinic-guide {min-width:0;border:1px solid #becae8;border-radius:12px;background:#f9faff;color:#19274b}
+.academy-shell .clinic-stage {display:flex;flex-direction:column;overflow:hidden}
+.academy-shell .clinic-stage__chrome {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid #dee5f5;background:#edf1fc;font:700 .71rem/1.2 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.08em}
+.academy-shell .clinic-stage__controls {display:flex;gap:5px}
+.academy-shell .clinic-stage__controls button {padding-inline:8px;font-size:.72rem}
+.academy-shell .clinic-stage__chips {display:flex;flex-wrap:wrap;gap:6px;padding:13px 13px 4px}
+.academy-shell .clinic-stage__chips div {display:grid;gap:3px;border:1px solid #d2dbf1;border-radius:7px;background:#fff;padding:6px 9px}
+.academy-shell .clinic-stage__chips span {font:600 .58rem var(--font-mono,monospace);color:#506183;text-transform:uppercase;letter-spacing:.08em}
+.academy-shell .clinic-stage__chips strong {font-size:.8rem;line-height:1.3}
+.academy-shell .clinic-stage__svg {display:block;width:100%;height:auto;min-height:0;margin:auto 0;background:radial-gradient(ellipse at center,#f9fbff,#e9effc 96%)}
+.academy-shell .clinic-stage__route,.academy-shell .clinic-stage__node {--clinic-stroke:#6176a8;--clinic-fill:#dae4ff;--clinic-base:#e4ebfb}
+.academy-shell .clinic-stage [data-tone="safe"] {--clinic-stroke:#217b5b;--clinic-fill:#c1ead8;--clinic-base:#d9f0e5}
+.academy-shell .clinic-stage [data-tone="hold"] {--clinic-stroke:#945219;--clinic-fill:#fae0ae;--clinic-base:#faecd4}
+.academy-shell .clinic-stage [data-tone="risk"] {--clinic-stroke:#a13e59;--clinic-fill:#ffd4df;--clinic-base:#fbe4ec}
+.academy-shell .clinic-stage__track {stroke:var(--clinic-stroke);stroke-width:2;stroke-dasharray:5 5;opacity:.63}
+.academy-shell :is(.clinic-stage__flow,.clinic-stage__warning) {stroke:var(--clinic-stroke);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;animation:clinic-reveal 780ms cubic-bezier(.2,.75,.25,1) both var(--clinic-delay,0ms)}
+.academy-shell .clinic-stage__warning {stroke-dasharray:4 4;animation:clinic-warning 520ms ease both var(--clinic-delay,0ms)}
+.academy-shell .clinic-stage__node {animation:clinic-node-in 470ms cubic-bezier(.2,.75,.25,1) both var(--clinic-delay,0ms)}
+.academy-shell .clinic-stage__node .clinic-stage__tile {fill:var(--clinic-fill);stroke:var(--clinic-stroke);stroke-width:1.8}
+.academy-shell .clinic-stage__base {fill:var(--clinic-base);stroke:var(--clinic-stroke);stroke-width:1}
+.academy-shell :is(.clinic-stage__facet,.clinic-stage__icon) {stroke:var(--clinic-stroke);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.academy-shell .clinic-stage__icon {stroke-width:2}
+.academy-shell :is(.clinic-stage__title,.clinic-stage__label) {text-anchor:middle}
+.academy-shell .clinic-stage__title {font:700 17px var(--font-sans,sans-serif);fill:#14234b}
+.academy-shell .clinic-stage__label {font:550 13px var(--font-sans,sans-serif);fill:#465b84}
+.academy-shell .clinic-stage[data-paused="true"] :is(.clinic-stage__node,.clinic-stage__flow,.clinic-stage__warning) {animation-play-state:paused}
+.academy-shell .clinic-stage__caption {display:flex;align-items:center;gap:7px;min-height:47px;padding:9px 13px;border-top:1px solid #dbe3f4;font-size:.84rem}
+.academy-shell .clinic-stage__caption span {flex:none;border-radius:5px;background:var(--clinic-base,#e4ebfb);color:#233358;padding:4px 6px;font:650 .65rem var(--font-mono,monospace)}
+.academy-shell .clinic-guide {display:flex;flex-direction:column;gap:10px;padding:clamp(13px,2vw,22px);background:#fff}
+.academy-shell .clinic-guide__index {display:flex;align-items:center;justify-content:space-between;gap:4px;color:#435680;margin:0;font:650 .69rem var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.06em}
+.academy-shell .clinic-guide__index span {border-radius:4px;background:#eaf0fd;padding:4px 6px}
+.academy-shell .clinic-guide h3 {margin:0;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.047em;line-height:1.08;font-weight:750}
+.academy-shell .clinic-guide h3:focus {outline:none}
+.academy-shell .clinic-guide__context {margin:0;line-height:1.55;font-size:.91rem}
+.academy-shell .clinic-guide .clinic-card--scene {margin:0;padding:0;border:0;box-shadow:none;background:none;min-width:0}
+.academy-shell .clinic-guide .clinic-card--scene legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.academy-shell .clinic-guide .clinic-card--scene > p {margin:0 0 9px}
+.academy-shell .clinic-guide .clinic-options label {min-height:44px}
+.academy-shell .clinic-change {border-left:3px solid #647bb7;background:#f1f4fc;border-radius:0 7px 7px 0;padding:9px 10px}
+.academy-shell .clinic-change[data-tone="safe"] {border-color:#258667;background:#eaf8f1}
+.academy-shell .clinic-change[data-tone="hold"] {border-color:#94611e;background:#fff6e7}
+.academy-shell .clinic-change[data-tone="risk"] {border-color:#a13e59;background:#fff0f3}
+.academy-shell .clinic-change p {margin:0;font-size:.82rem;line-height:1.45}
+.academy-shell .clinic-change .clinic-change__label {margin-bottom:4px;text-transform:uppercase;letter-spacing:.07em;font:700 .62rem var(--font-mono,monospace)}
+.academy-shell .clinic-change .clinic-change__detail {margin-top:5px;color:#48556e}
+.academy-shell .clinic-navigation {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:auto;padding-top:5px}
+.academy-shell .clinic-navigation button:disabled {opacity:.5;cursor:default}
+.academy-shell .clinic-navigation .clinic-navigation__next {background:#23468c;color:#fff;border-color:#23468c}
+.academy-shell .clinic-foot {display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:10px}
+.academy-shell .clinic-foot .clinic-note {margin:0}
+@keyframes clinic-node-in {from {opacity:.62;transform:translateY(4px)} to {opacity:1;transform:translateY(0)}}
+@keyframes clinic-reveal {from {stroke-dashoffset:100} to {stroke-dashoffset:0}}
+@keyframes clinic-warning {from {opacity:.25;stroke-dashoffset:10} to {opacity:1;stroke-dashoffset:0}}
+@media (max-width:780px) {
+  .academy-shell .clinic-story {grid-template-columns:minmax(0,1fr)}
+  .academy-shell .clinic-steps {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:410px) {
+  .academy-shell .clinic-steps button {font-size:.7rem;padding-inline:5px;gap:4px}
+  .academy-shell .clinic-stage__chrome {padding-inline:8px;font-size:.65rem}
+  .academy-shell .clinic-stage__controls button {padding-inline:5px;font-size:.64rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  .academy-shell :is(.clinic-stage__node,.clinic-stage__flow,.clinic-stage__warning) {animation:none!important;transition:none!important}
+  .academy-shell .clinic-stage__controls {display:none}
+}
