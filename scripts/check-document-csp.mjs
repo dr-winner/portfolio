@@ -6,7 +6,7 @@ assert.equal(sitemap.status, 200, "Could not load sitemap");
 const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   ([, url]) => new URL(url).pathname,
 );
-for (const representative of ["/", "/work", "/contact", "/academy", "/merge-room", "/release-room"]) {
+for (const representative of ["/", "/work", "/contact", "/merge-room", "/release-room"]) {
   assert(paths.includes(representative), `Missing coverage for ${representative}`);
 }
 
@@ -31,7 +31,9 @@ async function checkDocument(path) {
   return nonce;
 }
 
-for (const path of new Set(paths)) await checkDocument(path);
+// Academy discovery is footer-only, but non-sitemap documents still need CSP coverage.
+const documents = new Set([...paths, "/academy", "/academy/access", "/academy/access?mode=sign-in"]);
+for (const path of documents) await checkDocument(path);
 const [first, second] = await Promise.all([checkDocument("/work"), checkDocument("/work")]);
 assert.notEqual(first, second, "Repeated document requests reused the same nonce");
-console.log(`Strict CSP and script nonces verified for ${new Set(paths).size} routes.`);
+console.log(`Strict CSP and script nonces verified for ${documents.size} routes.`);

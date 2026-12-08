@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
+import { academyEmailSettings } from "./academy-email";
 import { redirect } from "next/navigation";
 import {
   academyAccessConfig, academyCookie, issueAcademySession, issueVerifiedAcademySession, readAcademyConfig,
@@ -43,7 +44,8 @@ export async function hasAcademySession() {
   const value = (await cookies()).get(academyCookie)?.value;
   if (!value || value.length > 130 || value.startsWith("academy-owner.")) return false;
   const prefix = value.startsWith("mail-") ? "mail-" : value.startsWith("db-") ? "db-" : null;
-  if (!prefix) return verifyAcademySession(readAcademyConfig(), value);
+  // In email-link mode every member session must map to an approved database row.
+  if (!prefix) return !academyEmailSettings() && verifyAcademySession(readAcademyConfig(), value);
   if (!academyDatabaseAccessReady()) return false;
   const id = value.split(".", 1)[0].slice(prefix.length);
   if (!rowIdPattern.test(id)) return false;

@@ -7,10 +7,12 @@ import { addAcademyRequest, clearAcademyLink, issueAcademyLoginLink, normalizeAc
 
 export const runtime = "nodejs";
 
-function go(next: string, status: string) {
+function go(next: string, status: string, intent: "apply" | "sign-in") {
+  const query = new URLSearchParams({ next, request: status });
+  if (intent === "sign-in") query.set("mode", "sign-in");
   return new NextResponse(null, {
     status: 303,
-    headers: { Location: `/academy/access?next=${next}&request=${status}`, "Cache-Control": "private, no-store" },
+    headers: { Location: `/academy/access?${query}`, "Cache-Control": "private, no-store" },
   });
 }
 
@@ -23,18 +25,20 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.text().catch(() => "");
-  if (body.length > 2048) return go("studio", "invalid");
+  if (body.length > 2048) return go("studio", "invalid", "apply");
   const form = new URLSearchParams(body);
   const next = academyDestination(form.get("next"));
+  const settings = academyEmailSettings();
+  const intent = settings && form.get("intent") === "sign-in" ? "sign-in" : "apply";
   const email = normalizeAcademyEmail(form.get("email"));
-  if (!email || form.get("website")) return go(next, "invalid");
-  if (!academyWaitlistReady()) return go(next, "unavailable");
+  if (!email || form.get("website")) return go(next, "invalid", intent);
+  if (!academyWaitlistReady()) return go(next, "unavailable", intent);
 
   try {
-    // The duplicate and new-request flows deliberately return the same result.
-    await addAcademyRequest(email);
-    const settings = academyEmailSettings();
-    if (settings) {
+    // Applying never sends email, even if this address has an approved row.
+    if (intent === "apply") await addAcademyRequest(email);
+    // Returning sign-in never enrolls anyone. Only an approved row can issue a token.
+    if (intent === "sign-in" && settings) {
       after(async () => {
         const { token, digest } = newAcademyEmailLink();
         try {
@@ -50,8 +54,8 @@ export async function POST(request: NextRequest) {
         }
       });
     }
-    const result = go(next, "received");
-    result.cookies.set("academy_request_received", "1", {
+    const result = go(next, "received", intent);
+    result.cookies.set("academy_request_received", intent, {
       httpOnly: true,
       secure: secureAcademyRequest(request),
       sameSite: "lax",
@@ -60,6 +64,6 @@ export async function POST(request: NextRequest) {
     });
     return result;
   } catch {
-    return go(next, "unavailable");
+    return go(next, "unavailable", intent);
   }
 }

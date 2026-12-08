@@ -23,7 +23,7 @@ export default async function AcademyOpen({ searchParams }: { searchParams: Prom
           <h1 className="aw-access-title">Open the Academy</h1>
           {error ? <p role="alert">{error === "unavailable" ? "Sign-in is temporarily unavailable. Try again shortly." : "This link has expired or already been used."}</p> : <AcademyOpenForm destination={destination} />}
           <noscript>Turn on JavaScript to open your private sign-in link.</noscript>
-          <Link className="aw-text-link" href={`/academy/access?next=${destination}`}>Request a new sign-in link</Link>
+          <Link className="aw-text-link" href={`/academy/access?next=${destination}&mode=sign-in`}>Request a new sign-in link</Link>
         </section>
       </div>
     </main>

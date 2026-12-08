@@ -5,7 +5,6 @@ import { hasPublishedWriteups } from "@/content/writeups";
 const pages = [
   ["Work", "/work"],
   ["About", "/about"],
-  ["Academy", "/academy"],
   ...(hasPublishedWriteups() ? [["Writing", "/writing"] as const] : []),
   ["Contact", "/contact"],
 ] as const;

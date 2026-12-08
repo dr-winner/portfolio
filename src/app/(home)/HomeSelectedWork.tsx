@@ -13,7 +13,6 @@ const cases = [
     title: "Healthcare Portal Assessment",
     summary: "A simulated portal assessment that turns findings into a severity-rated report and practical remediation.",
     proof: "CVSS-rated report", href: "/work/healthcare-portal-pentest-lab",
-    related: { label: "Resilient Clinic (Academy invitation required)", href: "/academy/access?next=clinic" },
   },
   {
     id: "03", theme: "cloud", field: "Cloud detection", type: "Independent build",

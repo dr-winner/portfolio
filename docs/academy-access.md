@@ -1,5 +1,13 @@
 # Academy access and waitlist
 
+## Email-link mode (current production flow)
+
+- **Request access** adds a pending request if the address is new. It never sends email, including on repeat applications.
+- Only the owner can approve requests. Approval emails a private one-use link. Pending and revoked requests cannot receive sign-in links or open protected lessons.
+- **Already approved? Sign in** is the separate returning-member form. It never adds someone to the waitlist. It sends a link only if the database already records approval. The public confirmation does not reveal whether an address has access.
+
+## Code-mode fallback
+
 - `/academy` explains the program. When enrollment is open, Get started leads to `/academy/access`, where visitors enter only an email address. The page
   confirms the waitlist after the database accepts the request. Duplicate emails
   receive the same confirmation and do not create a second row.
@@ -35,8 +43,7 @@
    database URL, secret, owner code, or student codes in the repository, in
    ordinary URLs, or in logs.
 
-If you previously configured `ACADEMY_APPROVED_INVITES`, those existing codes
-remain valid on the same production configuration. For per-student revocation in
+In code mode only, `ACADEMY_APPROVED_INVITES` can enable configured legacy codes. Email-link mode requires a member session backed by an approved database row. For per-student revocation in
 the admin queue, use the database-backed approval flow for all new students.
 
 Previously public copies, older deployments, and public Git history aren't
