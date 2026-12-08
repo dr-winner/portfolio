@@ -7,7 +7,7 @@
     "build": "node scripts/bootstrap-academy-portfolio-db.mjs && next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings --experimental-strip-types --test src/lib/trace.test.ts src/lib/network-free.test.ts src/lib/palette-data.test.ts src/lib/waitlist.test.ts src/lib/cvss-v31.test.ts src/lib/academy-access.test.ts src/lib/academy-admin.test.ts scripts/academy-database-config.test.mjs scripts/clinic-story.test.mjs && npm run test:academy-db",
+    "test": "node --no-warnings --experimental-strip-types --test src/lib/trace.test.ts src/lib/network-free.test.ts src/lib/palette-data.test.ts src/lib/waitlist.test.ts src/lib/cvss-v31.test.ts src/lib/academy-access.test.ts src/lib/academy-admin.test.ts src/lib/article-markdown.test.ts scripts/academy-database-config.test.mjs scripts/clinic-story.test.mjs && npm run test:academy-db",
     "test:academy-db": "node --conditions=react-server --no-warnings --experimental-strip-types --test src/lib/academy-waitlist-db.test.ts src/lib/academy-email.test.ts"
   },
   "overrides": {

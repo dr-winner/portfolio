@@ -25,6 +25,13 @@ const htmlLimitedBots = /.*/;
 const nextConfig = {
   poweredByHeader: false,
   htmlLimitedBots,
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.md$/,
+      type: "asset/source",
+    });
+    return config;
+  },
   async redirects() {
     return [
       {
