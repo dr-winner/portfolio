@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { academyDestination } from "@/lib/academy-access";
+import { academyDestination, academyMemberPath } from "@/lib/academy-access";
 import { academyEmailSettings } from "@/lib/academy-email";
+import { hasAcademySession } from "@/lib/academy-member";
 import { AcademyOpenForm } from "./form";
 import "../academy-welcome.css";
 
@@ -13,6 +14,8 @@ export default async function AcademyOpen({ searchParams }: { searchParams: Prom
   if (!academyEmailSettings()) redirect("/academy/access");
   const { next, error } = await searchParams;
   const destination = academyDestination(next);
+  // On a duplicate submission, the first successful request may already have signed this browser in.
+  if (error && await hasAcademySession()) redirect(academyMemberPath(destination));
   return (
     <main className="academy-welcome" id="main">
       <div className="aw-wrap aw-access-page">
