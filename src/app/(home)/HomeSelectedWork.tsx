@@ -2,17 +2,17 @@ import Link from "next/link";
 
 const cases = [
   {
-    id: "01", theme: "agent", field: "AI / LLM security", type: "Independent build",
-    title: "LLM & Tool-Using Agent Security Lab",
-    summary: "I built a TypeScript lab to test which server-side controls decide what an AI agent can do. The cases run on synthetic data, with no live model calls.",
-    proof: "5 test scenarios", href: "/work/llm-agent-security-lab",
-    related: { label: "Try The 17:42 Release", href: "/release-room" },
+    id: "01", theme: "agent", field: "Next.js / Postgres", type: "Independent product",
+    title: "CareerOS",
+    summary: "A career app with Clerk authentication, a Prisma and Neon Postgres data layer, and a payment webhook that verifies transaction status before activating a subscription.",
+    proof: "Live product", href: "/work/careeros",
+    demo: { label: "Live demo", href: "https://careeros.live/" },
   },
   {
-    id: "02", theme: "portal", field: "Web / API security", type: "Authorized training lab",
-    title: "Healthcare Portal Assessment",
-    summary: "A simulated portal assessment that turns findings into a severity-rated report and practical remediation.",
-    proof: "CVSS-rated report", href: "/work/healthcare-portal-pentest-lab",
+    id: "02", theme: "portal", field: "Web / API security", type: "Authorised NetworkWalks training lab",
+    title: "Healthcare Portal Pentest",
+    summary: "An assessment of a simulated portal, documented with a CVSS v3.1 report and fixes. No real client or patient data was involved.",
+    proof: "Sample deliverable", href: "/work/healthcare-portal-pentest-lab#sample-deliverable",
   },
   {
     id: "03", theme: "cloud", field: "Cloud detection", type: "Independent build",
@@ -21,10 +21,10 @@ const cases = [
     proof: "6 detections", href: "/work/aws-threat-detection-as-code",
   },
   {
-    id: "04", theme: "design", field: "Threat modeling", type: "Design-stage review",
-    title: "Ghostpass",
-    summary: "A privacy threat model for a paid API that considers timing, replay and metadata risks.",
-    proof: "Design threat model", href: "/work/ghostpass",
+    id: "04", theme: "design", field: "AI / LLM security", type: "Independent build",
+    title: "LLM & Tool-Using Agent Security Lab",
+    summary: "A TypeScript lab that demonstrates server-side access controls for AI tools with synthetic data and no live model calls.",
+    proof: "5 test scenarios", href: "/work/llm-agent-security-lab",
   },
 ] as const;
 
@@ -78,11 +78,11 @@ export function HomeSelectedWork() {
   return (
     <section id="work" className="wrap section work-showcase" aria-labelledby="work-title">
       <span id="selected-work" />
-      <p className="mono section-kicker">01 / Selected work</p>
+      <p className="mono section-kicker">03 / Selected work</p>
       <div className="sect-head">
         <div>
           <h2 className="heading" id="work-title">The work.</h2>
-          <p className="work-deck">Four projects across application security, AI agents and cloud. Each case shows what I tested or built, and what I can show for it.</p>
+          <p className="work-deck">See a live build, an authorised training assessment, and independent security engineering projects.</p>
         </div>
         <Link className="work-index-link" href="/work">Full work index <CaseArrow /></Link>
       </div>
@@ -102,7 +102,7 @@ export function HomeSelectedWork() {
                 <Link href={project.href} aria-label={`Read the case study: ${project.title}`}>
                   Read the case study <CaseArrow />
                 </Link>
-                {"related" in project && <Link href={project.related.href}>{project.related.label}</Link>}
+                {"demo" in project && <a href={project.demo.href}>{project.demo.label} <CaseArrow /></a>}
               </div>
             </div>
           </article>

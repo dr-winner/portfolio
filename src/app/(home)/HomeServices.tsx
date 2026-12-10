@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { sampleDeliverableHref } from "@/content/site";
+
+const testSteps = [
+  ["Scope & written authorisation", "Agree on targets, accounts, test windows, exclusions, and a point of contact before any testing."],
+  ["Automated & manual Burp testing", "Use automated checks for coverage and manual Burp Suite testing to validate access control, auth, and input handling within scope."],
+  ["Same-day critical notification", "Flag confirmed critical issues the same day through the agreed channel, without waiting for the report."],
+  ["CVSS v3.1 report", "Deliver an executive summary, rated findings, impact, and fixes your engineers can prioritise."],
+  ["Retest", "After your team ships fixes, retest the agreed findings and report what is resolved or still open."],
+] as const;
+
+export function HomeServices() {
+  return (
+    <>
+      <section id="services" className="wrap section freelance-section" aria-labelledby="services-title">
+        <p className="mono section-kicker">01 / Services</p>
+        <h2 className="heading" id="services-title">What I can help with.</h2>
+        <div className="closing-grid service-grid">
+          <article className="closing-card">
+            <p className="mono closing-card-label">Security review</p>
+            <h3>Web &amp; API pentests</h3>
+            <p className="closing-card-copy">Test access control, authentication, and injection risk within an agreed scope. Get a CVSS v3.1 report with practical fixes and a retest of the agreed findings.</p>
+            <Link className="closing-card-action" href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
+          </article>
+          <article className="closing-card">
+            <p className="mono closing-card-label">Development</p>
+            <h3>Next.js / Supabase builds &amp; fixes</h3>
+            <p className="closing-card-copy">Build a feature or fix a broken flow. I work on Next.js apps, Supabase and Postgres data, auth, APIs, and production bugs. I hand over the changes and how to verify them.</p>
+            <Link className="closing-card-action" href="/work/careeros">See the CareerOS case study <span aria-hidden="true">↗</span></Link>
+          </article>
+        </div>
+      </section>
+      <section className="wrap section freelance-section freelance-process" id="how-i-test" aria-labelledby="testing-title">
+        <p className="mono section-kicker">02 / Process</p>
+        <h2 className="heading" id="testing-title">How I test.</h2>
+        <ol className="test-steps" role="list">
+          {testSteps.map(([title, description], index) => (
+            <li key={title}>
+              <span className="mono" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+}

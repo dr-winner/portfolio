@@ -31,6 +31,20 @@ export const certifications: Cert[] = [
     link: "https://www.coursera.org/professional-certificates/google-cybersecurity",
   },
   {
+    name: "Meta Database Engineer Certificate",
+    issuer: "Meta",
+    status: "earned",
+    year: "2025",
+    description: "Earned in 2025.",
+  },
+  {
+    name: "Google Data Analytics Professional Certificate",
+    issuer: "Google",
+    status: "earned",
+    year: "2025",
+    description: "Earned in 2025.",
+  },
+  {
     name: "Cisco Ethical Hacker",
     issuer: "Cisco Networking Academy",
     status: "in-progress",

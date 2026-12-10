@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { contactTopics, draftHref } from "@/content/contact-topics";
 import { CopyEmail } from "@/components/site/CopyEmail";
-import { cvDownloadName, cvHref, mailto, site } from "@/content/site";
+import { cvDownloadName, cvHref, freelanceHeadline, freelanceSubline, mailto, sampleDeliverableHref, site } from "@/content/site";
 import {
   personSchema,
   profilePageSchema,
@@ -15,6 +15,7 @@ import {
 import { TrustDiagram } from "./TrustDiagram";
 import { LegacyHomeLinks } from "./LegacyHomeLinks";
 import { HomeSelectedWork } from "./HomeSelectedWork";
+import { HomeServices } from "./HomeServices";
 import "./premium-home.css";
 
 export const viewport: Viewport = {
@@ -83,36 +84,23 @@ export default async function HomePage({
         <div className="hero-surface">
           <section className="wrap hero" aria-labelledby="hero-title">
             <div className="hero-intro">
-              <h1 id="hero-title" aria-label={site.name}>
+              <p className="hero-byline" aria-label={site.name}>
                 {site.name.split(" ").map((word, index) => (
                   <Fragment key={word}>
                     {index > 0 ? " " : null}
                     <span className="name-word" aria-hidden="true">
                       {Array.from(word).map((letter, offset) => (
-                        <span className="name-letter" key={offset}>
-                          <span>{letter}</span>
-                        </span>
+                        <span className="name-letter" key={offset}><span>{letter}</span></span>
                       ))}
                     </span>
                   </Fragment>
                 ))}
-              </h1>
-              <p className="hero-role">Application &amp; AI/LLM Security Engineer</p>
-              <ul className="hero-focus" aria-label="Focus areas" role="list">
-                <li>Web &amp; API Pentesting</li>
-                <li>AI Agent Security</li>
-                <li>Bug Hunting</li>
-              </ul>
-              <p className="hero-tagline">
-                Security, <em>by design.</em>
               </p>
-              <p className="hero-copy">
-                I review how web apps, APIs, and AI agents handle trust, then turn
-                what I find into fixes engineers can ship.
-              </p>
+              <h1 id="hero-title">{freelanceHeadline}</h1>
+              <p className="hero-copy">{freelanceSubline}</p>
               <div className="actions">
-                <a className="primary" href="#work">
-                  Explore selected work{" "}
+                <a className="primary" href="#contact">
+                  Discuss a project{" "}
                   <span aria-hidden="true">
                     <svg
                       width="13"
@@ -131,9 +119,10 @@ export default async function HomePage({
                     </svg>
                   </span>
                 </a>
-                <a className="plain hero-cv" href={cvHref} download={cvDownloadName}>
-                  Download CV
-                </a>
+                <Link className="plain hero-report" href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="hero-credentials">
+                <a href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
               </div>
             </div>
             <div className="hero-demo">
@@ -141,20 +130,7 @@ export default async function HomePage({
             </div>
           </section>
         </div>
-        <section className="wrap proof" aria-label="Portfolio proof points">
-          <div>
-            <strong>05</strong>
-            <span>AI lab scenarios</span>
-          </div>
-          <div>
-            <strong>06</strong>
-            <span>AWS detections</span>
-          </div>
-          <div>
-            <strong>02</strong>
-            <span>Earned credentials</span>
-          </div>
-        </section>
+        <HomeServices />
         <HomeSelectedWork />
         <section
           className="section about"
@@ -163,7 +139,7 @@ export default async function HomePage({
         >
           <div className="wrap about-grid">
             <div>
-              <p className="mono section-kicker">02 / About</p>
+              <p className="mono section-kicker">04 / About</p>
               <h2 id="about-title" className="heading closing-heading">
                 A <span className="closing-word"><span>builder’s eye</span></span>
                 <br />
@@ -225,16 +201,14 @@ export default async function HomePage({
         >
           <div className="wrap contact">
             <div>
-              <p className="mono section-kicker">03 / Contact</p>
+              <p className="mono section-kicker">05 / Contact</p>
               <h2 id="contact-title" className="heading closing-heading">
                 <a className="contact-title-link" href={mailto}>
                   <span>Let’s <span className="contact-title-accent">talk.</span></span>
                 </a>
               </h2>
               <p className="closing-contact-intro">
-                I’m open to application security and product security roles, including remote
-                work. If you’re building a web app, API, or AI feature and want to talk security,
-                or you have a question about one of my projects, send me a note.
+                {site.availability} Tell me what you’re building, what needs testing or fixing, and your timeline.
               </p>
             </div>
             <div className="closing-contact-panel">

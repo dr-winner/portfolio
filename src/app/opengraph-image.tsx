@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
+import { freelanceMetaTitle } from "@/content/site";
 
-export const alt = `${profile.name} | ${profile.headline}`;
+export const alt = freelanceMetaTitle;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-const roleLines = [profile.headline, profile.headlineSub];
+const roleLines = ["Web & API pentests", "Next.js / Supabase builds & fixes"];
 
 export default async function Image() {
   return new ImageResponse(
@@ -43,7 +44,7 @@ export default async function Image() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 72,
+              fontSize: 58,
               fontWeight: 700,
               lineHeight: 1.02,
               letterSpacing: -2,

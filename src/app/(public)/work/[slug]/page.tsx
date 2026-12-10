@@ -148,6 +148,16 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               {item.description}
             </p>
           </Reveal>
+          {item.slug === "healthcare-portal-pentest-lab" ? (
+            <section id="sample-deliverable" aria-labelledby="sample-deliverable-title" className="mt-6 max-w-[58ch] scroll-mt-24 rounded-lg border border-[var(--line)] p-4">
+              <h2 id="sample-deliverable-title" className="text-lg font-semibold text-[var(--fg)]">Sample deliverable</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--fg-muted)]">Public summary of a 16-page report from an authorised NetworkWalks training lab. Includes the original severity ratings and recommended fixes. Lab reproduction details are omitted.</p>
+              <div className="mt-2 flex flex-wrap gap-x-5">
+                <a className="link-sweep inline-flex min-h-11 items-center text-sm underline" href="/samples/healthcare-pentest-public-summary.pdf">Read public report summary (PDF)</a>
+                <a className="link-sweep inline-flex min-h-11 items-center text-sm underline" href="https://github.com/dr-winner/healthcare-pentest-case-study/tree/main/remediation">View remediation examples</a>
+              </div>
+            </section>
+          ) : null}
           {item.outcome ? (
             <Reveal delay={320} y={10}>
               <p className="mt-5 flex max-w-[58ch] items-start gap-2.5 border-t border-[var(--line)] pt-4 text-[13px] leading-relaxed text-[var(--fg)]">
@@ -170,7 +180,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
             ))}
             {item.link ? (
               <div className="col-span-2 border-t border-[var(--line)] pt-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">Live lab</dt>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg-subtle)]">{item.slug === "careeros" ? "Live demo" : "Live lab"}</dt>
                 <dd className="mt-1.5 min-w-0">
                   <a
                     href={item.link}

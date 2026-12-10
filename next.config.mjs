@@ -38,7 +38,7 @@ const nextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: "www.duvorrichardwinner.me" }],
         destination: "https://duvorrichardwinner.me/:path*",
-        permanent: true,
+        statusCode: 301,
       },
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/projects/:slug", destination: "/work/:slug", permanent: true },

@@ -3,6 +3,7 @@ import { cvDownloadName, cvHref, site } from "@/content/site";
 import { hasPublishedWriteups } from "@/content/writeups";
 
 const pages = [
+  ["Services", "/#services"],
   ["Work", "/work"],
   ["About", "/about"],
   ...(hasPublishedWriteups() ? [["Writing", "/writing"] as const] : []),
@@ -35,13 +36,12 @@ export function EditorialFooter() {
               <span aria-hidden="true">RW</span> drWinner
             </Link>
             <p>Richard Winner Duvor</p>
-            <p>Application &amp; AI/LLM Security Engineer</p>
+            <p>Freelance web &amp; API security · Next.js / Supabase</p>
           </div>
           <div className="foot-group">
             <p>Portfolio</p>
             <Link href="/work">All work</Link>
             <Link href="/about">About Richard</Link>
-            <Link href="/academy">Academy</Link>
             {hasPublishedWriteups() ? <Link href="/writing">Writing</Link> : null}
             <Link href="/security">Security &amp; disclosure</Link>
           </div>
@@ -54,6 +54,10 @@ export function EditorialFooter() {
           </div>
         </div>
         <div className="editorial-foot-tail">
+          <div className="foot-experiments" aria-label="Experiments and learning">
+            <Link href="/release-room">The 17:42 Release</Link>
+            <Link href="/academy">Academy</Link>
+          </div>
           <a className="ml-auto" href="#main">Back to content <span aria-hidden="true">↑</span></a>
         </div>
       </div>

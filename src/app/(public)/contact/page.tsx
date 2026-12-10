@@ -7,14 +7,13 @@ import "../about/profile-editorial.css";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Open to application security and product security roles, including remote work.",
+  description: site.availability,
   alternates: { canonical: "/contact" },
 };
 
 const links = [
   { href: site.links.linkedin, label: "LinkedIn", detail: "Professional profile", icon: "IN", external: true },
   { href: site.links.github, label: "GitHub", detail: "Projects and source code", icon: "GH", external: true },
-  { href: site.links.x, label: "X", detail: "@dr_winner6", icon: "X", external: true },
   { href: cvHref, label: "Download CV", detail: "PDF résumé", icon: "CV", external: false },
 ];
 
@@ -25,10 +24,10 @@ export default function ContactPage() {
         <div className="editorial-container profile-hero">
           <header>
             <p className="profile-label">Contact / drWinner</p>
-            <h1 id="contact-title">Let’s talk<span>.</span></h1>
-            <p className="profile-subtitle">About the work.</p>
-            <p className="profile-intro">I’m open to application security and product security roles, including remote work. Email is the best way to reach me.</p>
-            <Link className="profile-inline" href="/work">Browse my work <span aria-hidden>↗</span></Link>
+            <h1 id="contact-title">Discuss a project<span>.</span></h1>
+            <p className="profile-subtitle">Security testing, builds, and bug fixes.</p>
+            <p className="profile-intro">{site.availability} Tell me what you’re building, what needs testing or fixing, and your timeline.</p>
+            <Link className="profile-inline" href="/#services">See services <span aria-hidden>↗</span></Link>
           </header>
 
           <section className="profile-blueprint profile-mail" aria-labelledby="direct-title">
@@ -54,8 +53,8 @@ export default function ContactPage() {
       <div className="editorial-container profile-content">
         <section className="profile-first-note" id="email-topics" aria-labelledby="first-note-title">
           <p className="profile-label">Start a conversation</p>
-          <h2 id="first-note-title">What’s on your mind?</h2>
-          <p className="profile-panel-intro">Choose a topic to open an editable draft in your email app. Nothing is sent until you send it.</p>
+          <h2 id="first-note-title">What do you need help with?</h2>
+          <p className="profile-panel-intro">Choose a project type to start an editable email. Please leave out passwords, API keys, and private data.</p>
           <ul className="profile-card-grid">
             {contactTopics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
