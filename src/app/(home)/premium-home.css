@@ -1383,3 +1383,47 @@
   .premium-home .closing-grid { grid-template-columns: 1fr; }
   .premium-home .contact { align-items: flex-start; }
 }
+
+/* Freelance positioning stays within the original editorial palette and rhythm. */
+.premium-home .hero-byline {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-weight: 680;
+  font-size: .96rem;
+}
+.premium-home .hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); }
+.premium-home .hero-copy { max-width: 49ch; margin-top: 17px; }
+.premium-home .hero-report { display: inline-flex; align-items: center; min-height: 44px; gap: 7px; }
+.premium-home .hero-credentials { margin-top: 8px; }
+.premium-home .hero-credentials a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--dim);
+  font-size: .8rem;
+  text-underline-offset: 4px;
+}
+.premium-home .freelance-section { padding-block: clamp(31px, 5vw, 72px); }
+.premium-home .freelance-process { border-top: 1px solid var(--line); }
+.premium-home .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22px; }
+.premium-home .test-steps {
+  padding: 0;
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  list-style: none;
+}
+.premium-home .test-steps li { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.premium-home .test-steps span { color: var(--blue); font-size: .75rem; }
+.premium-home .test-steps h3 { font-size: .98rem; font-weight: 700; margin-block: 5px; }
+.premium-home .test-steps p { color: var(--dim); font-size: .87rem; line-height: 1.48; }
+@media (max-width: 850px) {
+  .premium-home .hero h1 { font-size: clamp(2.15rem, 6.4vw, 3.65rem); }
+  .premium-home .test-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 570px) {
+  .premium-home .service-grid, .premium-home .test-steps { grid-template-columns: 1fr; }
+  .premium-home .hero .actions { column-gap: 14px; row-gap: 6px; }
+}

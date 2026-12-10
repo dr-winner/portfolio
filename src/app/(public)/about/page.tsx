@@ -9,7 +9,7 @@ import "./profile-editorial.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Richard Winner Duvor works on application security. Experience, certifications and skills.",
+  description: "Richard Winner Duvor’s background in web and API security testing, Next.js development, and database engineering.",
   alternates: { canonical: "/about" },
 };
 
@@ -22,9 +22,9 @@ const evidence = [
   {
     label: "Assess / Web & API",
     title: "From finding to fix",
-    detail: "An authorized training assessment of a simulated healthcare portal. The report connects severity to remediation.",
-    artifact: "Assessment report",
-    href: "/work/healthcare-portal-pentest-lab",
+    detail: "An authorised NetworkWalks training assessment of a simulated healthcare portal. The report connects severity to remediation.",
+    artifact: "Sample deliverable",
+    href: "/work/healthcare-portal-pentest-lab#sample-deliverable",
   },
   {
     label: "Build / AI & LLM",
@@ -51,10 +51,10 @@ export default function AboutPage() {
             <p className="profile-label">About / drWinner</p>
             <h1 id="profile-title">Richard Winner Duvor<span>.</span></h1>
             <p className="profile-subtitle">A builder’s eye for security.</p>
-            <p className="profile-intro">I work on application security, with a focus on web apps, APIs, and AI/LLM features.</p>
+            <p className="profile-intro">I test web apps and APIs, and build and fix Next.js and Postgres apps.</p>
             <div className="profile-actions">
-              <a className="profile-primary" href={cvHref} download>Download CV <span aria-hidden>↓</span></a>
-              <Link className="profile-inline" href="/contact">Get in touch <span aria-hidden>↗</span></Link>
+              <Link className="profile-primary" href="/contact">Discuss a project <span aria-hidden>↗</span></Link>
+              <a className="profile-inline" href={cvHref} download>Download CV <span aria-hidden>↓</span></a>
             </div>
           </header>
 

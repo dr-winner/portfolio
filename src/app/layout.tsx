@@ -6,6 +6,7 @@ import "./globals.css";
 import "./editorial.css";
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
+import { freelanceMetaDescription, freelanceMetaTitle } from "@/content/site";
 
 /* ─── Site constants ──────────────────────────────────────────────────────── */
 
@@ -20,11 +21,11 @@ export const metadata: Metadata = {
   generator: "Next.js",
 
   title: {
-    default: `${profile.name} | ${profile.headline}`,
+    default: freelanceMetaTitle,
     template: `%s | ${profile.name}`,
   },
   description:
-    "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+    freelanceMetaDescription,
 
   authors: [{ name: profile.name }],
   creator: profile.name,
@@ -37,9 +38,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url,
-    title: `${profile.name} | ${profile.headline}`,
+    title: freelanceMetaTitle,
     description:
-      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+      freelanceMetaDescription,
     siteName: profile.name,
     locale: "en_GH",
     images: [
@@ -47,16 +48,16 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: `${profile.name} | ${profile.headline}`,
+        alt: freelanceMetaTitle,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | ${profile.headline}`,
+    title: freelanceMetaTitle,
     description:
-      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code. Case studies and CV.",
+      freelanceMetaDescription,
     creator: `@${xHandle}`,
     images: [ogImage],
   },
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
   },
 
   other: {
-    classification: "Portfolio / Personal",
+    classification: "Portfolio / Freelance Services",
     "format-detection": "telephone=no",
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",

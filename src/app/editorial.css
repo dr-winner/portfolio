@@ -249,3 +249,5 @@
     transform: scale(1.035);
   }
 }
+
+.foot-experiments { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }

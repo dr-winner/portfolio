@@ -19,9 +19,9 @@ const receipts: Record<string, EvidenceReceipt> = {
     ],
   },
   "healthcare-portal-pentest-lab": {
-    label: "Authorized training lab",
+    label: "Authorised NetworkWalks training lab",
     scope: "Tester and report author. Assessed a simulated NetworkWalks hospital portal within the training exercise.",
-    documented: "The case study documents an authentication finding, its assessed severity and recommended remediation.",
+    documented: "The case study summarises six findings and the severity ratings recorded in the training report.",
     limitations: "No production system or patient data was involved. Recommendations were provided; code fixes were not shipped or retested.",
     artifacts: [{ url: "#recommendations", label: "Read the remediation recommendations" }],
   },
