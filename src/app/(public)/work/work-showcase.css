@@ -139,7 +139,7 @@
   border-color: #5f75eb;
   box-shadow: 0 12px 34px -22px #233ed6a8;
 }
-.work-showcase [data-flip^="case-"] a.group {
+.work-showcase [data-flip^="case-"] .work-case-body {
   display: flex;
   flex-direction: column-reverse;
   gap: clamp(14px, 2vw, 24px);
@@ -151,11 +151,11 @@
   display: flex;
   flex-direction: column;
 }
-.work-showcase [data-flip^="case-"] a.group:has(+ .case-source-links) {
+.work-showcase [data-flip^="case-"] .work-case-body:has(+ .case-source-links) {
   height: auto;
   flex: 1;
 }
-.work-showcase [data-flip^="case-"] a.group > div:first-child {
+.work-showcase [data-flip^="case-"] .work-case-body > div:first-child {
   flex: 1;
   padding: 0 4px 6px;
 }

@@ -132,7 +132,7 @@ export const work: WorkItem[] = [
     documentTitle: "CareerOS | Next.js Application Build",
     description: "A Next.js career app with Clerk authentication, a Prisma and Neon Postgres data layer, and a server-verified payment webhook.",
     year: "2026",
-    kind: "case-study",
+    kind: "archive",
     badges: ["Independent product", "Next.js", "Postgres"],
     card: "I built a job-search app with a free CV fit check, Clerk authentication, a Neon Postgres data layer, and server-side payment verification.",
     tags: ["Next.js", "Clerk", "Prisma", "Neon Postgres", "Payment webhooks"],
@@ -381,7 +381,7 @@ export const work: WorkItem[] = [
   },
 ];
 
-export const publishedWork = work.filter((item) => item.kind !== "archive");
+export const publishedWork = work.filter((item) => item.kind !== "archive" || item.sections.length > 0);
 
 export function getWork(slug: string) {
   return publishedWork.find((item) => item.slug === slug);
