@@ -6,7 +6,7 @@ import "./globals.css";
 import "./editorial.css";
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
-import { freelanceMetaDescription, freelanceMetaTitle } from "@/content/site";
+import { portfolioMetaDescription, portfolioMetaTitle } from "@/content/site";
 
 /* ─── Site constants ──────────────────────────────────────────────────────── */
 
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   generator: "Next.js",
 
   title: {
-    default: freelanceMetaTitle,
+    default: portfolioMetaTitle,
     template: `%s | ${profile.name}`,
   },
   description:
-    freelanceMetaDescription,
+    portfolioMetaDescription,
 
   authors: [{ name: profile.name }],
   creator: profile.name,
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url,
-    title: freelanceMetaTitle,
+    title: portfolioMetaTitle,
     description:
-      freelanceMetaDescription,
+      portfolioMetaDescription,
     siteName: profile.name,
     locale: "en_GH",
     images: [
@@ -48,16 +48,16 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: freelanceMetaTitle,
+        alt: portfolioMetaTitle,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: freelanceMetaTitle,
+    title: portfolioMetaTitle,
     description:
-      freelanceMetaDescription,
+      portfolioMetaDescription,
     creator: `@${xHandle}`,
     images: [ogImage],
   },
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
 
   other: {
-    classification: "Portfolio / Freelance Services",
+    classification: "Portfolio / Application Security & Development",
     "format-detection": "telephone=no",
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",

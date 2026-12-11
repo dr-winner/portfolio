@@ -27,7 +27,7 @@ export const experience: TimelineEntry[] = [
     title: "Cybersecurity Intern",
     org: "NetworkWalks",
     description:
-      "Authored a CVSS v3.1 pentest report covering a SQL injection login bypass, mapped findings to the OWASP Top 10 and followed PTES. Completed an authorized OSINT and network recon assessment and recovered passwords from lab sample PDFs with John the Ripper.",
+      "In an authorised NetworkWalks training lab, authored a CVSS v3.1 web pentest report, mapped findings to the OWASP Top 10 and followed PTES. Completed an authorised OSINT and network reconnaissance exercise and assessed lab-sample PDF protections.",
     tags: ["Web app testing", "SQL injection", "CVSS v3.1", "OWASP Top 10", "PTES"],
   },
   {

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { CertificationCard } from "@/components/site/CertificationCard";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
-import { cvHref, mailto } from "@/content/site";
+import { cvDownloadName, cvHref, mailto } from "@/content/site";
 import { skills } from "@/content/skills";
 import "./profile-editorial.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Richard Winner Duvor’s background in web and API security testing, Next.js development, and database engineering.",
+  description: "Experience in application security, frontend engineering and Next.js/Postgres development, plus internships, certifications and CV.",
   alternates: { canonical: "/about" },
 };
 
@@ -53,8 +53,8 @@ export default function AboutPage() {
             <p className="profile-subtitle">A builder’s eye for security.</p>
             <p className="profile-intro">I test web apps and APIs, and build and fix Next.js and Postgres apps.</p>
             <div className="profile-actions">
-              <Link className="profile-primary" href="/contact">Discuss a project <span aria-hidden>↗</span></Link>
-              <a className="profile-inline" href={cvHref} download>Download CV <span aria-hidden>↓</span></a>
+              <a className="profile-primary" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden>↓</span></a>
+              <Link className="profile-inline" href="/contact">Work with me <span aria-hidden>↗</span></Link>
             </div>
           </header>
 
@@ -80,7 +80,7 @@ export default function AboutPage() {
           </div>
           <div className="profile-prose">
             <p>My frontend work at Synchora Health includes role-based staff views and input validation across patient and staff workflows. It shapes how I think about security: a finding is more useful when the team can turn it into a fix.</p>
-            <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. At TechBiz Security, I trained on the ethical hacking and SOC tracks.</p>
+            <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. My TechBiz Security internship covers ethical hacking and SOC work.</p>
             <p>Outside of training, I build small labs to test how controls behave and make the results easy for someone else to review.</p>
           </div>
         </section>
@@ -97,23 +97,6 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section className="profile-evidence" id="evidence" aria-labelledby="evidence-title">
-          <p className="profile-label">Selected evidence</p>
-          <h2 id="evidence-title">What that looks like in practice.</h2>
-          <ul className="profile-card-grid">
-            {evidence.map(({ label, title, detail, artifact, href }) => (
-              <li key={href}>
-                <Link className="profile-feature-card" href={href}>
-                  <span className="profile-label">{label}</span>
-                  <h3>{title}</h3>
-                  <p>{detail}</p>
-                  <span className="profile-card-action">{artifact} <span aria-hidden="true">→</span></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <div className="profile-tracks">
@@ -152,6 +135,23 @@ export default function AboutPage() {
             <CertificationCard />
           </section>
         </div>
+
+        <section className="profile-evidence" id="evidence" aria-labelledby="evidence-title">
+          <p className="profile-label">Selected evidence</p>
+          <h2 id="evidence-title">What that looks like in practice.</h2>
+          <ul className="profile-card-grid">
+            {evidence.map(({ label, title, detail, artifact, href }) => (
+              <li key={href}>
+                <Link className="profile-feature-card" href={href}>
+                  <span className="profile-label">{label}</span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  <span className="profile-card-action">{artifact} <span aria-hidden="true">→</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="profile-next" aria-labelledby="next-title">
           <div>

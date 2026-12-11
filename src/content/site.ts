@@ -1,14 +1,14 @@
 export const site = {
   name: "Richard Winner Duvor",
   handle: "dr-winner",
-  headline: "Freelance Web & API Security",
-  headlineSub: "Next.js / Supabase Builds & Fixes",
-  shortTitle: "Richard · Freelance Security & Development",
+  headline: "Application Security",
+  headlineSub: "Next.js / Postgres Development",
+  shortTitle: "Richard · Application Security & Development",
   availability:
-    "Available for freelance security testing and Next.js/Supabase work.",
-  availabilityShort: "Available for freelance projects.",
+    "Open to application/product security roles and freelance security testing or Next.js/Supabase work.",
+  availabilityShort: "Open to roles and freelance projects.",
   email: "duvorrichardwinner@gmail.com",
-  emailSubject: "Freelance project inquiry",
+  emailSubject: "Work with Richard",
   url: "https://duvorrichardwinner.me",
   links: {
     github: "https://github.com/dr-winner",
@@ -28,8 +28,8 @@ export const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.em
 export const cvHref = "/cv.pdf";
 export const cvDownloadName = "Richard-Winner-Duvor-AppSec-CV.pdf";
 
-export const freelanceHeadline = "Web & API pentests + Next.js / Supabase builds and bug fixes";
-export const freelanceSubline = "I find access-control, auth and injection flaws and hand you CVSS-rated fixes. I also build and debug Next.js + Postgres apps.";
-export const freelanceMetaTitle = `${site.name} | Freelance Web & API Pentests, Next.js & Supabase`;
-export const freelanceMetaDescription = "Freelance web and API security testing with CVSS v3.1 reports and retests, plus Next.js and Supabase builds, debugging, and fixes.";
+export const portfolioHeadline = "Application security engineer who also builds";
+export const portfolioSubline = "I pentest web apps and APIs and ship Next.js + Postgres products. Available for security roles and freelance projects.";
+export const portfolioMetaTitle = `${site.name} | Application Security & Next.js Development`;
+export const portfolioMetaDescription = "Application security engineer testing web apps and APIs and building Next.js and Postgres products. Open to full-time or contract roles and freelance projects.";
 export const sampleDeliverableHref = "/work/healthcare-portal-pentest-lab#sample-deliverable";

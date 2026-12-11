@@ -1,4 +1,4 @@
-import { freelanceSubline, site } from "./site";
+import { portfolioSubline, site } from "./site";
 
 export const profile = {
   name: "Richard Winner Duvor",
@@ -7,7 +7,7 @@ export const profile = {
   headline: site.headline,
   headlineSub: site.headlineSub,
   role: "Application Security and Web Development",
-  tagline: freelanceSubline,
+  tagline: portfolioSubline,
   timezone: "GMT+0",
   email: site.email,
   emailSubject: site.emailSubject,

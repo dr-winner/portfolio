@@ -13,19 +13,19 @@ export function HomeServices() {
   return (
     <>
       <section id="services" className="wrap section freelance-section" aria-labelledby="services-title">
-        <p className="mono section-kicker">01 / Services</p>
-        <h2 className="heading" id="services-title">What I can help with.</h2>
+        <p className="mono section-kicker">01 / Practice</p>
+        <h2 className="heading" id="services-title">What I do.</h2>
         <div className="closing-grid service-grid">
           <article className="closing-card">
             <p className="mono closing-card-label">Security review</p>
-            <h3>Web &amp; API pentests</h3>
-            <p className="closing-card-copy">Test access control, authentication, and injection risk within an agreed scope. Get a CVSS v3.1 report with practical fixes and a retest of the agreed findings.</p>
+            <h3>Web &amp; API security</h3>
+            <p className="closing-card-copy">I test access control, authentication, and injection risk within an agreed scope, document findings and fixes in a CVSS v3.1 report, and retest after remediation.</p>
             <Link className="closing-card-action" href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
           </article>
           <article className="closing-card">
             <p className="mono closing-card-label">Development</p>
             <h3>Next.js / Supabase builds &amp; fixes</h3>
-            <p className="closing-card-copy">Build a feature or fix a broken flow. I work on Next.js apps, Supabase and Postgres data, auth, APIs, and production bugs. I hand over the changes and how to verify them.</p>
+            <p className="closing-card-copy">I build Next.js features and debug existing apps, from auth and API integrations to Supabase and Postgres. I document what changed and how to verify it.</p>
             <Link className="closing-card-action" href="/work/careeros">See the CareerOS case study <span aria-hidden="true">↗</span></Link>
           </article>
         </div>

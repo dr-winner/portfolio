@@ -2,25 +2,32 @@ import { site } from "./site";
 
 export const contactTopics = [
   {
-    title: "Web or API security review",
-    detail: "Scope a pentest for an app, API, or release. Get a CVSS v3.1 report and a retest.",
+    title: "Hiring for a role",
+    detail: "Discuss a full-time or contract role in application security, product security, or frontend engineering.",
+    action: "Draft a hiring inquiry",
+    subject: "Role opportunity for Richard",
+    fields: ["Role and company:", "Full-time or contract:", "Role link or team context:", "Hiring timeline:"],
+  },
+  {
+    title: "Security test for my app",
+    detail: "Scope a web or API pentest with a CVSS v3.1 report and a retest.",
     action: "Draft a security review brief",
     subject: "Freelance web or API security review",
     fields: ["App or API:", "What needs testing:", "Who can authorise testing:", "Timeline:"],
   },
   {
-    title: "Next.js / Supabase build",
-    detail: "Discuss a new app or feature, including authentication, data, or deployment.",
-    action: "Draft a build brief",
-    subject: "Freelance Next.js / Supabase build",
-    fields: ["What you’re building:", "What already exists:", "What the first release needs:", "Timeline:"],
+    title: "Build or fix an app",
+    detail: "Get help with a new feature, a bug, or an integration in a Next.js or Supabase app.",
+    action: "Draft a build or fix brief",
+    subject: "Freelance Next.js / Supabase build or fix",
+    fields: ["What you need built or fixed:", "What exists and which stack you use:", "Expected result:", "Timeline:"],
   },
   {
-    title: "Debug or fix an existing app",
-    detail: "Get help with a bug, broken integration, or deployment issue in a Next.js or Postgres app.",
-    action: "Draft a bug-fix brief",
-    subject: "Freelance Next.js / Postgres bug fix",
-    fields: ["What’s going wrong:", "Expected behaviour:", "Stack and environment:", "Timeline:"],
+    title: "Other",
+    detail: "Have something else in mind? Send a short note with the context.",
+    action: "Draft a general inquiry",
+    subject: "General inquiry for Richard",
+    fields: ["What you’d like to discuss:", "What you need from me:"],
   },
 ] as const;
 

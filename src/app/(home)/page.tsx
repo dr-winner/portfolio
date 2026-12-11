@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { contactTopics, draftHref } from "@/content/contact-topics";
 import { CopyEmail } from "@/components/site/CopyEmail";
-import { cvDownloadName, cvHref, freelanceHeadline, freelanceSubline, mailto, sampleDeliverableHref, site } from "@/content/site";
+import { cvDownloadName, cvHref, portfolioHeadline, portfolioSubline, mailto, sampleDeliverableHref, site } from "@/content/site";
 import {
   personSchema,
   profilePageSchema,
@@ -29,24 +29,24 @@ export const viewport: Viewport = {
 const aboutHighlights = [
   {
     label: "01 / Engineering",
-    title: "Build with access in mind",
+    title: "Frontend Engineer · Synchora Health",
     detail: "I build role-aware staff views and validate form inputs in patient and staff workflows.",
     href: "/about#engineering-experience",
     action: "Engineering experience",
   },
   {
-    label: "02 / Web & API",
-    title: "Make findings fixable",
-    detail: "In an authorized training assessment, I turned findings into a severity-rated report with practical fixes.",
-    href: "/work/healthcare-portal-pentest-lab",
-    action: "Assessment case study",
+    label: "02 / Internships",
+    title: "Security & research internships",
+    detail: "Web security training at NetworkWalks, ethical hacking and SOC at TechBiz Security, and LLM evaluation at DataMaker.",
+    href: "/about#experience",
+    action: "Security experience",
   },
   {
-    label: "03 / AI & LLM",
-    title: "Keep agents within bounds",
-    detail: "My TypeScript lab shows how server-side policy decides which actions an AI agent is allowed to take.",
-    href: "/work/llm-agent-security-lab",
-    action: "Agent lab case study",
+    label: "03 / Credentials",
+    title: "Certifications & training",
+    detail: "Security, cloud, database engineering and data analytics. In-progress training is marked separately.",
+    href: "/about#certifications",
+    action: "View certifications",
   },
 ] as const;
 
@@ -96,11 +96,11 @@ export default async function HomePage({
                   </Fragment>
                 ))}
               </p>
-              <h1 id="hero-title">{freelanceHeadline}</h1>
-              <p className="hero-copy">{freelanceSubline}</p>
+              <h1 id="hero-title">{portfolioHeadline}</h1>
+              <p className="hero-copy">{portfolioSubline}</p>
               <div className="actions">
                 <a className="primary" href="#contact">
-                  Discuss a project{" "}
+                  Work with me{" "}
                   <span aria-hidden="true">
                     <svg
                       width="13"
@@ -119,10 +119,10 @@ export default async function HomePage({
                     </svg>
                   </span>
                 </a>
-                <Link className="plain hero-report" href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
+                <a className="hero-download" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
               </div>
               <div className="hero-credentials">
-                <a href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
+                <Link href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
               </div>
             </div>
             <div className="hero-demo">
@@ -160,7 +160,7 @@ export default async function HomePage({
               </p>
               <p>
                 <Link className="plain about-link" href="/about">
-                  More about my background{" "}
+                  See experience and credentials{" "}
                   <svg
                     className="about-link-arrow"
                     aria-hidden="true"
@@ -181,7 +181,7 @@ export default async function HomePage({
               </p>
             </div>
           </div>
-          <ul className="wrap closing-grid about-highlights" aria-label="How I work" role="list">
+          <ul className="wrap closing-grid about-highlights" aria-label="Experience and credentials" role="list">
             {aboutHighlights.map(({ label, title, detail, href, action }) => (
               <li key={href}>
                 <Link className="closing-card" href={href}>
@@ -208,7 +208,7 @@ export default async function HomePage({
                 </a>
               </h2>
               <p className="closing-contact-intro">
-                {site.availability} Tell me what you’re building, what needs testing or fixing, and your timeline.
+                {site.availability} For full-time or contract roles, I’m also open to frontend engineering.
               </p>
             </div>
             <div className="closing-contact-panel">
@@ -242,7 +242,7 @@ export default async function HomePage({
           </div>
           <div className="wrap closing-topics">
             <p className="mono section-kicker" id="contact-topics-title">Start with a draft</p>
-            <ul className="closing-grid" aria-labelledby="contact-topics-title" role="list">
+            <ul className="closing-grid closing-topic-grid" aria-labelledby="contact-topics-title" role="list">
               {contactTopics.map(({ title, detail, action, subject, fields }) => (
                 <li key={subject}>
                   <a className="closing-card" href={draftHref(subject, fields)}>
