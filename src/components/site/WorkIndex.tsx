@@ -177,69 +177,78 @@ export function WorkIndex() {
           <ul className="mt-5 grid gap-4">
             {featured
               .filter((item) => visible(item.filters))
-              .map((item, i) => (
-                <li key={item.slug} data-flip={`case-${item.slug}`} className="min-w-0">
-                  <SpotlightCard className="panel console-card overflow-hidden">
-                    <Link
-                      href={`/work/${item.slug}`}
-                      className={`group grid items-stretch gap-6 p-[clamp(20px,3vw,32px)] no-underline lg:flex lg:gap-10 ${
-                        i % 2 === 1 ? "lg:flex-row-reverse" : ""
-                      }`}
-                    >
-                      <div className="flex min-w-0 flex-col lg:flex-1">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">
-                            {String(i + 1).padStart(2, "0")}
+              .map((item, i) => {
+                const body = (
+                  <>
+                    <div className="flex min-w-0 flex-col lg:flex-1">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-[10.5px] tracking-[0.14em] text-[var(--signal)]">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <Badge>{item.badges[1] ?? item.badges[0]}</Badge>
+                        {item.writeupHref && <Badge>{item.badges[0]}</Badge>}
+                        <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">{item.year}</span>
+                      </div>
+
+                      <h3 className="mt-4 max-w-[26ch] text-[length:var(--step-2)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em] text-[var(--fg)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-3 max-w-[54ch] text-pretty text-[13.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
+                        {item.writeupHref ? item.card : (item.outcome ?? item.card)}
+                      </p>
+
+                      {item.writeupHref && item.outcome && (
+                        <p className="mt-3 max-w-[54ch] text-[13.5px] text-[var(--fg-muted)]"><strong>Takeaway:</strong> {item.outcome}</p>
+                      )}
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {item.tags.slice(0, 4).map((t) => (
+                          <span
+                            key={t}
+                            className="inline-flex h-7 items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface-2)_60%,transparent)] px-2.5 font-mono text-[10.5px] text-[var(--fg-subtle)]"
+                          >
+                            {t}
                           </span>
-                          <Badge>{item.badges[1] ?? item.badges[0]}</Badge>
-                          {item.writeupHref && <Badge>{item.badges[0]}</Badge>}
-                          <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">{item.year}</span>
-                        </div>
+                        ))}
+                      </div>
 
-                        <h3 className="mt-4 max-w-[26ch] text-[length:var(--step-2)] font-medium leading-[var(--leading-snug)] tracking-[-0.02em] text-[var(--fg)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
-                          {item.title}
-                        </h3>
-
-                        <p className="mt-3 max-w-[54ch] text-pretty text-[13.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-                          {item.writeupHref ? item.card : (item.outcome ?? item.card)}
-                        </p>
-
-                        {item.writeupHref && item.outcome && (
-                          <p className="mt-3 max-w-[54ch] text-[13.5px] text-[var(--fg-muted)]"><strong>Takeaway:</strong> {item.outcome}</p>
-                        )}
-                        <div className="mt-5 flex flex-wrap gap-1.5">
-                          {item.tags.slice(0, 4).map((t) => (
-                            <span
-                              key={t}
-                              className="inline-flex h-7 items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface-2)_60%,transparent)] px-2.5 font-mono text-[10.5px] text-[var(--fg-subtle)]"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-
+                      {!item.writeupHref && (
                         <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-muted)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
                           Read the case study
                           <span aria-hidden className="arrow-shift">→</span>
                         </span>
-                      </div>
+                      )}
+                    </div>
 
-                      <div className="card-diagram-wrap flex min-w-0 items-center rounded-[16px] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface-2)_62%,transparent)] p-4 lg:w-[320px] lg:shrink-0">
-                        <CaseDiagram
-                          variant={item.slug as CaseDiagramVariant}
-                          className="card-diagram h-auto w-full transition-transform duration-[var(--dur-2)]"
-                        />
-                      </div>
-                    </Link>
-                    {item.writeupHref && (
-                      <div className="case-source-links flex min-h-11 flex-wrap items-center gap-x-6 border-t border-[var(--line)] px-[clamp(20px,3vw,32px)] text-sm">
-                        <Link className="inline-flex min-h-11 items-center underline" href={item.writeupHref}>Read the write-up</Link>
-                        {item.repo && <a className="inline-flex min-h-11 items-center underline" href={item.repo}>View repo</a>}
-                      </div>
-                    )}
-                  </SpotlightCard>
-                </li>
-              ))}
+                    <div className="card-diagram-wrap flex min-w-0 items-center rounded-[16px] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface-2)_62%,transparent)] p-4 lg:w-[320px] lg:shrink-0">
+                      <CaseDiagram
+                        variant={item.slug as CaseDiagramVariant}
+                        className="card-diagram h-auto w-full transition-transform duration-[var(--dur-2)]"
+                      />
+                    </div>
+                  </>
+                );
+                const bodyClass = `work-case-body group grid items-stretch gap-6 p-[clamp(20px,3vw,32px)] no-underline lg:flex lg:gap-10 ${
+                  i % 2 === 1 ? "lg:flex-row-reverse" : ""
+                }`;
+                return (
+                  <li key={item.slug} data-flip={`case-${item.slug}`} className="min-w-0">
+                    <SpotlightCard className="panel console-card overflow-hidden">
+                      {item.writeupHref ? (
+                        <div className={bodyClass}>{body}</div>
+                      ) : (
+                        <Link href={`/work/${item.slug}`} className={bodyClass}>{body}</Link>
+                      )}
+                      {item.writeupHref && (
+                        <div className="case-source-links flex min-h-11 flex-wrap items-center gap-x-6 border-t border-[var(--line)] px-[clamp(20px,3vw,32px)] text-sm">
+                          <Link className="inline-flex min-h-11 items-center underline" href={item.writeupHref}>Read the write-up</Link>
+                          {item.repo && <a className="inline-flex min-h-11 items-center underline" href={item.repo}>View repo</a>}
+                        </div>
+                      )}
+                    </SpotlightCard>
+                  </li>
+                );
+              })}
           </ul>
         </section>
       ) : null}
@@ -295,6 +304,8 @@ export function WorkIndex() {
           </div>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {archive.map((item) => {
+              const detailHref = item.sections.length ? `/work/${item.slug}` : undefined;
+              const archiveClass = "group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-5 no-underline transition-colors duration-[var(--dur-2)] hover:border-[var(--line-strong)]";
               const inner = (
                 <>
                   <div className="flex items-baseline justify-between gap-3">
@@ -304,22 +315,24 @@ export function WorkIndex() {
                   <p className="mt-2 text-pretty text-[12.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
                     {item.card}
                   </p>
-                  {item.link ? (
+                  {detailHref || item.link ? (
                     <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--fg-subtle)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
-                      Live demo
-                      <span aria-hidden className="arrow-shift">↗</span>
+                      {detailHref ? "Read the case study" : "Live demo"}
+                      <span aria-hidden className="arrow-shift">{detailHref ? "→" : "↗"}</span>
                     </span>
                   ) : null}
                 </>
               );
               return (
                 <li key={item.slug} data-flip={`archive-${item.slug}`} className="min-w-0">
-                  {item.link ? (
+                  {detailHref ? (
+                    <Link href={detailHref} className={archiveClass}>{inner}</Link>
+                  ) : item.link ? (
                     <a
                       href={item.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-5 no-underline transition-colors duration-[var(--dur-2)] hover:border-[var(--line-strong)]"
+                      className={archiveClass}
                     >
                       {inner}
                     </a>
