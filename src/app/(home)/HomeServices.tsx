@@ -23,9 +23,9 @@ export function HomeServices() {
             <Link className="closing-card-action" href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
           </article>
           <article className="closing-card">
-            <p className="mono closing-card-label">Development</p>
+            <p className="mono closing-card-label">Freelance development</p>
             <h3>Next.js / Supabase builds &amp; fixes</h3>
-            <p className="closing-card-copy">I build Next.js features and debug existing apps, from auth and API integrations to Supabase and Postgres. I document what changed and how to verify it.</p>
+            <p className="closing-card-copy">For freelance clients, I build Next.js features and fix bugs in existing apps, including auth, APIs and Supabase/Postgres. I document what changed and how to verify the fix.</p>
             <Link className="closing-card-action" href="/work/careeros">See the CareerOS case study <span aria-hidden="true">↗</span></Link>
           </article>
         </div>

@@ -100,7 +100,7 @@ export const work: WorkItem[] = [
   },
   {
     slug: "careeros",
-    title: "CareerOS (Application Build)",
+    title: "CareerOS (Independent Build)",
     documentTitle: "CareerOS | Next.js Application Build",
     description: "A Next.js career app with Clerk authentication, a Prisma and Neon Postgres data layer, and a server-verified payment webhook.",
     year: "2026",
@@ -112,7 +112,7 @@ export const work: WorkItem[] = [
     repo: "https://github.com/dr-winner/careeros",
     link: "https://careeros.live/",
     context: "Independent product, not a client engagement",
-    role: "Developer",
+    role: "Built the independent product",
     stack: ["Next.js", "Clerk", "Prisma", "Neon Postgres", "Moolre"],
     outcome: "The public fit check lets someone compare a CV with a job advert before signing up.",
     scope: "The public demo is live. The payment verification description comes from source review; no live payment or payout was run for this case study.",
@@ -122,7 +122,7 @@ export const work: WorkItem[] = [
         heading: "The application",
         paragraphs: [
           "CareerOS helps job seekers compare a CV with a job advert, see which requirements need clearer evidence, and track applications. The public checker is available without an account.",
-          "Clerk handles authentication. Prisma provides the application data layer over Neon Postgres. The signed-in application keeps job tracking and account-specific workflows behind authentication.",
+          "Clerk handles authentication. Prisma provides the application data layer over Neon Postgres. I built the signed-in flows, so I can show where authentication happens and where account-specific data needs its own access checks.",
         ],
       },
       {

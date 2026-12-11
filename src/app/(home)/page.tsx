@@ -28,25 +28,25 @@ export const viewport: Viewport = {
 
 const aboutHighlights = [
   {
-    label: "01 / Engineering",
-    title: "Frontend Engineer · Synchora Health",
-    detail: "I build role-aware staff views and validate form inputs in patient and staff workflows.",
-    href: "/about#engineering-experience",
-    action: "Engineering experience",
-  },
-  {
-    label: "02 / Internships",
+    label: "01 / Internships",
     title: "Security & research internships",
     detail: "Web security training at NetworkWalks, ethical hacking and SOC at TechBiz Security, and LLM evaluation at DataMaker.",
     href: "/about#experience",
     action: "Security experience",
   },
   {
-    label: "03 / Credentials",
+    label: "02 / Credentials",
     title: "Certifications & training",
     detail: "Security, cloud, database engineering and data analytics. In-progress training is marked separately.",
     href: "/about#certifications",
     action: "View certifications",
+  },
+  {
+    label: "03 / Engineering background",
+    title: "Access controls at Synchora Health",
+    detail: "I build role-based staff views for authenticated users and validate patient and staff inputs.",
+    href: "/about#engineering-experience",
+    action: "Engineering experience",
   },
 ] as const;
 
@@ -148,10 +148,9 @@ export default async function HomePage({
             </div>
             <div>
               <p>
-                I came to AppSec through frontend engineering. At Synchora Health,
-                I build role-aware interfaces for staff and work on input validation
-                across patient and staff workflows. That work taught me to ask not
-                just what the interface shows, but what the system actually allows.
+                At Synchora Health, I build role-based staff views for authenticated users and
+                work on input validation across patient and staff workflows. That work taught
+                me to distinguish what the interface shows from what the system actually allows.
               </p>
               <p>
                 I bring that perspective to web apps, APIs, and AI agents. I want
@@ -208,7 +207,7 @@ export default async function HomePage({
                 </a>
               </h2>
               <p className="closing-contact-intro">
-                {site.availability} For full-time or contract roles, I’m also open to frontend engineering.
+                {site.availability}
               </p>
             </div>
             <div className="closing-contact-panel">

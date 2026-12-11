@@ -6,7 +6,7 @@ export const profile = {
   initials: "RW",
   headline: site.headline,
   headlineSub: site.headlineSub,
-  role: "Application Security and Web Development",
+  role: "Application Security and Web/API Pentesting",
   tagline: portfolioSubline,
   timezone: "GMT+0",
   email: site.email,
@@ -17,7 +17,7 @@ export const profile = {
     short: site.availabilityShort,
   },
   bio: [
-    "I’m Richard Winner Duvor. I test web apps and APIs for security flaws and build or fix Next.js and Postgres apps.",
+    "I’m Richard Winner Duvor. I test web apps and APIs, and I take on freelance security testing and Next.js/Supabase projects.",
     "During my NetworkWalks internship I assessed a simulated healthcare portal in an authorised training lab and produced a CVSS v3.1 report with remediation recommendations.",
     "My development work covers role-aware interfaces, authentication, Postgres-backed workflows and server-side payment verification.",
   ],
