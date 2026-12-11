@@ -1,6 +1,6 @@
 # Richard Winner Duvor | Portfolio
 
-Personal portfolio site for **Richard Winner Duvor**, focused on application security: web, API, and AI/LLM app security. He is a frontend engineer at Synchora Health, and that work is described as frontend work only.
+Personal portfolio site for **Richard Winner Duvor**, focused on application security: web, API, and AI/LLM app security. The site is for employers hiring for application security, product security, or pentesting, and for clients seeking freelance security testing or Next.js/Supabase work.
 
 Built as a lean static-first Next.js 15 (App Router) site with React 19, TypeScript, and Tailwind CSS. All public portfolio content lives in typed modules under `src/content/` and is reviewed through Git.
 

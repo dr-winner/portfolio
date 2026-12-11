@@ -2,17 +2,17 @@ import Link from "next/link";
 
 const cases = [
   {
-    id: "01", theme: "agent", field: "Next.js / Postgres", type: "Independent product",
-    title: "CareerOS",
-    summary: "A career app with Clerk authentication, a Prisma and Neon Postgres data layer, and a payment webhook that verifies transaction status before activating a subscription.",
-    proof: "Live product", href: "/work/careeros",
-    demo: { label: "Live demo", href: "https://careeros.live/" },
-  },
-  {
-    id: "02", theme: "portal", field: "Web / API security", type: "Authorised NetworkWalks training lab",
+    id: "01", theme: "portal", field: "Web / API security", type: "Authorised NetworkWalks training lab",
     title: "Healthcare Portal Pentest",
     summary: "An assessment of a simulated portal, documented with a CVSS v3.1 report and fixes. No real client or patient data was involved.",
     proof: "Sample deliverable", href: "/work/healthcare-portal-pentest-lab#sample-deliverable",
+  },
+  {
+    id: "02", theme: "agent", field: "Next.js / Postgres", type: "Independent product",
+    title: "CareerOS",
+    summary: "An independent Next.js build that shows how I work with Clerk auth, Prisma and Neon Postgres, and verify payment status before granting subscription access.",
+    proof: "Live product", href: "/work/careeros",
+    demo: { label: "Live demo", href: "https://careeros.live/" },
   },
   {
     id: "03", theme: "cloud", field: "Cloud detection", type: "Independent build",
@@ -82,7 +82,7 @@ export function HomeSelectedWork() {
       <div className="sect-head">
         <div>
           <h2 className="heading" id="work-title">The work.</h2>
-          <p className="work-deck">See a live build, an authorised training assessment, and independent security engineering projects.</p>
+          <p className="work-deck">See an authorised training assessment, independent security projects, and a live build that shows how I work with authentication and data.</p>
         </div>
         <Link className="work-index-link" href="/work">Full work index <CaseArrow /></Link>
       </div>

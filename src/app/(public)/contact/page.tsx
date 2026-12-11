@@ -25,8 +25,8 @@ export default function ContactPage() {
           <header>
             <p className="profile-label">Contact / drWinner</p>
             <h1 id="contact-title">Work with me<span>.</span></h1>
-            <p className="profile-subtitle">Roles and freelance projects.</p>
-            <p className="profile-intro">{site.availability} For full-time or contract roles, I’m also open to frontend engineering.</p>
+            <p className="profile-subtitle">Security roles and freelance projects.</p>
+            <p className="profile-intro">{site.availability}</p>
             <Link className="profile-inline" href="/#services">See what I do <span aria-hidden>↗</span></Link>
           </header>
 

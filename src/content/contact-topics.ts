@@ -2,10 +2,10 @@ import { site } from "./site";
 
 export const contactTopics = [
   {
-    title: "Hiring for a role",
-    detail: "Discuss a full-time or contract role in application security, product security, or frontend engineering.",
-    action: "Draft a hiring inquiry",
-    subject: "Role opportunity for Richard",
+    title: "Hiring for a security role",
+    detail: "Discuss a full-time or contract role in application security, product security, or pentesting.",
+    action: "Draft a security hiring inquiry",
+    subject: "Security role opportunity for Richard",
     fields: ["Role and company:", "Full-time or contract:", "Role link or team context:", "Hiring timeline:"],
   },
   {
@@ -16,7 +16,7 @@ export const contactTopics = [
     fields: ["App or API:", "What needs testing:", "Who can authorise testing:", "Timeline:"],
   },
   {
-    title: "Build or fix an app",
+    title: "Build or fix an app (freelance)",
     detail: "Get help with a new feature, a bug, or an integration in a Next.js or Supabase app.",
     action: "Draft a build or fix brief",
     subject: "Freelance Next.js / Supabase build or fix",

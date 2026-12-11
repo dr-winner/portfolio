@@ -8,8 +8,7 @@ export type TimelineEntry = {
   current?: boolean;
 };
 
-/* Wording mirrors public/cv.pdf: the SECURITY EXPERIENCE entries first,
-   then the ENGINEERING EXPERIENCE entries, with the same descriptions. */
+/* Titles, employers and dates follow public/cv.pdf. Descriptions highlight security-relevant work. */
 export const experience: TimelineEntry[] = [
   {
     group: "security",
@@ -45,7 +44,7 @@ export const experience: TimelineEntry[] = [
     title: "Frontend Engineer",
     org: "Synchora Health",
     description:
-      "Implements role-based access in the UI so staff only see the views and actions for their role. Handles form input and validation across patient and staff workflows.",
+      "Implements role-based access in the UI so authenticated staff see only the views and actions for their role. Validates form inputs in patient and staff workflows.",
     tags: [],
     current: true,
   },

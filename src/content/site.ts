@@ -2,11 +2,11 @@ export const site = {
   name: "Richard Winner Duvor",
   handle: "dr-winner",
   headline: "Application Security",
-  headlineSub: "Next.js / Postgres Development",
-  shortTitle: "Richard · Application Security & Development",
+  headlineSub: "Web & API Pentesting",
+  shortTitle: "Richard · Application Security & Pentesting",
   availability:
-    "Open to application/product security roles and freelance security testing or Next.js/Supabase work.",
-  availabilityShort: "Open to roles and freelance projects.",
+    "Open to application/product security and pentesting roles, plus freelance work.",
+  availabilityShort: "Open to security roles and freelance projects.",
   email: "duvorrichardwinner@gmail.com",
   emailSubject: "Work with Richard",
   url: "https://duvorrichardwinner.me",
@@ -29,7 +29,7 @@ export const cvHref = "/cv.pdf";
 export const cvDownloadName = "Richard-Winner-Duvor-AppSec-CV.pdf";
 
 export const portfolioHeadline = "Application security engineer who also builds";
-export const portfolioSubline = "I pentest web apps and APIs and ship Next.js + Postgres products. Available for security roles and freelance projects.";
-export const portfolioMetaTitle = `${site.name} | Application Security & Next.js Development`;
-export const portfolioMetaDescription = "Application security engineer testing web apps and APIs and building Next.js and Postgres products. Open to full-time or contract roles and freelance projects.";
+export const portfolioSubline = "I pentest web apps and APIs and understand how they’re built. Open to security roles and freelance security or Next.js/Supabase projects.";
+export const portfolioMetaTitle = `${site.name} | Application Security & Web/API Pentesting`;
+export const portfolioMetaDescription = "Application security engineer open to application security, product security and pentesting roles. Freelance web/API testing and Next.js/Supabase projects.";
 export const sampleDeliverableHref = "/work/healthcare-portal-pentest-lab#sample-deliverable";

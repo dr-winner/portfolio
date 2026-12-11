@@ -60,7 +60,7 @@ export function personSchema() {
     })),
     seeks: {
       "@type": "Demand",
-      name: "Application security, product security and frontend engineering roles, plus freelance projects",
+      name: "Full-time or contract application security, product security and pentesting roles",
     },
   };
 }
