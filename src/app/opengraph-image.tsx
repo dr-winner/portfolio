@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
-import { freelanceMetaTitle } from "@/content/site";
+import { portfolioMetaTitle } from "@/content/site";
 
-export const alt = freelanceMetaTitle;
+export const alt = portfolioMetaTitle;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-const roleLines = ["Web & API pentests", "Next.js / Supabase builds & fixes"];
+const roleLines = ["Application security", "Next.js & Postgres development"];
 
 export default async function Image() {
   return new ImageResponse(
@@ -70,7 +70,7 @@ export default async function Image() {
             textTransform: "uppercase",
           }}
         >
-          <div>duvorrichardwinner.me</div>
+          <div>Open to roles and freelance projects</div>
         </div>
       </div>
     ),

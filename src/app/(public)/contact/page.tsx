@@ -24,10 +24,10 @@ export default function ContactPage() {
         <div className="editorial-container profile-hero">
           <header>
             <p className="profile-label">Contact / drWinner</p>
-            <h1 id="contact-title">Discuss a project<span>.</span></h1>
-            <p className="profile-subtitle">Security testing, builds, and bug fixes.</p>
-            <p className="profile-intro">{site.availability} Tell me what you’re building, what needs testing or fixing, and your timeline.</p>
-            <Link className="profile-inline" href="/#services">See services <span aria-hidden>↗</span></Link>
+            <h1 id="contact-title">Work with me<span>.</span></h1>
+            <p className="profile-subtitle">Roles and freelance projects.</p>
+            <p className="profile-intro">{site.availability} For full-time or contract roles, I’m also open to frontend engineering.</p>
+            <Link className="profile-inline" href="/#services">See what I do <span aria-hidden>↗</span></Link>
           </header>
 
           <section className="profile-blueprint profile-mail" aria-labelledby="direct-title">
@@ -53,9 +53,9 @@ export default function ContactPage() {
       <div className="editorial-container profile-content">
         <section className="profile-first-note" id="email-topics" aria-labelledby="first-note-title">
           <p className="profile-label">Start a conversation</p>
-          <h2 id="first-note-title">What do you need help with?</h2>
-          <p className="profile-panel-intro">Choose a project type to start an editable email. Please leave out passwords, API keys, and private data.</p>
-          <ul className="profile-card-grid">
+          <h2 id="first-note-title">What would you like to discuss?</h2>
+          <p className="profile-panel-intro">Choose a topic to start an editable email. Please leave out passwords, API keys, and private data.</p>
+          <ul className="profile-card-grid profile-contact-topics" role="list">
             {contactTopics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
                 <div className="profile-feature-card">

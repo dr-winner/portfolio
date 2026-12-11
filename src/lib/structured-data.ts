@@ -10,6 +10,8 @@
 
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
+import { certifications } from "@/content/certifications";
+import { portfolioMetaDescription, portfolioMetaTitle } from "@/content/site";
 
 const BASE_URL = SITE_URL;
 
@@ -23,8 +25,7 @@ export function personSchema() {
     givenName: "Richard",
     additionalName: "Winner",
     familyName: "Duvor",
-    description:
-      "Application security: web, API and AI/LLM app security.",
+    description: portfolioMetaDescription,
     url: BASE_URL,
     image: {
       "@type": "ImageObject",
@@ -49,22 +50,17 @@ export function personSchema() {
       "Threat modeling",
       "Detection as code",
       "AWS security",
+      "Next.js",
+      "PostgreSQL",
     ],
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "AWS Certified Cloud Practitioner",
-        credentialCategory: "certification",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Google Cybersecurity Professional Certificate",
-        credentialCategory: "certificate",
-      },
-    ],
+    hasCredential: certifications.filter(({ status }) => status === "earned").map(({ name, examCode }) => ({
+      "@type": "EducationalOccupationalCredential",
+      name,
+      credentialCategory: examCode ? "certification" : "certificate",
+    })),
     seeks: {
       "@type": "Demand",
-      name: "Application security and product security roles",
+      name: "Application security, product security and frontend engineering roles, plus freelance projects",
     },
   };
 }
@@ -76,9 +72,8 @@ export function webSiteSchema() {
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
     url: BASE_URL,
-    name: `${profile.name} | ${profile.headline}`,
-    description:
-      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
+    name: portfolioMetaTitle,
+    description: portfolioMetaDescription,
     inLanguage: "en-GH",
     author: { "@id": `${BASE_URL}/#person` },
     publisher: { "@id": `${BASE_URL}/#person` },
@@ -94,9 +89,8 @@ export function profilePageSchema() {
     "@type": "ProfilePage",
     "@id": `${BASE_URL}/#profilepage`,
     url: BASE_URL,
-    name: `${profile.name} | ${profile.headline}`,
-    description:
-      "Application security. Web, API and AI/LLM app security, a training-lab pentest and AWS detection as code.",
+    name: portfolioMetaTitle,
+    description: portfolioMetaDescription,
     inLanguage: "en-GH",
     isPartOf: { "@id": `${BASE_URL}/#website` },
     about: { "@id": `${BASE_URL}/#person` },

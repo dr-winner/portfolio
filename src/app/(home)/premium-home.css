@@ -1393,7 +1393,6 @@
 }
 .premium-home .hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); }
 .premium-home .hero-copy { max-width: 49ch; margin-top: 17px; }
-.premium-home .hero-report { display: inline-flex; align-items: center; min-height: 44px; gap: 7px; }
 .premium-home .hero-credentials { margin-top: 8px; }
 .premium-home .hero-credentials a {
   min-height: 44px;
@@ -1426,4 +1425,27 @@
 @media (max-width: 570px) {
   .premium-home .service-grid, .premium-home .test-steps { grid-template-columns: 1fr; }
   .premium-home .hero .actions { column-gap: 14px; row-gap: 6px; }
+}
+
+/* The CV is an equal, clearly visible next step; the report remains a text link. */
+.premium-home .hero-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding-inline: 15px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .18s, color .18s;
+}
+.premium-home .hero-download:hover { background: var(--blue); color: white; }
+@media (prefers-reduced-motion: reduce) {
+  .premium-home .hero-download { transition: none; }
+}
+@media (min-width: 851px) {
+  .premium-home .closing-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
