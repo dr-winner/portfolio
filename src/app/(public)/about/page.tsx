@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 
 const tracks = [
   { group: "security", heading: "Security experience", id: "experience", number: "01" },
-  { group: "community", heading: "Security education", id: "engineering-experience", number: "02" },
+  { group: "work", heading: "Work experience", id: "engineering-experience", number: "02" },
+  { group: "community", heading: "Security education", id: "security-education", number: "03" },
 ] as const;
 
 const evidence = [
@@ -112,7 +113,7 @@ export default function AboutPage() {
                     <p className="profile-date">{item.period}{item.current && <span>Current</span>}</p>
                     <h3>{item.title}</h3>
                     <p className="profile-org">{item.org}</p>
-                    <p>{item.description}</p>
+                    {item.description && <p>{item.description}</p>}
                     {item.tags.length > 0 && <ul className="profile-tags" aria-label="Topics">{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
                   </li>
                 ))}

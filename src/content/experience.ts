@@ -1,5 +1,5 @@
 export type TimelineEntry = {
-  group: "security" | "community";
+  group: "security" | "work" | "community";
   period: string;
   title: string;
   org: string;
@@ -8,17 +8,25 @@ export type TimelineEntry = {
   current?: boolean;
 };
 
-/* Titles, employers and dates follow public/cv.pdf. Descriptions highlight security-relevant work. */
+/* Security and community dates follow the CV; Synchora appears only in the About timeline. */
 export const experience: TimelineEntry[] = [
   {
     group: "security",
-    period: "Sep 2026 to present",
+    period: "Nov 2026 to present",
+    title: "Volunteer Cybersecurity Researcher",
+    org: "Axivex Limited",
+    description: "",
+    tags: [],
+    current: true,
+  },
+  {
+    group: "security",
+    period: "Sep 2026 to Oct 2026",
     title: "Cybersecurity Intern, Ethical Hacking and SOC tracks",
     org: "TechBiz Security",
     description:
-      "Completes parallel six-week tracks covering web and network penetration testing, exploitation, SIEM and log analysis, alert triage, threat detection and incident response. Produces security assessment reports as part of the program.",
-    tags: ["Web exploitation", "Privilege escalation", "SIEM"],
-    current: true,
+      "Completed parallel six-week tracks covering web and network penetration testing, exploitation, SIEM and log analysis, alert triage, threat detection and incident response. Produced security assessment reports as part of the program.",
+    tags: ["Web application testing", "SIEM"],
   },
   {
     group: "security",
@@ -39,12 +47,22 @@ export const experience: TimelineEntry[] = [
     tags: ["LLM evaluation"],
   },
   {
+    group: "work",
+    period: "Aug 2025 to present",
+    title: "Co-Founder and Frontend Engineer",
+    org: "Synchora Health, Accra",
+    description:
+      "Build the React and TypeScript frontend of an offline-first web app for community healthcare workers, including the role checks that decide which staff reach which screens. Admin and worker roles are kept to their own dashboard routes, and form and query inputs are validated with schemas before they are sent on. It is where I learned to look at access control from the builder's side: hiding a screen in the UI is not the same as enforcing access on the server.",
+    tags: ["Role-based access", "Input validation", "Offline-first"],
+    current: true,
+  },
+  {
     group: "community",
     period: "Feb 2024 to Dec 2024",
     title: "Regional Ambassador",
     org: "ICP Ghana (Internet Computer)",
     description:
-      "Led technical sessions on application security, smart contract security and backend architecture across eight Ghanaian universities.",
+      "Led technical sessions on application security, smart contract security and backend architecture across six Ghanaian universities.",
     tags: ["Community"],
   },
 ];

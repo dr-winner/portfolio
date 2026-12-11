@@ -147,7 +147,23 @@ function GhostPass() {
   );
 }
 
+function RedirectPolicy() {
+  return (
+    <>
+      <N x={25} y={32} w={66} h={40} />
+      <Boundary x={118} />
+      <N x={138} y={32} w={68} h={40} hl />
+      <Boundary x={227} />
+      <N x={252} y={32} w={66} h={40} />
+      <Arrow x1={94} x2={138} y={52} />
+      <Arrow x1={209} x2={252} y={52} />
+      <Tick x={168} y={53} />
+    </>
+  );
+}
+
 const diagrams = {
+  "csp-img-src-redirect-kit": RedirectPolicy,
   "llm-agent-security-lab": LlmAgent,
   "healthcare-portal-pentest-lab": PentestChain,
   "aws-threat-detection-as-code": CloudFlow,
