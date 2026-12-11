@@ -15,7 +15,7 @@ export const experience: TimelineEntry[] = [
     period: "Nov 2026 to present",
     title: "Volunteer Cybersecurity Researcher",
     org: "Axivex Limited",
-    description: "",
+    description: "Contribute to security research aligned with the company's scope as part of a volunteer research team.",
     tags: [],
     current: true,
   },
