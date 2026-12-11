@@ -25,7 +25,7 @@ export default function ContactPage() {
           <header>
             <p className="profile-label">Contact / drWinner</p>
             <h1 id="contact-title">Work with me<span>.</span></h1>
-            <p className="profile-subtitle">Security roles and freelance projects.</p>
+            <p className="profile-subtitle">Security roles and testing inquiries.</p>
             <p className="profile-intro">{site.availability}</p>
             <Link className="profile-inline" href="/#services">See what I do <span aria-hidden>↗</span></Link>
           </header>
@@ -55,7 +55,7 @@ export default function ContactPage() {
           <p className="profile-label">Start a conversation</p>
           <h2 id="first-note-title">What would you like to discuss?</h2>
           <p className="profile-panel-intro">Choose a topic to start an editable email. Please leave out passwords, API keys, and private data.</p>
-          <ul className="profile-card-grid profile-contact-topics" role="list">
+          <ul className="profile-card-grid" role="list">
             {contactTopics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
                 <div className="profile-feature-card">

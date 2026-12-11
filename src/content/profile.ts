@@ -6,7 +6,7 @@ export const profile = {
   initials: "RW",
   headline: site.headline,
   headlineSub: site.headlineSub,
-  role: "Application Security and Web/API Pentesting",
+  role: site.headline,
   tagline: portfolioSubline,
   timezone: "GMT+0",
   email: site.email,
@@ -17,9 +17,9 @@ export const profile = {
     short: site.availabilityShort,
   },
   bio: [
-    "I’m Richard Winner Duvor. I test web apps and APIs, and I take on freelance security testing and Next.js/Supabase projects.",
+    "I test web apps, APIs, AI agents and AWS environments for the bugs that leak data, then work out the fix in code. Open to security engineering and pentesting roles.",
     "During my NetworkWalks internship I assessed a simulated healthcare portal in an authorised training lab and produced a CVSS v3.1 report with remediation recommendations.",
-    "My development work covers role-aware interfaces, authentication, Postgres-backed workflows and server-side payment verification.",
+    "My independent labs cover AI agent authorisation and detection as code for AWS.",
   ],
   education: {
     degree: "BSc Information Technology Management",

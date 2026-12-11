@@ -50,8 +50,7 @@ export function personSchema() {
       "Threat modeling",
       "Detection as code",
       "AWS security",
-      "Next.js",
-      "PostgreSQL",
+      "Cloud detection engineering",
     ],
     hasCredential: certifications.filter(({ status }) => status === "earned").map(({ name, examCode }) => ({
       "@type": "EducationalOccupationalCredential",
@@ -60,7 +59,7 @@ export function personSchema() {
     })),
     seeks: {
       "@type": "Demand",
-      name: "Full-time or contract application security, product security and pentesting roles",
+      name: "Full-time or contract application security, AI security, cloud security and pentesting roles",
     },
   };
 }

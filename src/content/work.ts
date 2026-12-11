@@ -21,6 +21,7 @@ export type WorkItem = {
   tags: string[];
   filters: WorkFilter[];
   repo?: string;
+  writeupHref?: string;
   link?: string;
   context: string;
   role?: string;
@@ -94,6 +95,33 @@ export const work: WorkItem[] = [
         paragraphs: [
           "Every attack scenario and positive authorization check is asserted in the standalone lab's engine.test.ts suite and runs on every push (npm test).",
           "Known limitation: Delimiters (<untrusted_data>) and regex stripping reduce prompt-injection compliance, but no prompt-level filter can guarantee a probabilistic model will never emit a malicious tool call. That is why the security boundary in this lab is placed outside the model, at the pre-retrieval query filter, the deterministic tool policy gate, and the output sanitizer.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "csp-img-src-redirect-kit",
+    title: "CSP img-src Redirect Kit",
+    documentTitle: "CSP img-src Redirect Kit",
+    description: "A synthetic browser and server-side validation study of image redirects under a Content Security Policy.",
+    year: "2026",
+    kind: "case-study",
+    badges: ["Own project", "AI / Web Security", "2026"],
+    card: "I tested what img-src 'self' actually stops when an image URL redirects to another origin. Both Chromium and Firefox blocked the redirect, but a server-side image proxy that checked only the first URL still reached the second origin with no CSP violation raised.",
+    tags: ["Content Security Policy", "Redirect validation", "OWASP LLM01:2025"],
+    filters: ["ai", "web"],
+    repo: "https://github.com/dr-winner/csp-img-src-redirect-kit",
+    writeupHref: "/writing/csp-img-src-redirect",
+    context: "Own project; synthetic, local test",
+    outcome: "Check every redirect hop against the same allowlist as the first URL, or don't follow redirects at all.",
+    scope: "Local reference models and synthetic data; no LLM, external target or production service was tested.",
+    sections: [
+      {
+        id: "observations",
+        heading: "Browser and server boundaries",
+        paragraphs: [
+          "Chromium and Firefox blocked the browser-side cross-origin image redirect in this test. Browser CSP does not govern a separate server-side fetch; that service needs its own destination checks.",
+          "This is relevant to AI features that render untrusted Markdown images, but the test did not measure an LLM or a deployed product.",
         ],
       },
     ],

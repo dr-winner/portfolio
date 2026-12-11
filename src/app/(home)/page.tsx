@@ -28,25 +28,25 @@ export const viewport: Viewport = {
 
 const aboutHighlights = [
   {
-    label: "01 / Internships",
-    title: "Security & research internships",
+    label: "01 / Experience",
+    title: "Security & research training",
     detail: "Web security training at NetworkWalks, ethical hacking and SOC at TechBiz Security, and LLM evaluation at DataMaker.",
     href: "/about#experience",
     action: "Security experience",
   },
   {
     label: "02 / Credentials",
-    title: "Certifications & training",
-    detail: "Security, cloud, database engineering and data analytics. In-progress training is marked separately.",
+    title: "Certifications & labs",
+    detail: "AWS Certified Cloud Practitioner, Google Cybersecurity Professional Certificate, and ongoing PortSwigger Web Security Academy labs.",
     href: "/about#certifications",
     action: "View certifications",
   },
   {
-    label: "03 / Engineering background",
-    title: "Access controls at Synchora Health",
-    detail: "I build role-based staff views for authenticated users and validate patient and staff inputs.",
-    href: "/about#engineering-experience",
-    action: "Engineering experience",
+    label: "03 / Public work",
+    title: "Security writing & open labs",
+    detail: "Open-source security labs on GitHub covering API pentesting, LLM security and AWS, plus technical writing on application security.",
+    href: "/writing",
+    action: "Read my writing",
   },
 ] as const;
 
@@ -141,21 +141,17 @@ export default async function HomePage({
             <div>
               <p className="mono section-kicker">04 / About</p>
               <h2 id="about-title" className="heading closing-heading">
-                A <span className="closing-word"><span>builder’s eye</span></span>
+                <span className="closing-word"><span>Find the flaw.</span></span>
                 <br />
-                for <span className="closing-word closing-accent"><span>security.</span></span>
+                <span className="closing-word closing-accent"><span>Fix it in code.</span></span>
               </h2>
             </div>
             <div>
               <p>
-                At Synchora Health, I build role-based staff views for authenticated users and
-                work on input validation across patient and staff workflows. That work taught
-                me to distinguish what the interface shows from what the system actually allows.
+                Most of the bugs that matter sit where an application decides who gets what: broken object level authorization on APIs, prompt injection in tool-using agents, or overly broad permissions in AWS.
               </p>
               <p>
-                I bring that perspective to web apps, APIs, and AI agents. I want
-                the team reading a finding to know why it matters, what to change,
-                and how to check that the fix holds.
+                I test systems the way an attacker approaches them, then write findings a team can act on right away: why it matters, what to change in code, and how to verify the fix holds.
               </p>
               <p>
                 <Link className="plain about-link" href="/about">
@@ -241,7 +237,7 @@ export default async function HomePage({
           </div>
           <div className="wrap closing-topics">
             <p className="mono section-kicker" id="contact-topics-title">Start with a draft</p>
-            <ul className="closing-grid closing-topic-grid" aria-labelledby="contact-topics-title" role="list">
+            <ul className="closing-grid" aria-labelledby="contact-topics-title" role="list">
               {contactTopics.map(({ title, detail, action, subject, fields }) => (
                 <li key={subject}>
                   <a className="closing-card" href={draftHref(subject, fields)}>

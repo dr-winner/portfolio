@@ -192,6 +192,7 @@ export function WorkIndex() {
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <Badge>{item.badges[1] ?? item.badges[0]}</Badge>
+                          {item.writeupHref && <Badge>{item.badges[0]}</Badge>}
                           <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">{item.year}</span>
                         </div>
 
@@ -200,9 +201,12 @@ export function WorkIndex() {
                         </h3>
 
                         <p className="mt-3 max-w-[54ch] text-pretty text-[13.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
-                          {item.outcome ?? item.card}
+                          {item.writeupHref ? item.card : (item.outcome ?? item.card)}
                         </p>
 
+                        {item.writeupHref && item.outcome && (
+                          <p className="mt-3 max-w-[54ch] text-[13.5px] text-[var(--fg-muted)]"><strong>Takeaway:</strong> {item.outcome}</p>
+                        )}
                         <div className="mt-5 flex flex-wrap gap-1.5">
                           {item.tags.slice(0, 4).map((t) => (
                             <span
@@ -227,6 +231,12 @@ export function WorkIndex() {
                         />
                       </div>
                     </Link>
+                    {item.writeupHref && (
+                      <div className="case-source-links flex min-h-11 flex-wrap items-center gap-x-6 border-t border-[var(--line)] px-[clamp(20px,3vw,32px)] text-sm">
+                        <Link className="inline-flex min-h-11 items-center underline" href={item.writeupHref}>Read the write-up</Link>
+                        {item.repo && <a className="inline-flex min-h-11 items-center underline" href={item.repo}>View repo</a>}
+                      </div>
+                    )}
                   </SpotlightCard>
                 </li>
               ))}

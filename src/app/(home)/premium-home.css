@@ -1384,7 +1384,7 @@
   .premium-home .contact { align-items: flex-start; }
 }
 
-/* Freelance positioning stays within the original editorial palette and rhythm. */
+/* Keep the original editorial palette and rhythm. */
 .premium-home .hero-byline {
   margin: 0 0 10px;
   color: var(--blue);
@@ -1403,9 +1403,9 @@
   font-size: .8rem;
   text-underline-offset: 4px;
 }
-.premium-home .freelance-section { padding-block: clamp(31px, 5vw, 72px); }
-.premium-home .freelance-process { border-top: 1px solid var(--line); }
-.premium-home .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22px; }
+.premium-home .practice-section { padding-block: clamp(31px, 5vw, 72px); }
+.premium-home .practice-process { border-top: 1px solid var(--line); }
+.premium-home .service-grid { margin-top: 22px; }
 .premium-home .test-steps {
   padding: 0;
   margin-top: 20px;
@@ -1445,7 +1445,4 @@
 .premium-home .hero-download:hover { background: var(--blue); color: white; }
 @media (prefers-reduced-motion: reduce) {
   .premium-home .hero-download { transition: none; }
-}
-@media (min-width: 851px) {
-  .premium-home .closing-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

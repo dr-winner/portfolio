@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   },
 
   other: {
-    classification: "Portfolio / Application Security & Pentesting",
+    classification: "Portfolio / Application, AI & Cloud Security",
     "format-detection": "telephone=no",
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",

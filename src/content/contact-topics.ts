@@ -3,28 +3,21 @@ import { site } from "./site";
 export const contactTopics = [
   {
     title: "Hiring for a security role",
-    detail: "Discuss a full-time or contract role in application security, product security, or pentesting.",
+    detail: "Discuss a full-time or contract role in application security, AI/LLM security, cloud security or penetration testing.",
     action: "Draft a security hiring inquiry",
     subject: "Security role opportunity for Richard",
     fields: ["Role and company:", "Full-time or contract:", "Role link or team context:", "Hiring timeline:"],
   },
   {
     title: "Security test for my app",
-    detail: "Scope a web or API pentest with a CVSS v3.1 report and a retest.",
+    detail: "Scope a web, API or AI feature security review with a CVSS v3.1 report and retest.",
     action: "Draft a security review brief",
-    subject: "Freelance web or API security review",
-    fields: ["App or API:", "What needs testing:", "Who can authorise testing:", "Timeline:"],
-  },
-  {
-    title: "Build or fix an app (freelance)",
-    detail: "Get help with a new feature, a bug, or an integration in a Next.js or Supabase app.",
-    action: "Draft a build or fix brief",
-    subject: "Freelance Next.js / Supabase build or fix",
-    fields: ["What you need built or fixed:", "What exists and which stack you use:", "Expected result:", "Timeline:"],
+    subject: "Web, API or AI feature security review",
+    fields: ["Web app, API or AI feature:", "What needs testing:", "Who can authorise testing:", "Timeline:"],
   },
   {
     title: "Other",
-    detail: "Have something else in mind? Send a short note with the context.",
+    detail: "Want to compare notes on appsec, LLM security or AWS? Send a short message.",
     action: "Draft a general inquiry",
     subject: "General inquiry for Richard",
     fields: ["What you’d like to discuss:", "What you need from me:"],

@@ -147,6 +147,14 @@
   min-width: 0;
   padding: clamp(13px, 2vw, 21px);
 }
+.work-showcase [data-flip^="case-"] .console-card:has(.case-source-links) > div {
+  display: flex;
+  flex-direction: column;
+}
+.work-showcase [data-flip^="case-"] a.group:has(+ .case-source-links) {
+  height: auto;
+  flex: 1;
+}
 .work-showcase [data-flip^="case-"] a.group > div:first-child {
   flex: 1;
   padding: 0 4px 6px;

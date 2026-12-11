@@ -158,6 +158,9 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               </div>
             </section>
           ) : null}
+          {item.writeupHref && (
+            <Link className="inline-flex min-h-11 items-center text-sm underline" href={item.writeupHref}>Read the write-up</Link>
+          )}
           {item.outcome ? (
             <Reveal delay={320} y={10}>
               <p className="mt-5 flex max-w-[58ch] items-start gap-2.5 border-t border-[var(--line)] pt-4 text-[13px] leading-relaxed text-[var(--fg)]">

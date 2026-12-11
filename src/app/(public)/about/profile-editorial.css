@@ -162,7 +162,7 @@
 }
 .profile-editorial :is(.profile-focus dt,.profile-first-note h3) { margin-top: 12px; font-size: clamp(1.24rem,2vw,1.65rem); font-weight: 680; line-height: 1.16; letter-spacing: -.025em; }
 .profile-editorial :is(.profile-focus dd,.profile-first-note li > p) { margin-top: 9px; color: var(--profile-muted); line-height: 1.57; }
-.profile-editorial .profile-tracks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(14px,3vw,40px); }
+.profile-editorial .profile-tracks { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: clamp(14px,3vw,40px); }
 .profile-editorial .profile-track {
   scroll-margin-top: 24px;
   border: 1px solid var(--profile-border);
@@ -354,8 +354,4 @@
 }
 @media (max-width: 730px) {
   .profile-editorial .profile-card-grid { grid-template-columns: 1fr; }
-}
-
-@media (min-width: 731px) {
-  .profile-editorial .profile-contact-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
