@@ -81,7 +81,7 @@ export default function AboutPage() {
           </div>
           <div className="profile-prose">
             <p>I focus on the points where systems decide who gets access to data or actions: API authorisation, tool permissions in AI agents, and IAM permissions and logging in AWS.</p>
-            <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. My TechBiz Security internship covers ethical hacking and SOC work.</p>
+            <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. My TechBiz Security internship covered ethical hacking and SOC work.</p>
             <p>Outside of training, I build small labs to test how controls behave and make the results easy for someone else to review.</p>
           </div>
         </section>
