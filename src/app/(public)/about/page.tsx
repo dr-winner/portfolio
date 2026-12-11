@@ -9,13 +9,13 @@ import "./profile-editorial.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Application security, web and API pentesting, security internships, certifications and CV. Available for security roles and freelance projects.",
+  description: "Richard Winner Duvor’s experience in application, AI and AWS cloud security, including labs, certifications and CV.",
   alternates: { canonical: "/about" },
 };
 
 const tracks = [
   { group: "security", heading: "Security experience", id: "experience", number: "01" },
-  { group: "engineering", heading: "Engineering experience", id: "engineering-experience", number: "02" },
+  { group: "community", heading: "Security education", id: "engineering-experience", number: "02" },
 ] as const;
 
 const evidence = [
@@ -50,8 +50,8 @@ export default function AboutPage() {
           <header>
             <p className="profile-label">About / drWinner</p>
             <h1 id="profile-title">Richard Winner Duvor<span>.</span></h1>
-            <p className="profile-subtitle">A builder’s eye for security.</p>
-            <p className="profile-intro">I test web apps and APIs. Building and fixing Next.js and Postgres apps on freelance projects helps me understand what I test.</p>
+            <p className="profile-subtitle">Application, AI &amp; Cloud Security Engineer</p>
+            <p className="profile-intro">I test web apps, APIs, AI agents and AWS environments, and document how to fix and verify the findings.</p>
             <div className="profile-actions">
               <a className="profile-primary" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden>↓</span></a>
               <Link className="profile-inline" href="/contact">Work with me <span aria-hidden>↗</span></Link>
@@ -76,10 +76,10 @@ export default function AboutPage() {
         <section className="profile-story" aria-labelledby="story-title">
           <div>
             <p className="profile-label">Background</p>
-            <h2 id="story-title">From building<br />to testing.</h2>
+            <h2 id="story-title">Find the flaw.<br />Fix it in code.</h2>
           </div>
           <div className="profile-prose">
-            <p>At Synchora Health, I work on role-based access in the UI for authenticated staff and input validation across patient and staff workflows. That experience informs how I test authentication and authorisation: visible UI restrictions are not a substitute for server-side checks.</p>
+            <p>I focus on the points where systems decide who gets access to data or actions: API authorisation, tool permissions in AI agents, and IAM permissions and logging in AWS.</p>
             <p>At NetworkWalks, I completed an authorized web application assessment in a training lab and wrote a CVSS v3.1 report with remediation recommendations. My TechBiz Security internship covers ethical hacking and SOC work.</p>
             <p>Outside of training, I build small labs to test how controls behave and make the results easy for someone else to review.</p>
           </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
           <p className="profile-label">Focus areas</p>
           <h2 id="focus-title">Where I work.</h2>
           <dl>
-            {skills.slice(0, 2).map((group, index) => (
+            {skills.slice(0, 3).map((group, index) => (
               <div key={group.title}>
                 <span className="profile-index" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
                 <dt>{group.title}</dt>

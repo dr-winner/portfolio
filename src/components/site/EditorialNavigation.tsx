@@ -36,7 +36,7 @@ export function EditorialFooter() {
               <span aria-hidden="true">RW</span> drWinner
             </Link>
             <p>Richard Winner Duvor</p>
-            <p>Application security · Web &amp; API pentesting</p>
+            <p>Application, AI &amp; Cloud Security · Web &amp; API Pentesting</p>
           </div>
           <div className="foot-group">
             <p>Portfolio</p>

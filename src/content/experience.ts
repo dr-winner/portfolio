@@ -1,5 +1,5 @@
 export type TimelineEntry = {
-  group: "security" | "engineering";
+  group: "security" | "community";
   period: string;
   title: string;
   org: string;
@@ -39,36 +39,7 @@ export const experience: TimelineEntry[] = [
     tags: ["LLM evaluation"],
   },
   {
-    group: "engineering",
-    period: "Feb 2025 to present",
-    title: "Frontend Engineer",
-    org: "Synchora Health",
-    description:
-      "Implements role-based access in the UI so authenticated staff see only the views and actions for their role. Validates form inputs in patient and staff workflows.",
-    tags: [],
-    current: true,
-  },
-  {
-    group: "engineering",
-    period: "Oct 2025 to Oct 2026",
-    title: "Frontend Designer",
-    org: "Gigsama",
-    description:
-      "Designed interfaces in Figma and built them in Next.js, React and Tailwind CSS. Integrated a third-party CMS and blog management system into an application.",
-    tags: [],
-  },
-  {
-    group: "engineering",
-    period: "Jul 2025 to present",
-    title: "Freelance IT Consultant & Web Developer",
-    org: "Self-employed",
-    description:
-      "Builds and deploys web applications for small businesses, and manages client accounts, backups and access controls. Advises small businesses on cloud readiness, network setup and baseline security, and performs technical security checks and system hardening.",
-    tags: [],
-    current: true,
-  },
-  {
-    group: "engineering",
+    group: "community",
     period: "Feb 2024 to Dec 2024",
     title: "Regional Ambassador",
     org: "ICP Ghana (Internet Computer)",

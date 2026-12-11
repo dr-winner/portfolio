@@ -5,7 +5,7 @@ import { portfolioMetaTitle } from "@/content/site";
 export const alt = portfolioMetaTitle;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-const roleLines = ["Application security", "Web & API pentesting"];
+const roleLines = ["Application, AI & Cloud", "Security Engineer"];
 
 export default async function Image() {
   return new ImageResponse(
@@ -70,7 +70,7 @@ export default async function Image() {
             textTransform: "uppercase",
           }}
         >
-          <div>Security roles · Freelance testing &amp; Next.js</div>
+          <div>Web &amp; API pentesting · AI agents · AWS</div>
         </div>
       </div>
     ),

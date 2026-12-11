@@ -1,12 +1,12 @@
 export const site = {
   name: "Richard Winner Duvor",
   handle: "dr-winner",
-  headline: "Application Security",
+  headline: "Application, AI & Cloud Security Engineer",
   headlineSub: "Web & API Pentesting",
-  shortTitle: "Richard · Application Security & Pentesting",
+  shortTitle: "Richard · Application, AI & Cloud Security",
   availability:
-    "Open to application/product security and pentesting roles, plus freelance work.",
-  availabilityShort: "Open to security roles and freelance projects.",
+    "Open to application security, AI security, cloud security and pentesting roles, remote or in Accra.",
+  availabilityShort: "Open to security engineering and pentesting roles.",
   email: "duvorrichardwinner@gmail.com",
   emailSubject: "Work with Richard",
   url: "https://duvorrichardwinner.me",
@@ -28,8 +28,8 @@ export const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.em
 export const cvHref = "/cv.pdf";
 export const cvDownloadName = "Richard-Winner-Duvor-AppSec-CV.pdf";
 
-export const portfolioHeadline = "Application security engineer who also builds";
-export const portfolioSubline = "I pentest web apps and APIs and understand how they’re built. Open to security roles and freelance security or Next.js/Supabase projects.";
-export const portfolioMetaTitle = `${site.name} | Application Security & Web/API Pentesting`;
-export const portfolioMetaDescription = "Application security engineer open to application security, product security and pentesting roles. Freelance web/API testing and Next.js/Supabase projects.";
+export const portfolioHeadline = "Application, AI & Cloud Security Engineer";
+export const portfolioSubline = "I test web apps, APIs, AI agents and AWS environments for the bugs that leak data, then work out the fix in code. Open to security engineering and pentesting roles.";
+export const portfolioMetaTitle = `${site.name} | Application, AI & Cloud Security Engineer`;
+export const portfolioMetaDescription = "I test web apps, APIs, AI agents and AWS environments for the bugs that leak data, then work out the fix in code. Open to security engineering and pentesting roles.";
 export const sampleDeliverableHref = "/work/healthcare-portal-pentest-lab#sample-deliverable";

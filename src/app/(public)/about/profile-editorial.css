@@ -355,7 +355,3 @@
 @media (max-width: 730px) {
   .profile-editorial .profile-card-grid { grid-template-columns: 1fr; }
 }
-
-@media (min-width: 731px) {
-  .profile-editorial .profile-contact-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
