@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { contactTopics, draftHref } from "@/content/contact-topics";
 import { CopyEmail } from "@/components/site/CopyEmail";
-import { cvDownloadName, cvHref, portfolioHeadline, portfolioSubline, mailto, sampleDeliverableHref, site } from "@/content/site";
+import { portfolioHeadline, mailto, sampleDeliverableHref, site } from "@/content/site";
 import {
   personSchema,
   profilePageSchema,
@@ -81,8 +81,13 @@ export default async function HomePage({
       </a>
       <EditorialHeader />
       <main id="main" tabIndex={-1}>
-        <div className="hero-surface">
-          <section className="wrap hero" aria-labelledby="hero-title">
+        <section className="hero-surface" data-enter="" aria-labelledby="hero-title">
+          <svg className="hero-contours" aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="none">
+            {Array.from({ length: 34 }, (_, i) => (
+              <path key={i} d={`M280 ${760 + i * 4} Q590 ${730 - i * 9} 860 ${560 + i * 4} T1490 ${90 + i * 16}`} />
+            ))}
+          </svg>
+          <div className="wrap hero">
             <div className="hero-intro">
               <p className="hero-byline" aria-label={site.name}>
                 {site.name.split(" ").map((word, index) => (
@@ -96,40 +101,42 @@ export default async function HomePage({
                   </Fragment>
                 ))}
               </p>
-              <h1 id="hero-title">{portfolioHeadline}</h1>
-              <p className="hero-copy">{portfolioSubline}</p>
+              <h1 id="hero-title">
+                {portfolioHeadline.map((line, index) => (
+                  <span key={line}>{index > 0 && " "}{line}</span>
+                ))}
+              </h1>
+              <p className="hero-copy">
+                I test web apps, APIs, AI agents and AWS environments for security flaws, then help teams fix them in code.
+              </p>
               <div className="actions">
-                <a className="primary" href="#contact">
-                  Work with me{" "}
-                  <span aria-hidden="true">
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className="button-icon"
-                    >
-                      <path
-                        d="M3 3l10 10M13 5v8H5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
+                <a className="primary" href="#work">
+                  View my work
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" className="button-icon">
+                    <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </a>
-                <a className="hero-download" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
+                <a className="hero-secondary" href="#contact">
+                  Work with me
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 4l12 12M5 16h11V5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               </div>
               <div className="hero-credentials">
-                <Link href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
+                <Link href={sampleDeliverableHref}>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 2h8l4 4v12H4zM11 2v5h5M7 10h6m-6 4h4" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" />
+                  </svg>
+                  See sample report <span aria-hidden="true">↗</span>
+                </Link>
               </div>
             </div>
             <div className="hero-demo">
               <TrustDiagram />
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
         <HomeServices />
         <HomeSelectedWork />
         <section
@@ -148,10 +155,10 @@ export default async function HomePage({
             </div>
             <div>
               <p>
-                Most of the bugs that matter sit where an application decides who gets what: broken object level authorization on APIs, prompt injection in tool-using agents, or overly broad permissions in AWS.
+                I focus on who can access data and who can take action. That might mean checking whether an API exposes another account’s records or whether an AI agent can approve a refund.
               </p>
               <p>
-                I test systems the way an attacker approaches them, then write findings a team can act on right away: why it matters, what to change in code, and how to verify the fix holds.
+                My reports show the impact, the code that needs to change and how to verify the fix.
               </p>
               <p>
                 <Link className="plain about-link" href="/about">

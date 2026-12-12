@@ -3,9 +3,21 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const stages = [
-  { key: "request", label: "Request", result: "Request proposed" },
-  { key: "policy", label: "Policy", result: "Refund blocked" },
-  { key: "evidence", label: "Evidence", result: "Denial logged" },
+  {
+    key: "request", label: "Request", result: "Request proposed",
+    title: "The agent requests a refund.",
+    text: "A support assistant sends a refund request to the server for approval.",
+  },
+  {
+    key: "policy", label: "Policy", result: "Refund blocked",
+    title: "The server blocks the refund.",
+    text: "The policy gate checks the caller’s permissions and finds the required approval is missing.",
+  },
+  {
+    key: "evidence", label: "Evidence", result: "Denial logged",
+    title: "The audit log records the denial.",
+    text: "The team can review the decision in the log. No money changed hands.",
+  },
 ] as const;
 
 export function TrustDiagram() {
@@ -14,7 +26,6 @@ export function TrustDiagram() {
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
-  const [runs, setRuns] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -70,14 +81,13 @@ export function TrustDiagram() {
       setAnnouncement("Demo paused. Choose a stage or play it again.");
       return;
     }
-    setRuns((count) => count + 1);
     setStage(0);
     setAnnouncement("Step one: the AI agent proposes a refund.");
     setMode("manual");
   }
 
   function pauseOnStageFocus() {
-    if (mode === "auto") setMode("paused");
+    setMode("paused");
   }
 
   function selectStage(index: number) {
@@ -132,63 +142,55 @@ export function TrustDiagram() {
         </button>
       </div>
       <figure className="blueprint">
-        <svg viewBox="0 0 560 304" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 560 328" aria-hidden="true" focusable="false">
           <defs>
-            <pattern id="trust-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24 0H0v24" fill="none" stroke="#93a8ff" strokeOpacity=".15" />
+            <pattern id="trust-grid" width="56" height="28" patternUnits="userSpaceOnUse">
+              <path d="M0 14 28 0l28 14-28 14Z" fill="none" stroke="#9bbaff" strokeOpacity=".14" />
             </pattern>
-            <linearGradient id="trust-card" x2="0" y2="1">
-              <stop stopColor="#21366d" />
-              <stop offset="1" stopColor="#121d43" />
+            <linearGradient id="trust-side">
+              <stop stopColor="#18368e" />
+              <stop offset=".48" stopColor="#386af2" />
+              <stop offset=".51" stopColor="#173dba" />
+              <stop offset="1" stopColor="#0d216b" />
             </linearGradient>
+            <linearGradient id="trust-face" x2=".8" y2="1">
+              <stop stopColor="#639fff" />
+              <stop offset=".5" stopColor="#2951d9" />
+              <stop offset="1" stopColor="#13297b" />
+            </linearGradient>
+            <linearGradient id="trust-active" x2=".8" y2="1">
+              <stop stopColor="var(--stage-color)" />
+              <stop offset="1" stopColor="var(--stage-color)" stopOpacity=".13" />
+            </linearGradient>
+            <path id="trust-plate" d="M-113 -4 -9 -56Q0 -61 9 -56L113 -4Q121 0 113 4L9 56Q0 61 -9 56L-113 4Q-121 0 -113 -4Z" />
           </defs>
-          <path d="M0 0h560v304H0z" fill="url(#trust-grid)" />
-          <g fontFamily="monospace">
-            <text x="24" y="34" fill="#d6e0ff" fontSize="13" letterSpacing="1.4">
-              REFUND AUTHORIZATION
-            </text>
-            <rect x="191" y="73" width="178" height="167" rx="13" fill="#192855" fillOpacity=".58"
-              stroke="#829bff" strokeOpacity=".85" strokeDasharray="5 5" />
-            <rect className="trace-boundary" x="191" y="73" width="178" height="167" rx="13" pathLength="1" />
-            <path d="M213 73h134" stroke="#192855" strokeWidth="16" />
-            <text x="280" y="78" textAnchor="middle" fill="#bdcdff" fontSize="12" letterSpacing=".8">
-              TRUST BOUNDARY
-            </text>
-            <g fill="none" stroke="#b0c1ff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M164 158h47m-7-6 7 6-7 6" />
-              <path d="M349 158h47m-7-6 7 6-7 6" strokeDasharray="3 4" />
-            </g>
+          <rect width="560" height="328" fill="url(#trust-grid)" />
+          <g fill="none" stroke="#93b6ff" strokeOpacity=".58" strokeDasharray="3 5">
+            <use href="#trust-plate" transform="translate(280 232) scale(1.27)" />
+            <path d="M163 78v152m234-152v152M280 15v288" />
           </g>
           {[
-            { label: "AI agent", detail: "Refund request", x: 96, icon: "M-13-9h26v16H0l-7 5V7h-6z M-7-3h14M-7 2h9" },
-            { label: "Policy gate", detail: stage >= 1 ? "Access denied" : "Awaiting request", x: 280, icon: "M0-14 12-9v9c0 7-5 11-12 14C-7 11-12 7-12 0v-9z M-4-2l8 8m0-8-8 8" },
-            { label: "Audit log", detail: stage === 2 ? "Denial recorded" : "Awaiting decision", x: 464, icon: "M-9-14H3l6 6v22H-9z M3-14v6h6M-4-1h8m-8 6h8" },
-          ].map(({ label, detail, x, icon }, index) => (
-            <g key={label} transform={`translate(${x} 158)`} className="trust-node" data-active={stage === index}>
-              <rect className="trust-node-card" x="-72" y="-52" width="144" height="104" rx="8" fill="url(#trust-card)" />
-              <path className="trust-node-icon" d={icon} transform="translate(0 -24)" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              <text y="15" textAnchor="middle" fill="#f0f4ff" fontSize="17" fontWeight="650">{label}</text>
-              <text y="35" textAnchor="middle" fill="#c6d3fb" fontSize="13">{detail}</text>
+            { label: "Audit log", x: 24, y: 228, index: 2, icon: "M-16-21h22l10 10v32h-32zM5-21v12h11M-8 0H8M-8 9H5" },
+            { label: "Policy gate", x: 536, y: 153, index: 1, icon: "M0-25 21-17v15Q21 14 0 25-21 14-21-2v-15zM-8-1l6 6 11-11" },
+            { label: "AI agent", x: 24, y: 78, index: 0, icon: "M-18-18h36v36h-36zM-8-8H8V8H-8zM-9-26v8m9-8v8m9-8v8M-9 18v8m9-8v8m9-8v8M-26-9h8m-8 9h8m-8 9h8M18-9h8m-8 9h8m-8 9h8" },
+          ].map(({ label, x, y, index, icon }) => (
+            <g key={label} transform={`translate(280 ${y})`} className="trust-layer" data-active={stage === index}>
+              <path d="M-117 0v13q0 2 4 4L-9 69q9 5 18 0l104-52q4-2 4-4V0Z" fill="url(#trust-side)" stroke="#81a9ff" />
+              <use href="#trust-plate" fill="url(#trust-face)" stroke="#b6d4ff" strokeWidth="1.5" />
+              <use href="#trust-plate" className="layer-highlight" fill="url(#trust-active)" stroke="currentColor" strokeWidth="2" />
+              <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+                <use href="#trust-plate" transform="scale(.87)" strokeDasharray="2 5" opacity=".75" />
+                <path className="layer-icon" transform={`matrix(1 .5 -1 .5 0 ${index === 0 ? 0 : 17})`} d={icon} strokeWidth="2.6" />
+                <path d="M-101 14l4 2m5 2.5 4 2m5 2.5 4 2M67 31l32-16" strokeWidth="2.6" />
+                <path d={index === 1 ? "M117 0h22l20 20h97" : "M-117 0h-22l-20 20h-97"} />
+              </g>
+              <circle cx={index === 1 ? 117 : -117} r="4" fill="currentColor" />
+              <text x={x - 280} y="9" textAnchor={index === 1 ? "end" : "start"} fill="currentColor" fontWeight="550" fontSize="18">{label}</text>
             </g>
           ))}
-          <g className="trace-event" key={`${stage}-${runs}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {stage === 0 && <path className="trace-packet" d="M54 220h84" pathLength="1" />}
-            {stage === 1 && (
-              <>
-                <path className="trace-packet" d="M170 158h36" pathLength="1" />
-                <path className="trace-stop" d="M207 148v20" />
-                <path className="trace-stop" d="M258 222h44" />
-              </>
-            )}
-            {stage === 2 && <path className="trace-packet" d="M354 158h38m-6-5 6 5-6 5" pathLength="1" />}
-          </g>
         </svg>
-        <figcaption className="mono chart-caption">
-          {stages[stage].result}
-        </figcaption>
-        <span id="step-count" className="mono chart-count">
-          {String(stage + 1).padStart(2, "0")} / 03
-        </span>
+        <figcaption className="mono chart-caption">{stages[stage].result}</figcaption>
+        <span className="mono chart-count">0{stage + 1} / 03</span>
       </figure>
       <div className="trace-progress" aria-hidden="true">
         {stages.map(({ key }, index) => (
@@ -218,50 +220,22 @@ export function TrustDiagram() {
           </button>
         ))}
       </div>
-      <div
-        className="state"
-        role="tabpanel"
-        onFocus={pauseOnStageFocus}
-        tabIndex={0}
-        id="stage-request"
-        aria-labelledby="tab-request"
-        hidden={stage !== 0}
-      >
-        <h2>The assistant proposes an action.</h2>
-        <p>
-          A fictional support assistant suggests issuing a refund. A suggestion
-          is not permission to move money.
-        </p>
-      </div>
-      <div
-        className="state"
-        role="tabpanel"
-        onFocus={pauseOnStageFocus}
-        tabIndex={0}
-        id="stage-policy"
-        aria-labelledby="tab-policy"
-        hidden={stage !== 1}
-      >
-        <h2>The server makes the decision.</h2>
-        <p>
-          It checks the caller’s role, account scope, and approval. The policy
-          blocks this request before any refund runs.
-        </p>
-      </div>
-      <div
-        className="state"
-        role="tabpanel"
-        onFocus={pauseOnStageFocus}
-        tabIndex={0}
-        id="stage-evidence"
-        aria-labelledby="tab-evidence"
-        hidden={stage !== 2}
-      >
-        <h2>The record shows what happened.</h2>
-        <p>
-          The audit log records the denial. Only the decision reaches the log;
-          no refund is issued.
-        </p>
+      <div className="stage-panels">
+        {stages.map(({ key, title, text }, index) => (
+          <div
+            key={key}
+            className="state"
+            role="tabpanel"
+            onFocus={pauseOnStageFocus}
+            tabIndex={0}
+            id={`stage-${key}`}
+            aria-labelledby={`tab-${key}`}
+            inert={stage !== index}
+          >
+            <strong>{title}</strong>
+            <p>{text}</p>
+          </div>
+        ))}
       </div>
       <noscript>
         <p className="noscript">

@@ -28,7 +28,7 @@ export const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.em
 export const cvHref = "/cv.pdf";
 export const cvDownloadName = "Richard-Winner-Duvor-AppSec-CV.pdf";
 
-export const portfolioHeadline = "Application, AI & Cloud Security Engineer";
+export const portfolioHeadline = ["Application, AI", "& Cloud Security", "Engineer"] as const;
 export const portfolioSubline = "I test web apps, APIs, AI agents and AWS environments for the bugs that leak data, then work out the fix in code. Open to security engineering and pentesting roles.";
 export const portfolioMetaTitle = `${site.name} | Application, AI & Cloud Security Engineer`;
 export const portfolioMetaDescription = "I test web apps, APIs, AI agents and AWS environments for the bugs that leak data, then work out the fix in code. Open to security engineering and pentesting roles.";

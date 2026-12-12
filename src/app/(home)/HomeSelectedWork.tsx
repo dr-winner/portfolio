@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const cases = [
   {
-    id: "01", theme: "design", field: "AI / LLM Security",
+    id: "01", theme: "design", field: "AI / LLM Security", type: "Independent AI security lab",
     title: "LLM & Tool-Using Agent Security Lab",
     summary: "Five OWASP LLM Top 10 attack paths tested against vulnerable and hardened builds of a RAG and tool-calling agent, with automated tests proving each fix.",
     proof: "5 test scenarios", href: "/work/llm-agent-security-lab",
@@ -15,7 +15,7 @@ const cases = [
     proof: "Sample deliverable", href: "/work/healthcare-portal-pentest-lab#sample-deliverable",
   },
   {
-    id: "03", theme: "cloud", field: "Cloud Detection",
+    id: "03", theme: "cloud", field: "Cloud Detection", type: "Independent AWS lab",
     title: "AWS Threat Detection as Code",
     summary: "Six EventBridge detection rules defined in Terraform for high-risk AWS activity, mapped to MITRE ATT&CK and scanned with Checkov in CI.",
     proof: "6 detections", href: "/work/aws-threat-detection-as-code",
@@ -61,12 +61,12 @@ function CaseArrow() {
 
 export function HomeSelectedWork() {
   return (
-    <section id="work" className="wrap section work-showcase" aria-labelledby="work-title">
+    <section id="work" className="wrap section home-work" aria-labelledby="work-title">
       <span id="selected-work" />
       <p className="mono section-kicker">03 / Selected work</p>
       <div className="sect-head">
         <div>
-          <h2 className="heading" id="work-title">The work.</h2>
+          <h2 className="heading" id="work-title">Security case studies.</h2>
           <p className="work-deck">Independent security labs and an authorised training assessment covering AI agents, web and API pentesting, and AWS threat detection.</p>
         </div>
         <Link className="work-index-link" href="/work">Full work index <CaseArrow /></Link>
@@ -80,7 +80,7 @@ export function HomeSelectedWork() {
               <span className="case-art-proof mono">{project.proof}</span>
             </div>
             <div className="case-info">
-              {"type" in project && <p className="mono case-type">{project.type}</p>}
+              <p className="mono case-type">{project.type}</p>
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
               <div className="case-links">
