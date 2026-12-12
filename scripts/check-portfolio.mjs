@@ -12,9 +12,12 @@ async function get(path) {
 const sitemap = await (await get("/sitemap.xml")).text();
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url));
 assert(pages.length, "No public pages found");
-for (const path of ["/", "/work", "/about", "/contact", "/academy", "/security", "/release-room", "/merge-room"]) {
+for (const path of ["/", "/work", "/about", "/contact", "/security", "/release-room", "/merge-room"]) {
   assert(pages.some((page) => page.pathname === path), path + " missing from sitemap");
 }
+
+assert(!pages.some((page) => page.pathname.startsWith("/academy")), "Academy must stay out of the sitemap");
+pages.push(new URL("/academy", pages[0]));
 
 const images = new Set();
 for (const page of pages) {
@@ -26,7 +29,8 @@ for (const page of pages) {
   );
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, page.pathname + " heading");
-  assert(tags.description && !tags.robots?.includes("noindex"), page.pathname + " indexing");
+  assert(tags.description, page.pathname + " missing description");
+  assert.equal(tags.robots?.includes("noindex"), page.pathname === "/academy", page.pathname + " indexing");
   for (const url of [canonical, tags["og:url"]]) {
     assert(url && new URL(url).href === page.href, page.pathname + " wrong canonical or share URL");
   }

@@ -63,7 +63,6 @@
   scroll-margin-top: 1.15rem;
 }
 .academy-welcome .aw-join p { margin-top: .42rem; }
-.academy-welcome .aw-footer { padding: 1.35rem 0 1.7rem; color: var(--aw-muted); font-size: .81rem; }
 .academy-welcome :is(a,button,input):focus-visible { outline: 3px solid var(--aw-blue); outline-offset: 3px; }
 @media (max-width: 660px) {
   .academy-welcome .aw-practice ol { grid-template-columns: minmax(0,1fr); }

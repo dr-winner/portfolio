@@ -346,3 +346,16 @@
 .academy-shell .ac-workbench .scale-btn-back:hover { background:#e6ecff; }
 .academy-shell .ac-workbench .scale-btn-next { background:#213fdd; color:white; border-color:transparent; }
 .academy-shell .ac-workbench .scale-btn-next:hover { background:#142da9; }
+
+.academy-shell .academy-mast {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+  min-height:clamp(64px,6vw,78px);
+  font-size:clamp(.79rem,2.5vw,.94rem);
+}
+.academy-shell .academy-mast a { display:inline-flex; align-items:center; min-height:44px; gap:5px; }
+.academy-shell .academy-mast .editorial-wordmark { font-size:clamp(.96rem,4vw,1.25rem); gap:7px; }
+.academy-shell .academy-mast .editorial-cv { padding-inline:9px; }

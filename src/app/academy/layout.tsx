@@ -1,4 +1,4 @@
-import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
+import Link from "next/link";
 import type { Metadata } from "next";
 import "./academy-theme.css";
 import "./academy-editorial.css";
@@ -27,9 +27,22 @@ export default function AcademyLayout({ children }: { children: React.ReactNode 
       className="academy-shell antialiased"
     >
       <a href="#main" className="skip-link">Skip to content</a>
-      <EditorialHeader />
+      <header className="editorial-header">
+        <div className="editorial-container academy-mast">
+          <Link className="aw-brand" href="/academy">
+            <span className="editorial-wordmark"><span aria-hidden="true">RW</span> drWinner Academy</span>
+          </Link>
+          <Link className="editorial-cv" href="/academy/access">Access <span aria-hidden="true">↗</span></Link>
+        </div>
+      </header>
       {children}
-      <EditorialFooter />
+      <footer className="editorial-footer">
+        <div className="editorial-container academy-mast">
+          <Link href="/academy#program">Program</Link>
+          <Link href="/academy#admission">Enrollment</Link>
+          <a href="#main">Back to top ↑</a>
+        </div>
+      </footer>
     </div>
   );
 }

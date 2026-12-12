@@ -8,7 +8,6 @@ import { hasAcademySession } from "@/lib/academy-member";
 import "./academy-welcome.css";
 
 export const metadata = {
-  robots: { index: true, follow: true },
   ...pageMetadata(
     "academy",
     "Start with a month of beginner cybersecurity, then learn application security through guided lab work on web apps, APIs, and AI features.",

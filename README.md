@@ -21,7 +21,9 @@ Open `http://localhost:3000`.
 | `npm run build` | Production build (`next build`). |
 | `npm run start` | Production server after a build. |
 | `npm run lint` | Runs `next lint`. |
-| `npm test` | Runs the OWASP LLM Top 10 security regression test suite (`src/lab/llm-agent-security/engine.test.ts`). |
+| `npm test` | Runs portfolio and Academy regression tests. The database integration test requires a dedicated local test database. |
+| `node scripts/check-portfolio.mjs` | Checks the running site’s headings, indexing, canonical URLs, and share images. Pass an origin to check a deployment. |
+| `node scripts/check-academy-access.mjs http://127.0.0.1:3000` | Checks Academy entry, member redirects, and separation of private lesson content in the production build. |
 
 ## Content structure
 
@@ -34,13 +36,12 @@ Public content is versioned directly in [`src/content/`](./src/content):
 - [`src/content/certifications.ts`](./src/content/certifications.ts) — earned certifications and active training.
 - [`src/content/skills.ts`](./src/content/skills.ts) — grouped AppSec, AI/LLM security, cloud detection, and tooling skills.
 - [`src/content/writeups.ts`](./src/content/writeups.ts) — write-ups index. Drafts stay off the site. A published entry is listed at `/writing`.
-- [`src/lab/llm-agent-security/`](./src/lab/llm-agent-security) — deterministic RAG & tool-using agent security lab engine and OWASP LLM Top 10 regression test suite.
 - [`public/cv.pdf`](./public/cv.pdf) — downloadable CV served with `Content-Disposition: inline; filename="Richard-Winner-Duvor-AppSec-CV.pdf"`.
 
 ## Security posture
 
 - Per-request CSP nonces and strict response headers in [`src/middleware.ts`](./src/middleware.ts) and [`next.config.mjs`](./next.config.mjs).
-- No runtime database, public write endpoints, file upload surface, or exposed admin routes (`/admin` and `/studio` return 404 with `noindex`).
+- The [Academy](./docs/academy-access.md) uses PostgreSQL for enrollment and approval. Its public entry is linked from the portfolio footer. Lessons and administration require separate signed sessions.
 - Disclosure policy published at `/security` and `/.well-known/security.txt`.
 
 ## Deploy on Vercel
