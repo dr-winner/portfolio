@@ -38,9 +38,9 @@ export function CertificationCard() {
           <ul className="mt-5 flex flex-col gap-4">
             {group.items.map((item) => (
               <li key={item.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--line)] pt-4 first:border-t-0 first:pt-0">
-                <span className="min-w-0">
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {item.link ? (
-                    <a href={item.link} target="_blank" rel="noreferrer" className="link-sweep -my-2 inline-flex min-h-11 items-center text-[13.5px] text-[var(--fg)] no-underline hover:text-[var(--signal)]">
+                    <a href={item.link} target="_blank" rel="noreferrer" className="link-sweep inline-flex max-w-full min-h-11 items-center text-[13.5px] text-[var(--fg)] no-underline hover:text-[var(--signal)]">
                       {item.name}
                     </a>
                   ) : (

@@ -21,11 +21,6 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export function WorkIndex() {
   const router = useRouter();
-  /* Filter state lives here, not in useSearchParams(): that hook suspends
-     the prerender, so the whole index only mounted after hydration and
-     shoved the footer down late (the one layout shift on this page). A
-     mount effect reads the search string directly and honours a shareable
-     ?tag= link without making the page stream. */
   const [active, setActive] = useState<"all" | WorkFilter>("all");
 
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -35,7 +30,7 @@ export function WorkIndex() {
 
   const featured = work.filter((item) => item.kind === "case-study");
   const labs = work.filter((item) => item.kind === "lab");
-  const archive = work.filter((item) => item.kind === "archive");
+  const archive = work.filter((item) => item.kind === "archive" && visible(item.filters));
 
   function visible(filters: WorkFilter[]) {
     return active === "all" || filters.includes(active);
@@ -44,7 +39,7 @@ export function WorkIndex() {
   const shownCount =
     featured.filter((item) => visible(item.filters)).length +
     labs.filter((item) => visible(item.filters)).length +
-    (active === "all" ? archive.length : 0);
+    archive.length;
 
   /* ── Filter chip pill: one measured highlight that slides between chips ── */
   const placePill = useCallback(() => {
@@ -71,16 +66,26 @@ export function WorkIndex() {
   /* Deep link support: honour a shareable ?tag= on arrival. Runs after
      hydration, so the prerendered page stays complete and static. */
   useEffect(() => {
-    const tag = new URLSearchParams(window.location.search).get("tag");
-    if (tag && chips.some((chip) => chip.id === tag)) setActive(tag as WorkFilter);
+    function syncTag() {
+      const tag = new URLSearchParams(window.location.search).get("tag");
+      setActive(chips.find((chip) => chip.id === tag)?.id ?? "all");
+    }
+    syncTag();
+    window.addEventListener("popstate", syncTag);
+    return () => window.removeEventListener("popstate", syncTag);
   }, []);
 
   /* Pill position is measured pre-paint (useLayoutEffect) so the highlight
      never paints unpositioned or flashes at the top-left corner. */
   useLayoutEffect(() => {
     placePill();
+    const observer = new ResizeObserver(placePill);
+    chipsRef.current?.querySelectorAll("button").forEach((button) => observer.observe(button));
     window.addEventListener("resize", placePill);
-    return () => window.removeEventListener("resize", placePill);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", placePill);
+    };
   }, [active, placePill]);
 
   /* ── FLIP: items that survive a filter change slide to their new slot ──── */
@@ -115,15 +120,18 @@ export function WorkIndex() {
         const dx = Math.round(from.left - to.left);
         const dy = Math.round(from.top - to.top);
         if (dx || dy) {
-          el.animate(
-            [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
-            { duration: 320, easing: EASE },
-          );
+          el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+            duration: 320,
+            easing: EASE,
+          });
         }
       } else {
         const delay = Math.min(entering++ * 55, 220);
         el.animate(
-          [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "none" },
+          ],
           { duration: 380, delay, easing: EASE, fill: "backwards" },
         );
       }
@@ -133,7 +141,12 @@ export function WorkIndex() {
   return (
     <div ref={rootRef} className="flex flex-col gap-16">
       <div className="flex flex-col gap-4 border-y border-[var(--line)] py-4 sm:flex-row sm:items-center sm:justify-between">
-        <div ref={chipsRef} className="work-filters relative flex flex-wrap gap-1.5" role="group" aria-label="Filter work by discipline">
+        <div
+          ref={chipsRef}
+          className="work-filters relative flex flex-wrap gap-1.5"
+          role="group"
+          aria-label="Filter work by discipline"
+        >
           <span
             aria-hidden
             data-pill
@@ -167,7 +180,10 @@ export function WorkIndex() {
       {featured.some((item) => visible(item.filters)) ? (
         <section aria-labelledby="work-featured">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 id="work-featured" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
+            <h2
+              id="work-featured"
+              className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]"
+            >
               Case studies
             </h2>
             <span className="font-mono text-[10.5px] text-[var(--fg-subtle)]">
@@ -199,7 +215,9 @@ export function WorkIndex() {
                       </p>
 
                       {item.writeupHref && item.outcome && (
-                        <p className="mt-3 max-w-[54ch] text-[13.5px] text-[var(--fg-muted)]"><strong>Takeaway:</strong> {item.outcome}</p>
+                        <p className="mt-3 max-w-[54ch] text-[13.5px] text-[var(--fg-muted)]">
+                          <strong>Takeaway:</strong> {item.outcome}
+                        </p>
                       )}
                       <div className="mt-5 flex flex-wrap gap-1.5">
                         {item.tags.slice(0, 4).map((t) => (
@@ -212,12 +230,12 @@ export function WorkIndex() {
                         ))}
                       </div>
 
-                      {!item.writeupHref && (
-                        <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-muted)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
-                          Read the case study
-                          <span aria-hidden className="arrow-shift">→</span>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-muted)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
+                        Read the case study
+                        <span aria-hidden className="arrow-shift">
+                          →
                         </span>
-                      )}
+                      </span>
                     </div>
 
                     <div className="card-diagram-wrap flex min-w-0 items-center rounded-[16px] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface-2)_62%,transparent)] p-4 lg:w-[320px] lg:shrink-0">
@@ -234,15 +252,19 @@ export function WorkIndex() {
                 return (
                   <li key={item.slug} data-flip={`case-${item.slug}`} className="min-w-0">
                     <SpotlightCard className="panel console-card overflow-hidden">
-                      {item.writeupHref ? (
-                        <div className={bodyClass}>{body}</div>
-                      ) : (
-                        <Link href={`/work/${item.slug}`} className={bodyClass}>{body}</Link>
-                      )}
+                      <Link href={`/work/${item.slug}`} className={bodyClass}>
+                        {body}
+                      </Link>
                       {item.writeupHref && (
                         <div className="case-source-links flex min-h-11 flex-wrap items-center gap-x-6 border-t border-[var(--line)] px-[clamp(20px,3vw,32px)] text-sm">
-                          <Link className="inline-flex min-h-11 items-center underline" href={item.writeupHref}>Read the write-up</Link>
-                          {item.repo && <a className="inline-flex min-h-11 items-center underline" href={item.repo}>View repo</a>}
+                          <Link className="inline-flex min-h-11 items-center underline" href={item.writeupHref}>
+                            Read the write-up
+                          </Link>
+                          {item.repo && (
+                            <a className="inline-flex min-h-11 items-center underline" href={item.repo}>
+                              View repo
+                            </a>
+                          )}
                         </div>
                       )}
                     </SpotlightCard>
@@ -282,7 +304,9 @@ export function WorkIndex() {
                       </p>
                       <span className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-subtle)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--amber)]">
                         Open the lab
-                        <span aria-hidden className="arrow-shift">→</span>
+                        <span aria-hidden className="arrow-shift">
+                          →
+                        </span>
                       </span>
                     </Link>
                   </SpotlightCard>
@@ -292,7 +316,7 @@ export function WorkIndex() {
         </section>
       ) : null}
 
-      {active === "all" ? (
+      {archive.length > 0 ? (
         <section aria-labelledby="work-archive">
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="work-archive" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]">
@@ -305,11 +329,14 @@ export function WorkIndex() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {archive.map((item) => {
               const detailHref = item.sections.length ? `/work/${item.slug}` : undefined;
-              const archiveClass = "group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-5 no-underline transition-colors duration-[var(--dur-2)] hover:border-[var(--line-strong)]";
+              const archiveClass =
+                "group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-5 no-underline transition-colors duration-[var(--dur-2)] hover:border-[var(--line-strong)]";
               const inner = (
                 <>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-[14px] font-medium leading-snug text-[var(--fg)]">{item.title}</h3>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h3 className="min-w-0 [overflow-wrap:anywhere] text-[16px] font-medium leading-snug text-[var(--fg)]">
+                      {item.title}
+                    </h3>
                     <span className="shrink-0 font-mono text-[10.5px] text-[var(--fg-subtle)]">{item.year}</span>
                   </div>
                   <p className="mt-2 text-pretty text-[12.5px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
@@ -318,7 +345,9 @@ export function WorkIndex() {
                   {detailHref || item.link ? (
                     <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--fg-subtle)] transition-colors duration-[var(--dur-1)] group-hover:text-[var(--signal)]">
                       {detailHref ? "Read the case study" : "Live demo"}
-                      <span aria-hidden className="arrow-shift">{detailHref ? "→" : "↗"}</span>
+                      <span aria-hidden className="arrow-shift">
+                        {detailHref ? "→" : "↗"}
+                      </span>
                     </span>
                   ) : null}
                 </>
@@ -326,14 +355,11 @@ export function WorkIndex() {
               return (
                 <li key={item.slug} data-flip={`archive-${item.slug}`} className="min-w-0">
                   {detailHref ? (
-                    <Link href={detailHref} className={archiveClass}>{inner}</Link>
+                    <Link href={detailHref} className={archiveClass}>
+                      {inner}
+                    </Link>
                   ) : item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={archiveClass}
-                    >
+                    <a href={item.link} target="_blank" rel="noreferrer" className={archiveClass}>
                       {inner}
                     </a>
                   ) : (

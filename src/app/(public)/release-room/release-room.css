@@ -1,20 +1,8 @@
 .release-room {
-  --room-bg: #0b0d24;
-  --room-surface: #171d43;
   --room-text: #f7f8ff;
   --room-muted: #c2c9e5;
   --room-line: #a6b5fc38;
   --room-light: #d2ff6a;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--room-text);
-  background: radial-gradient(
-    ellipse at 74% 35%,
-    #222b86 0%,
-    #12163f 32%,
-    var(--room-bg) 72%
-  );
 }
 .release-room[data-verdict="full"] {
   --room-light: #ffbdaf;
@@ -22,28 +10,14 @@
 .release-room[data-verdict="hold"] {
   --room-light: #ffdc8c;
 }
-.release-room::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.24;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    103deg,
-    transparent 0 26px,
-    #b9c7ff20 27px 28px
-  );
-  mask-image: linear-gradient(100deg, transparent 38%, #000);
+.release-room .release-stage { color: var(--room-text); }
+.release-room .release-lead, .release-room .release-bottom, .release-room .release-top {
+  --room-muted: #464e61;
+  --room-text: #101529;
+  --room-line: #afbadb;
+  --room-light: var(--editorial-blue);
 }
-.release-room :focus-visible {
-  outline: 2px solid var(--room-light);
-  outline-offset: 4px;
-}
-.release-inner {
-  width: min(calc(100% - 100px), 1320px);
-  margin-inline: auto;
-}
+.release-room .release-stage :focus-visible { outline-color: var(--room-light); }
 .release-top,
 .release-bottom {
   display: flex;
@@ -99,18 +73,18 @@
 .release-lead h1 {
   margin: 14px 0 22px;
   color: var(--room-text);
-  font-size: clamp(56px, 8vw, 124px);
-  line-height: 0.84;
-  font-weight: 760;
+  font-size: var(--mast-title);
+  line-height: 1.01;
+  font-weight: 600;
   letter-spacing: -0.078em;
 }
 .release-lead h1 em {
   display: block;
-  color: #adbcff;
+  color: var(--editorial-blue);
   font:
     italic 400 0.97em/.96 Georgia,
     serif;
-  letter-spacing: -0.087em;
+  letter-spacing: -.055em;
 }
 .release-intro {
   max-width: 34ch;
@@ -154,11 +128,11 @@
 .release-circuit {
   pointer-events: none;
   position: absolute;
-  inset: -4% -3% auto;
-  width: 106%;
+  inset: -4% 0 auto;
+  width: 100%;
   height: auto;
   z-index: -1;
-  color: var(--room-light);
+  color: #2f51cc;
   opacity: 0.94;
   mask-image: linear-gradient(#000 70%, transparent);
   transition: opacity 0.45s;
@@ -420,19 +394,13 @@
   }
 }
 @media (max-width: 960px) {
-  .release-inner {
-    width: calc(100% - 56px);
-  }
   .release-layout {
     gap: 28px;
   }
 }
 @media (max-width: 740px) {
-  .release-inner {
-    width: calc(100% - 36px);
-  }
   .release-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0,1fr);
     gap: 8px;
     min-height: 0;
   }
@@ -478,20 +446,7 @@
   }
 }
 
-/* The immersive chapter borrows the site's cobalt blueprint and sharper editorial rhythm. */
-.release-room {
-  background:
-    radial-gradient(ellipse at 80% 5%, #344cb3 0%, transparent 46%),
-    linear-gradient(120deg, #101539 13%, #172357 58%, #1b2874);
-}
-.release-room::before {
-  opacity: .7;
-  background:
-    linear-gradient(#adbfff21 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, #adbfff21 1px, transparent 1px) 0 0 / 24px 24px;
-}
-.release-layout { align-items: center; }
-.release-deck { border-color: #8395e78a; border-radius: 16px; }
+.release-deck { border-color: #8395e78a; border-radius: 16px; box-shadow: var(--mast-shadow); }
 .release-deck-bar { background: #0c1238; }
 .release-top { min-height: 64px; }
 .release-bottom { min-height: 64px; }

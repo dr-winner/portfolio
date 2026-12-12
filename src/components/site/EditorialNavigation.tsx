@@ -1,3 +1,4 @@
+import { NavigationLinks } from "./NavigationLinks";
 import Link from "next/link";
 import { cvDownloadName, cvHref, site } from "@/content/site";
 import { hasPublishedWriteups } from "@/content/writeups";
@@ -18,7 +19,7 @@ export function EditorialHeader() {
           <span aria-hidden="true">RW</span> drWinner
         </Link>
         <nav aria-label="Main navigation">
-          {pages.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          <NavigationLinks pages={pages} />
         </nav>
         <a className="editorial-cv" href={cvHref} download={cvDownloadName}>Download CV <span aria-hidden="true">↓</span></a>
       </div>
@@ -55,6 +56,7 @@ export function EditorialFooter() {
         </div>
         <div className="editorial-foot-tail">
           <div className="foot-experiments" aria-label="Experiments and learning">
+            <Link href="/merge-room">The Merge Room</Link>
             <Link href="/release-room">The 17:42 Release</Link>
             <Link href="/academy">Academy</Link>
           </div>

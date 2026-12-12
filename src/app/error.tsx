@@ -1,34 +1,30 @@
 "use client";
 
+import { Contours } from "@/components/site/Contours";
+import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
 import Link from "next/link";
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="relative flex min-h-[70vh] flex-col justify-center bg-[var(--bg)] px-[clamp(20px,5vw,64px)] text-[var(--fg)]">
-      <main className="mx-auto w-full max-w-[1280px] py-[var(--space-xl)]">
-        <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-[var(--fg-subtle)]">Runtime error</p>
-        <h1 className="mt-4 text-balance text-[length:var(--step-3)] leading-[var(--leading-tight)]">
-          This page failed to load.
-        </h1>
-        <p className="mt-3 max-w-[68ch] font-mono text-[13px] text-[var(--fg-muted)]">
-          Reference: {error.digest ?? "unavailable"}. Try again or return to the homepage.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="btn-sweep inline-flex h-11 items-center rounded-[6px] bg-[var(--signal)] px-5 font-medium text-[var(--on-signal)]"
-          >
-            Retry
-          </button>
-          <Link
-            href="/"
-            className="inline-flex h-11 items-center rounded-[6px] border border-[var(--line-strong)] px-5 font-medium text-[var(--fg)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
-          >
-            Back to home
-          </Link>
+    <div className="editorial-public">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <EditorialHeader />
+      <main id="main" tabIndex={-1} className="portfolio-surface grow">
+        <Contours />
+        <div className="editorial-container editorial-error">
+          <div>
+            <p className="error-label">Loading error</p>
+            <h1>This page couldn’t load.</h1>
+            <p>Try again or return to the homepage.</p>
+            <div className="error-actions">
+              <button type="button" onClick={reset}>Try again</button>
+              <Link href="/">Back home</Link>
+            </div>
+          </div>
+          <div className="error-diagram"><span>Reference</span><p>{error.digest ?? "Unavailable"}</p></div>
         </div>
       </main>
+      <EditorialFooter />
     </div>
   );
 }

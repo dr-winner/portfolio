@@ -90,7 +90,7 @@ export function AcademyAdminQueue({ initialRequests, emailLinks }: { initialRequ
           {rows.map((row) => {
             const date = new Date(row.createdAt);
             return (
-              <li key={row.id} className="grid gap-3 rounded-xl border border-[#cdd4ed] bg-white p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+              <li key={row.id} className="grid gap-3 rounded-xl border border-[#cdd4ed] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                 <div className="min-w-0">
                   <p className="break-all text-sm font-semibold">{row.email}</p>
                   <p className="mt-1 text-xs text-[#505976]">

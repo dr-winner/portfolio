@@ -1,92 +1,58 @@
-.writing-page {
-  padding-block: clamp(36px, 6vw, 84px) clamp(72px, 9vw, 128px);
-  color: #151516;
+.writing-page { padding-bottom: var(--mast-space); }
+.writing-intro {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: var(--mast-gap);
+  padding-block: var(--mast-space);
 }
-
-.writing-kicker {
-  color: #213fdd;
-  font: 650 0.7rem/1.45 var(--font-mono), ui-monospace, monospace;
-  letter-spacing: 0.12em;
+.writing-kicker, .writing-list time {
+  color: var(--editorial-blue);
+  font: 650 .72rem/1.5 var(--font-mono), monospace;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
-
-.writing-kicker a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.writing-kicker a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
+.writing-kicker a { display: inline-flex; align-items: center; min-height: 44px; }
+.writing-kicker a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .writing-page h1 {
-  max-width: 18em;
   margin-top: 14px;
-  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-  font-weight: 720;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
-  text-wrap: balance;
+  font-size: var(--mast-title);
+  font-weight: 600;
+  line-height: 1.01;
+  letter-spacing: -.055em;
 }
-
-.writing-list {
+.writing-intro > p { max-width: 38ch; color: #41485d; font-size: clamp(1.05rem,1.7vw,1.35rem); line-height: 1.55; }
+.writing-list { margin-top: clamp(24px,4vw,56px); }
+.writing-list li {
+  position: relative;
   display: grid;
-  max-width: 68ch;
-  margin-top: clamp(28px, 5vw, 56px);
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(145px, .3fr) 1fr;
+  gap: 16px;
+  padding: clamp(22px,3.5vw,48px);
+  border: 1px solid var(--editorial-line);
+  border-radius: 14px;
+  background: white;
 }
-
-.writing-list > li {
-  border-top: 1px solid #d6d4ce;
-  padding-block: 22px 26px;
+.writing-list li + li { margin-top: 16px; }
+.writing-list li:is(:hover,:focus-within) { border-color: var(--editorial-blue); box-shadow: var(--mast-shadow); }
+.writing-list time { padding-top: 6px; }
+.writing-list h2 { max-width: 36ch; font-size: clamp(1.6rem,3vw,2.5rem); font-weight:600; letter-spacing:-.04em; line-height:1.12; text-wrap:balance; }
+.writing-list a::after { content:""; position:absolute; inset:0; }
+.writing-list p { margin-top:14px; color:var(--editorial-muted); line-height:1.62; max-width:68ch; }
+.writing-action { display:inline-flex; color:var(--editorial-blue); margin-top:20px; font-weight:600; }
+.article-lead { padding-block:clamp(24px,4vw,50px) var(--mast-space); }
+.article-lead h1 { max-width: 26ch; font-size:clamp(2rem,5vw,4.4rem); line-height:1.06; text-wrap:balance; }
+.writing-article { max-width: 68ch; margin-top:clamp(28px,4vw,60px); }
+.writing-article nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:36px; padding-top:18px; border-top:1px solid var(--editorial-line); }
+.writing-article nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.writing-article h2 { margin-top:2rem; font-weight:600; font-size:1.65rem; line-height:1.18; }
+@media(max-width:700px) {
+  .writing-list li, .writing-intro { grid-template-columns:minmax(0,1fr); gap:16px; }
 }
-
-.writing-list time {
-  color: #62636c;
-  font: 650 0.72rem/1.45 var(--font-mono), ui-monospace, monospace;
-  letter-spacing: 0.08em;
+@media(prefers-reduced-motion:no-preference) {
+  .writing-list li { transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+  .writing-list li:hover { transform:translateY(-2px); }
 }
-
-.writing-list h2 {
-  margin-top: 8px;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 680;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.writing-list h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.writing-list h2 a:hover {
-  color: #213fdd;
-}
-
-.writing-list p {
-  margin-top: 10px;
-  color: #50525d;
-  font-size: 1.02rem;
-  line-height: 1.62;
-}
-
-.writing-article {
-  max-width: 68ch;
-}
-
-.writing-article .writing-kicker {
-  margin-bottom: 22px;
-}
-
-.writing-article h1 {
-  max-width: none;
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  line-height: 1.08;
-}
-
 .writing-article p {
   margin-top: 1.05em;
   color: #3c4154;

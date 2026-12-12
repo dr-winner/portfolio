@@ -1,3 +1,4 @@
+import { Contours } from "@/components/site/Contours";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -17,8 +18,9 @@ export default async function AcademyOpen({ searchParams }: { searchParams: Prom
   // On a duplicate submission, the first successful request may already have signed this browser in.
   if (error && await hasAcademySession()) redirect(academyMemberPath(destination));
   return (
-    <main className="academy-welcome" id="main">
-      <div className="aw-wrap aw-access-page">
+    <main className="academy-welcome portfolio-surface" id="main" tabIndex={-1}>
+      <Contours />
+      <div className="editorial-container aw-access-page">
         <section className="aw-access">
           <h1 className="aw-access-title">Open the Academy</h1>
           {error ? <p role="alert">{error === "unavailable" ? "Sign-in is temporarily unavailable. Try again shortly." : "This link has expired or already been used."}</p> : <AcademyOpenForm destination={destination} />}

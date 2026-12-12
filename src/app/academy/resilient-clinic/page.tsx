@@ -1,3 +1,4 @@
+import { Contours } from "@/components/site/Contours";
 import type { Metadata } from "next";
 import { requireAcademyMember } from "@/lib/academy-member";
 import { clinicDecisions } from "@/content/academy-member-material";
@@ -14,12 +15,13 @@ export default async function ResilientClinicPage() {
   return (
     <div className="ac-clinic-page">
       <main id="main" tabIndex={-1} className="clinic-main">
-        <div className="clinic-hero">
+        <div className="clinic-hero portfolio-surface">
+          <Contours />
           <div className="ac-width clinic-hero__layout">
             <div>
               <a href="/academy/studio" className="clinic-back">← Academy studio</a>
               <p className="ac-kicker"><span /> Design exercise / 01</p>
-              <h1 id="clinic-title">The Resilient<br /><em>Clinic.</em></h1>
+              <h1 id="clinic-title">The Resilient <em>Clinic.</em></h1>
               <p>It’s Monday morning at a fictional clinic. The internet drops halfway through check-in. A receptionist has moved to a different team, and the appointment assistant is asking to open a record. What should keep working?</p>
             </div>
             <div className="clinic-brief">

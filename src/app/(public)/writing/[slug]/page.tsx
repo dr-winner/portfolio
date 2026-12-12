@@ -1,3 +1,4 @@
+import { Contours } from "@/components/site/Contours";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: article.description,
     alternates: { canonical: `/writing/${article.slug}` },
     openGraph: {
-      type: "article",
+      type: "article", url: "/writing/" + slug,
       title: article.title,
       description: article.description,
       publishedTime: article.date,
@@ -42,15 +43,23 @@ export default async function WritingArticlePage({ params }: { params: Promise<P
   if (!article || !body) notFound();
 
   return (
-    <div className="writing-page">
-      <article className="editorial-container writing-article">
-        <p className="writing-kicker">
-          <Link href="/writing">Writing</Link>
-          <span aria-hidden="true"> / </span>
-          <time dateTime={article.date}>{formatWritingDate(article.date)}</time>
-        </p>
-        <ArticleMarkdown source={body} />
-      </article>
-    </div>
+    <article className="writing-page">
+      <header className="portfolio-surface" data-enter="">
+        <Contours />
+        <div className="editorial-container article-lead">
+          <p className="writing-kicker">
+            <Link href="/writing">← Writing</Link> / <time dateTime={article.date}>{formatWritingDate(article.date)}</time>
+          </p>
+          <h1>{article.title}</h1>
+        </div>
+      </header>
+      <div className="editorial-container writing-article">
+        <ArticleMarkdown source={body.replace(/^# [^\n]+\n/, "")} />
+        <nav aria-label="Continue reading">
+          <Link href="/writing">← All writing</Link>
+          {article.caseSlug && <Link href={'/work/' + article.caseSlug}>Read the case study →</Link>}
+        </nav>
+      </div>
+    </article>
   );
 }

@@ -1,3 +1,4 @@
+import { Contours } from "./Contours";
 import Link from "next/link";
 import { publishedWriteups } from "@/content/writeups";
 
@@ -16,18 +17,32 @@ export function WritingIndex() {
 
   return (
     <div className="writing-page">
+      <header className="portfolio-surface" data-enter="">
+        <Contours />
+        <div className="editorial-container writing-intro">
+          <div>
+            <p className="writing-kicker">Writing / Richard Winner Duvor</p>
+            <h1>
+              Security <em>field notes.</em>
+            </h1>
+          </div>
+          <p>Notes from my security labs. I walk through the question, the test and the evidence behind each result.</p>
+        </div>
+      </header>
       <div className="editorial-container">
-        <header>
-          <h1>Writing</h1>
-        </header>
         <ul className="writing-list">
           {articles.map((article) => (
             <li key={article.slug}>
               <time dateTime={article.date}>{formatWritingDate(article.date)}</time>
-              <h2>
-                <Link href={`/writing/${article.slug}`}>{article.title}</Link>
-              </h2>
-              <p>{article.description}</p>
+              <div>
+                <h2>
+                  <Link href={`/writing/${article.slug}`}>{article.title}</Link>
+                </h2>
+                <p>{article.description}</p>
+                <span className="writing-action" aria-hidden="true">
+                  Read article →
+                </span>
+              </div>
             </li>
           ))}
         </ul>

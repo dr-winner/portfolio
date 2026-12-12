@@ -1,5 +1,6 @@
 "use client";
 
+import { Contours } from "@/components/site/Contours";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cvDownloadName, cvHref } from "@/content/site";
@@ -111,11 +112,11 @@ function Circuit() {
         </pattern>
         <linearGradient id="release-wire">
           <stop stopColor="#7590ff" stopOpacity=".12" />
-          <stop offset=".53" stopColor="#aabfff" />
+          <stop offset=".53" stopColor="#3151ba" />
           <stop offset="1" stopColor="#7590ff" stopOpacity=".12" />
         </linearGradient>
         <radialGradient id="release-halo">
-          <stop stopColor="#364cff" stopOpacity=".62" />
+          <stop stopColor="#364cff" stopOpacity=".24" />
           <stop offset="1" stopColor="#2638db" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -158,7 +159,7 @@ function Circuit() {
       <text
         x="34"
         y="78"
-        fill="#bcc7f0"
+        fill="#183693"
         fontFamily="monospace"
         fontSize="10"
         letterSpacing="1.3"
@@ -168,7 +169,7 @@ function Circuit() {
       <text
         x="40"
         y="335"
-        fill="#bcc7f0"
+        fill="#183693"
         fontFamily="monospace"
         fontSize="10"
         letterSpacing="1.3"
@@ -178,7 +179,7 @@ function Circuit() {
       <text
         x="429"
         y="359"
-        fill="#bcc7f0"
+        fill="#183693"
         fontFamily="monospace"
         fontSize="10"
         letterSpacing="1.3"
@@ -222,6 +223,10 @@ export function ReleaseRoom() {
   }, [stage]);
 
   function changeStage(next: Stage) {
+    const url = new URL(window.location.href);
+    if (next === "verdict" && selected) url.searchParams.set("verdict", selected);
+    else url.searchParams.delete("verdict");
+    window.history.replaceState(window.history.state, "", url);
     shouldFocus.current = true;
     setStage(next);
     setShareUrl("");
@@ -229,11 +234,6 @@ export function ReleaseRoom() {
   }
 
   function reset() {
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("verdict")) {
-      url.searchParams.delete("verdict");
-      window.history.replaceState(window.history.state, "", url);
-    }
     setSelected(null);
     setFile(0);
     changeStage("brief");
@@ -259,12 +259,13 @@ export function ReleaseRoom() {
   return (
     <section
       id="release-room"
-      className="release-room"
+      className="release-room portfolio-surface" data-enter=""
       aria-labelledby="release-title"
       data-scene={stage}
       data-verdict={stage === "verdict" ? current?.tint : undefined}
     >
-      <div className="release-inner">
+      <Contours />
+      <div className="editorial-container release-inner">
         <div className="release-top">
           <span>
             <i aria-hidden="true" /> RW / PRODUCT SECURITY
@@ -289,7 +290,7 @@ export function ReleaseRoom() {
             </p>
             <div className="release-skip">
               <Link href="/#work">
-                Back to selected work <span aria-hidden="true">↓</span>
+                Back to selected work <span aria-hidden="true">←</span>
               </Link>
               <a href={cvHref} download={cvDownloadName}>
                 Download CV

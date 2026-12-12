@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { Contours } from "@/components/site/Contours";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { CertificationCard } from "@/components/site/CertificationCard";
 import { experience } from "@/content/experience";
@@ -7,11 +8,7 @@ import { cvDownloadName, cvHref, mailto } from "@/content/site";
 import { skills } from "@/content/skills";
 import "./profile-editorial.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Richard Winner Duvor’s experience in application, AI and AWS cloud security, including labs, certifications and CV.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata("about", "Richard Winner Duvor’s experience in application, AI and AWS cloud security, including labs, certifications and CV.");
 
 const tracks = [
   { group: "security", heading: "Security experience", id: "experience", number: "01" },
@@ -46,7 +43,8 @@ const evidence = [
 export default function AboutPage() {
   return (
     <div className="profile-editorial">
-      <section className="profile-surface" aria-labelledby="profile-title">
+      <section className="profile-surface portfolio-surface" data-enter="" aria-labelledby="profile-title">
+        <Contours />
         <div className="editorial-container profile-hero">
           <header>
             <p className="profile-label">About / drWinner</p>

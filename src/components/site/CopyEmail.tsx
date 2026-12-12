@@ -13,6 +13,7 @@ const COPIED_MS = 2000;
  */
 export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" 
     } catch {
       ok = legacyCopy(site.email);
     }
+    setFailed(!ok);
     if (ok) {
       setCopied(true);
       if (timer.current) window.clearTimeout(timer.current);
@@ -69,7 +71,7 @@ export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" 
       >
         <CopyGlyph copied={copied} />
         <span aria-live="polite" className={copied ? "text-[var(--signal)]" : "text-[var(--fg-muted)]"}>
-          {copied ? "Copied" : "Copy email"}
+          {failed ? "Copy manually" : copied ? "Copied" : "Copy email"}
         </span>
       </button>
     );
@@ -94,7 +96,7 @@ export function CopyEmail({ variant = "inline" }: { variant?: "inline" | "icon" 
       <span className="text-left">
         <span className="link-sweep">{site.email}</span>
         <span aria-live="polite" className="mt-1 block min-h-[1.2em] text-[12px] tracking-[0.08em] text-[var(--signal)]">
-          {copied ? "Copied" : ""}
+          {failed ? "Copy manually" : copied ? "Copied" : ""}
         </span>
       </span>
       <span className="sr-only">{copied ? " copied" : ", copy email address"}</span>

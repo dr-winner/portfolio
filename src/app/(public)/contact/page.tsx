@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
+import { Contours } from "@/components/site/Contours";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { CopyEmail } from "@/components/site/CopyEmail";
 import { contactTopics, draftHref } from "@/content/contact-topics";
-import { cvHref, mailto, site } from "@/content/site";
+import { cvDownloadName, cvHref, mailto, site } from "@/content/site";
 import "../about/profile-editorial.css";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: site.availability,
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata("contact", site.availability);
 
 const links = [
   { href: site.links.linkedin, label: "LinkedIn", detail: "Professional profile", icon: "IN", external: true },
@@ -20,7 +17,8 @@ const links = [
 export default function ContactPage() {
   return (
     <div className="profile-editorial profile-contact">
-      <section className="profile-surface" aria-labelledby="contact-title">
+      <section className="profile-surface portfolio-surface" data-enter="" aria-labelledby="contact-title">
+        <Contours />
         <div className="editorial-container profile-hero">
           <header>
             <p className="profile-label">Contact / drWinner</p>
@@ -58,12 +56,12 @@ export default function ContactPage() {
           <ul className="profile-card-grid" role="list">
             {contactTopics.map(({ title, detail, action, subject, fields }, index) => (
               <li key={title}>
-                <div className="profile-feature-card">
+                <a className="profile-feature-card" href={draftHref(subject, fields)}>
                   <span className="profile-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <h3>{title}</h3>
                   <p>{detail}</p>
-                  <a className="profile-card-action" href={draftHref(subject, fields)}>{action} <span aria-hidden="true">→</span></a>
-                </div>
+                  <span className="profile-card-action">{action} <span aria-hidden="true">→</span></span>
+                </a>
               </li>
             ))}
           </ul>
@@ -77,7 +75,7 @@ export default function ContactPage() {
           <ul>
             {links.map(({ href, label, detail, icon, external }) => (
               <li key={label}>
-                <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} download={!external || undefined}>
+                <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} download={external ? undefined : cvDownloadName}>
                   <span className="profile-icon" aria-hidden>{icon}</span>
                   <span><strong>{label}</strong><small>{detail}</small></span>
                   <span className="profile-jump" aria-hidden>{external ? "↗" : "↓"}</span>

@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ReleaseRoom } from "./ReleaseRoom";
 import "./release-room.css";
 import "../tool-pages.css";
 
-export const metadata: Metadata = {
-  title: "The 17:42 Release",
-  description: "A fictional, interactive product-security release review by Richard Winner Duvor.",
-  alternates: { canonical: "/release-room" },
-};
+export const metadata = pageMetadata("release-room", "A fictional, interactive product-security release review by Richard Winner Duvor.");
 
 export default function ReleaseRoomPage() {
   return (

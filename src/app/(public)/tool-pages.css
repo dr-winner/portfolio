@@ -2,34 +2,16 @@
 .tool-page {
   --tool-ink: #151528;
   --tool-muted: #4c5368;
-  --tool-blue: #213fdd;
+  --tool-blue: var(--editorial-blue);
   --tool-line: #cbcfdf;
   color: var(--tool-ink);
 }
-.tool-masthead {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: clamp(48px, 7vw, 120px);
-  background: linear-gradient(120deg, #fff9ed, #f2f1fa 66%, #dbe3ff);
-  border-bottom: 1px solid var(--tool-line);
-}
-.tool-masthead::before {
-  position: absolute;
-  content: "";
-  z-index: -1;
-  inset: 0 0 0 48%;
-  background:
-    linear-gradient(0deg, #bac7ff30 1px, transparent 1px) 0 0 / 25px 25px,
-    linear-gradient(90deg, #bac7ff30 1px, transparent 1px) 0 0 / 25px 25px,
-    radial-gradient(ellipse at 85% 15%, #5270f1, #202d78 63%, #141938);
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
-}
+.tool-masthead { padding-block: var(--mast-space); }
 .tool-masthead-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(270px, .65fr);
-  gap: clamp(34px, 8vw, 115px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.08fr) minmax(270px, .92fr);
+  gap: var(--mast-gap);
+  align-items: center;
 }
 .tool-eyebrow {
   font: 720 .7rem/1.5 var(--font-mono, monospace);
@@ -40,15 +22,15 @@
 .tool-masthead h1 {
   max-width: 13ch;
   margin-top: .16em;
-  font-size: clamp(3.4rem, 8vw, 7.8rem);
-  line-height: .9;
+  font-size: var(--mast-title);
+  line-height: 1.01;
   letter-spacing: -.058em;
-  font-weight: 770;
+  font-weight: 600;
 }
 .tool-masthead h1 em {
   display: block;
   color: var(--tool-blue);
-  font: italic 400 .86em/.98 Georgia, serif;
+  font: italic 400 1.06em/1.04 Georgia, serif;
   letter-spacing: -.065em;
 }
 .tool-deck {
@@ -141,10 +123,10 @@
   font-weight: 650;
   text-underline-offset: 4px;
 }
-.tool-actions .tool-primary { background: #202c70; color: #fff; border-radius: 6px; }
-.tool-actions .tool-primary:hover { background: #213fdd; }
+.tool-actions .tool-primary { background: var(--tool-blue); color: #fff; border-radius: 8px; }
+.tool-actions .tool-primary:hover { background: #132fb8; }
 .tool-page :focus-visible { outline: 2px solid #213fdd; outline-offset: 4px; }
-.tool-page :is(.tool-docket,.tool-code,.release-room) :focus-visible { outline-color: #d2ff6a; }
+.tool-page :is(.tool-docket,.tool-code,.release-stage) :focus-visible { outline-color: #d2ff6a; }
 .merge-workspace > section:first-child { max-width: none; margin-top: 0; gap: 18px; }
 .merge-workspace > section:first-child > aside {
   background:
@@ -168,7 +150,7 @@
 
 @media (max-width: 760px) {
   .tool-masthead-grid, .tool-headers, .tool-banner { grid-template-columns: minmax(0,1fr); }
-  .tool-masthead::before { inset: 56% 0 0; clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%); }
+
   .tool-docket dd { font-size: .87rem; }
   .tool-actions { justify-items: start; }
 }

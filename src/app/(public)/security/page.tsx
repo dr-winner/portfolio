@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import { Contours } from "@/components/site/Contours";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { CopyButton } from "@/components/site/CopyButton";
 import "../tool-pages.css";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "How this site is secured",
-  description: "The full response security headers of this site, what each one protects against, and how to report a security issue.",
-  alternates: { canonical: "/security" },
-};
+export const metadata = pageMetadata("security", "The full response security headers of this site, what each one protects against, and how to report a security issue.");
 
 /* Mirrors what the server actually sends (section 5.6): the live CSP with
    the per-request nonce standing in as a rotating value, plus the static
@@ -28,13 +25,16 @@ function headersSnippet(): string {
   frame-ancestors 'none';
   frame-src 'none';
   worker-src 'self' blob:;
-  manifest-src 'self'
+  manifest-src 'self';
+  upgrade-insecure-requests
 strict-transport-security: max-age=63072000; includeSubDomains; preload
 x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 cross-origin-opener-policy: same-origin
-cross-origin-resource-policy: same-origin`;
+cross-origin-resource-policy: same-origin
+x-dns-prefetch-control: off
+permissions-policy: camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=(), interest-cohort=()`;
 }
 
 const protections: { label: string; text: string }[] = [
@@ -55,20 +55,21 @@ const protections: { label: string; text: string }[] = [
     text: "nosniff stops MIME confusion, and strict-origin-when-cross-origin keeps outbound referrers at origin level, stripping paths and queries.",
   },
   {
-    label: "Small attack surface",
-    text: "No public admin, no database, no upload endpoint, no runtime secret shipped to the browser. Content ships as typed source files reviewed in Git.",
+    label: "Content and access",
+    text: "Portfolio content lives in Git. The Academy stores access requests separately and requires a signed session for member and administration pages.",
   },
 ];
 
 export default function SecurityPage() {
   return (
     <div className="tool-page security-review">
-      <header className="tool-masthead">
+      <header className="tool-masthead portfolio-surface" data-enter="">
+        <Contours />
         <div className="editorial-container tool-masthead-grid">
           <div>
             <p className="tool-eyebrow">Portfolio / Security notes</p>
             <h1>How this site <em>is secured.</em></h1>
-            <p className="tool-deck">What the site sends on every response, what each control does, and how to report an issue.</p>
+            <p className="tool-deck">Review the production page headers, see how they protect visitors and report a security issue.</p>
           </div>
           <div className="tool-docket">
             <p className="tool-eyebrow">Surface / This website</p>
@@ -85,7 +86,7 @@ export default function SecurityPage() {
         <section id="headers" className="tool-section tool-headers">
           <div>
             <p className="tool-eyebrow">01 / Response</p>
-            <h2>The real response headers.</h2>
+            <h2>Production headers.</h2>
             <p>The nonce is regenerated per request. The placeholder below stands in for that rotating value.</p>
           </div>
           <div className="tool-code">
@@ -99,7 +100,7 @@ export default function SecurityPage() {
 
         <section id="protections" className="tool-section">
           <p className="tool-eyebrow">02 / Controls</p>
-          <h2>What each header buys.</h2>
+          <h2>How the controls work.</h2>
           <dl className="tool-controls">
             {protections.map((item, index) => (
               <div key={item.label}>

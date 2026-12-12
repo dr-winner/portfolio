@@ -307,6 +307,18 @@ function Vertical({
 }
 
 const variants: Record<string, { wide: () => React.ReactElement; steps: string[]; notes?: Record<number, string>; caption: string; figcaption: string }> = {
+  "csp-img-src-redirect-kit": {
+    wide: () => PipelineWide({ steps: ["IMAGE URL", "REDIRECT", "POLICY CHECK", "RESULT"] }),
+    steps: ["IMAGE URL", "REDIRECT", "POLICY CHECK", "RESULT"],
+    caption: "Image redirect test",
+    figcaption: "The local study compared browser policy with server-side URL validation.",
+  },
+  careeros: {
+    wide: () => PipelineWide({ steps: ["CLERK", "NEXT.JS", "PRISMA", "NEON POSTGRES"] }),
+    steps: ["CLERK", "NEXT.JS", "PRISMA", "NEON POSTGRES"],
+    caption: "CareerOS application layers",
+    figcaption: "Clerk handles sign-in. The Next.js application uses Prisma to access Neon Postgres.",
+  },
   "llm-agent-security-lab": {
     wide: LlmWide,
     steps: ["USER", "RAG RETRIEVER", "PROMPT ASSEMBLY", "MODEL", "TOOL EXECUTOR", "DOM RENDERER"],

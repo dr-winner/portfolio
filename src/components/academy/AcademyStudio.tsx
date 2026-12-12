@@ -140,12 +140,12 @@ function getShortChapterTitle(chapterNumber: string, fullTitle: string): string 
 }
 
 const additionalCurriculumChapters = [
-  { id: "chapter-4", number: "04", title: "Threat Modeling", lessonCount: 4, color: "orange" },
-  { id: "chapter-5", number: "05", title: "Red Team & Pentest", lessonCount: 4, color: "blue" },
-  { id: "chapter-6", number: "06", title: "Cloud Infrastructure", lessonCount: 4, color: "teal" },
-  { id: "chapter-7", number: "07", title: "Defense Architecture", lessonCount: 3, color: "rose" },
-  { id: "chapter-8", number: "08", title: "DevSecOps & CI/CD", lessonCount: 2, color: "olive" },
-  { id: "chapter-9", number: "09", title: "Case Studies", lessonCount: 4, color: "slate" },
+  { id: "chapter-4", number: "04", title: "Threat Modeling", color: "orange" },
+  { id: "chapter-5", number: "05", title: "Red Team & Pentest", color: "blue" },
+  { id: "chapter-6", number: "06", title: "Cloud Infrastructure", color: "teal" },
+  { id: "chapter-7", number: "07", title: "Defense Architecture", color: "rose" },
+  { id: "chapter-8", number: "08", title: "DevSecOps & CI/CD", color: "olive" },
+  { id: "chapter-9", number: "09", title: "Case Studies", color: "slate" },
 ];
 
 const studioTabs = [
@@ -291,11 +291,11 @@ export function AcademyStudio({
     setActiveLessonId(lessonId);
     setActiveStepIdx(stepIdx);
     setActiveTab("interactive");
-    if (window.innerWidth < 1200) {
+    if (sidebarOpen) {
       document.documentElement.classList.remove("is-drawer");
       setSidebarOpen(false);
     }
-  }, [allLessons]);
+  }, [allLessons, sidebarOpen]);
 
   const toggleChapter = (chapterId: string) => {
     setOpenChapters((prev) => ({ ...prev, [chapterId]: !prev[chapterId] }));
@@ -377,6 +377,19 @@ export function AcademyStudio({
         return;
       }
 
+      if (sidebarOpen) {
+        if (e.key === "Tab") {
+          const items = studioRef.current?.querySelectorAll<HTMLButtonElement>("#sidebar button:not(:disabled)");
+          if (!items?.length) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if ((e.shiftKey && activeEl === first) || (!e.shiftKey && activeEl === last)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          }
+        }
+        return;
+      }
       if (isFullscreen && e.key === "Tab") {
         const buttons = stageRef.current?.querySelectorAll<HTMLButtonElement>(".stage__tools button:not(:disabled)");
         if (!buttons?.length) return;
@@ -450,7 +463,7 @@ export function AcademyStudio({
           <DtsIcon name="menu" size={19} stroke={2.2} />
         </button>
 
-        <Link className="brand" href="/academy/studio" aria-label="Security Design — member studio">
+        <Link className="brand" href="/academy/studio" aria-label="Academy member studio">
           <svg className="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>
             <rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcd4ad" stroke="currentColor" strokeWidth="1.8"/>
@@ -460,7 +473,7 @@ export function AcademyStudio({
             <path d="M18 20.4V27.2A5.8 2.2 0 0 0 29.6 27.2V20.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
             <ellipse cx="23.8" cy="20.4" rx="5.8" ry="2.2" fill="none" stroke="currentColor" strokeWidth="1.8"/>
           </svg>
-          <span className="brand__name">Security <span>Design</span></span>
+          <span className="brand__name">Academy <span>Studio</span></span>
         </Link>
 
         <nav className="nav" aria-label="Academy navigation">
@@ -489,19 +502,7 @@ export function AcademyStudio({
           <DtsIcon name={theme === "dark" ? "sun" : "moon"} size={16} stroke={2} />
         </button>
 
-        <Link
-          className="credit"
-          href="/academy"
-          title="designed by @drWinner"
-        >
-          <span className="credit__x" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </span>
-          <span className="credit__text">
-            <small>designed by</small>
-            <b><span>@drWinner</span></b>
-          </span>
-        </Link>
+        <Link className="credit" href="/academy">← Academy</Link>
       </header>
 
       {/* ── BODY (3-COLUMN OR COMPONENT ROUTER) ── */}
@@ -534,7 +535,7 @@ export function AcademyStudio({
       ) : (
         <div className="body">
           {/* ── LEFT COLUMN: SIDEBAR ── */}
-          <aside className="sidebar" id="sidebar" aria-label="Course">
+          <aside className="sidebar" id="sidebar" role={sidebarOpen ? "dialog" : undefined} aria-modal={sidebarOpen || undefined} aria-label="Course">
             <div className="tree-root">
               <DtsFolder color="sand" />
               <span>Course</span>
@@ -655,17 +656,17 @@ export function AcademyStudio({
 
               {/* Additional Chapters from Roadmap */}
               {additionalCurriculumChapters.map((ch) => (
-                <section className="mod" key={ch.id} data-mod={ch.id} style={{ opacity: 0.7 }}>
+                <section className="mod" key={ch.id} data-mod={ch.id}>
                   <div
                     className="mod__head"
-                    style={{ cursor: "default", opacity: 0.8 }}
+                    style={{ cursor: "default" }}
                   >
-                    <DtsIcon name="chevronRight" size={15} stroke={2.2} className="mod__chev" />
+                    <span className="mod__chev" aria-hidden="true" />
                     <DtsFolder color={ch.color} />
                     <span className="mod__title" title={ch.title}>
                       {ch.number}. {ch.title}
                     </span>
-                    <span className="mod__count">0/{ch.lessonCount}</span>
+                    <span className="mod__count">Planned</span>
                   </div>
                 </section>
               ))}
@@ -692,15 +693,7 @@ export function AcademyStudio({
                 <DtsIcon name="globe" size={16} stroke={2} />
                 <span className="lang__code">English</span>
               </div>
-              <Link className="credit" href="/academy">
-                <span className="credit__x">
-                  <svg width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </span>
-                <span className="credit__text">
-                  <small>designed by</small>
-                  <b><span>@drWinner</span></b>
-                </span>
-              </Link>
+              <Link className="credit" href="/academy">← Academy</Link>
             </div>
           </aside>
 

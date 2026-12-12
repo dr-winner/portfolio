@@ -2,6 +2,7 @@ export type Writeup = {
   slug: string;
   title: string;
   draft: boolean;
+  caseSlug?: string;
   date?: string;
   description?: string;
 };
@@ -17,6 +18,7 @@ export const writeups: Writeup[] = [
   {
     slug: "csp-img-src-redirect",
     title: "What img src self blocked, and what still reached the second origin",
+    caseSlug: "csp-img-src-redirect-kit",
     draft: false,
     date: "2026-12-08",
     description:

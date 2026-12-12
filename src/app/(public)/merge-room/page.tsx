@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
+import { Contours } from "@/components/site/Contours";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { MergeRoom } from "@/components/site/MergeRoom";
 import "../tool-pages.css";
 
-export const metadata: Metadata = {
-  title: "The Merge Room",
-  description: "Make a product-security decision on a fictional AI refund assistant in a 90-second pull request review.",
-  alternates: { canonical: "/merge-room" },
-};
+export const metadata = pageMetadata("merge-room", "Make a product-security decision on a fictional AI refund assistant in a 90-second pull request review.");
 
 export default function MergeRoomPage() {
   return (
     <div className="tool-page merge-review">
-      <header className="tool-masthead">
+      <header className="tool-masthead portfolio-surface" data-enter="">
+        <Contours />
         <div className="editorial-container tool-masthead-grid">
           <div>
             <p className="tool-eyebrow">Product security / Review exercise</p>

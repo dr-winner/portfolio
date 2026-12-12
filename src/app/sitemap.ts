@@ -4,9 +4,9 @@ import { publishedWork } from "@/content/work";
 import { hasPublishedWriteups, publishedWriteups } from "@/content/writeups";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/work", "/merge-room", "/release-room", "/about", "/contact", "/security", ...publishedWork.map((item) => `/work/${item.slug}`)];
+  const routes = ["", "/work", "/merge-room", "/release-room", "/about", "/contact", "/security", "/academy", ...publishedWork.map((item) => `/work/${item.slug}`)];
   if (hasPublishedWriteups()) {
-    routes.push("/writing", "/writeups", ...publishedWriteups().map((item) => `/writing/${item.slug}`));
+    routes.push("/writing", ...publishedWriteups().map((item) => `/writing/${item.slug}`));
   }
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,

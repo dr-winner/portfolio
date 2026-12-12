@@ -1,5 +1,5 @@
 import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
-import type { Viewport } from "next";
+import { Contours } from "@/components/site/Contours";
 import { Fragment } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -17,14 +17,6 @@ import { LegacyHomeLinks } from "./LegacyHomeLinks";
 import { HomeSelectedWork } from "./HomeSelectedWork";
 import { HomeServices } from "./HomeServices";
 import "./premium-home.css";
-
-export const viewport: Viewport = {
-  themeColor: "#f6f5f0",
-  colorScheme: "light",
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-};
 
 const aboutHighlights = [
   {
@@ -76,17 +68,13 @@ export default async function HomePage({
         />
       ))}
       <LegacyHomeLinks />
-      <a className="skip" href="#main">
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
       <EditorialHeader />
       <main id="main" tabIndex={-1}>
-        <section className="hero-surface" data-enter="" aria-labelledby="hero-title">
-          <svg className="hero-contours" aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="none">
-            {Array.from({ length: 34 }, (_, i) => (
-              <path key={i} d={`M280 ${760 + i * 4} Q590 ${730 - i * 9} 860 ${560 + i * 4} T1490 ${90 + i * 16}`} />
-            ))}
-          </svg>
+        <section className="hero-surface portfolio-surface" data-enter="" aria-labelledby="hero-title">
+          <Contours />
           <div className="wrap hero">
             <div className="hero-intro">
               <p className="hero-byline" aria-label={site.name}>

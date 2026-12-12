@@ -1,3 +1,4 @@
+import { Contours } from "@/components/site/Contours";
 import type { Metadata } from "next";
 import { AcademySignOut } from "@/components/academy/AcademySignOut";
 import { requireAcademyMember } from "@/lib/academy-member";
@@ -18,11 +19,12 @@ export default async function AcademyStudioPage() {
   return (
     <div className="academy-directory">
       <main id="main" tabIndex={-1}>
-        <section className="ac-cover" aria-labelledby="academy-title">
+        <section className="ac-cover portfolio-surface" aria-labelledby="academy-title">
+          <Contours />
           <div className="ac-width ac-cover__layout">
             <div className="ac-cover__copy">
               <p className="ac-kicker"><span /> drWinner / Academy</p>
-              <h1 id="academy-title">Security<br /><em>by design.</em></h1>
+              <h1 id="academy-title">Security <em>by design.</em></h1>
               <p>Learn where trust breaks and how to design controls that hold. Step through a system, change your perspective, then see what a good defense looks like.</p>
               <div className="ac-actions">
                 <a className="ac-link ac-link--primary" href="#academy-studio">Open the studio <span aria-hidden="true">↘</span></a>
