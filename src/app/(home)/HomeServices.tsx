@@ -20,8 +20,8 @@ function ServiceIcon({ path }: { path: string }) {
 export function HomeServices() {
   return (
     <>
-      <section id="services" className="wrap section practice-section" aria-labelledby="services-title">
-        <p className="mono section-kicker">01 / Practice</p>
+      <section id="services" className="wrap section practice-section" data-cinema-scene aria-labelledby="services-title">
+        <p className="mono section-kicker">02 / Practice</p>
         <h2 className="heading" id="services-title">Security services.</h2>
         <div className="closing-grid service-grid">
           <article className="closing-card">
@@ -44,8 +44,8 @@ export function HomeServices() {
           </article>
         </div>
       </section>
-      <section className="wrap section practice-section practice-process" id="how-i-test" aria-labelledby="testing-title">
-        <p className="mono section-kicker">02 / Process</p>
+      <section className="wrap section practice-section practice-process" data-cinema-scene id="how-i-test" aria-labelledby="testing-title">
+        <p className="mono section-kicker">03 / Process</p>
         <h2 className="heading" id="testing-title">My testing process.</h2>
         <ol className="test-steps" role="list">
           {testSteps.map(([title, description], index) => (

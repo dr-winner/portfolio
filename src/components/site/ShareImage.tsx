@@ -11,8 +11,8 @@ export function shareImage(title: string, category: string) {
         width: "100%",
         height: "100%",
         padding: "65px 76px",
-        color: "#101529",
-        backgroundImage: "linear-gradient(112deg, #fdfbf5 27%, #d2dfff 100%)",
+        color: "#f7eee4",
+        backgroundImage: "linear-gradient(130deg, #14110f 50%, #482719 90%, #834526 100%)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 700 }}>
@@ -23,9 +23,9 @@ export function shareImage(title: string, category: string) {
             justifyContent: "center",
             width: 70,
             height: 70,
-            borderRadius: 18,
-            backgroundColor: "#213fdd",
-            color: "white",
+            borderRadius: 6,
+            backgroundColor: "#ffab73",
+            color: "#1a0e09",
             marginRight: 18,
             fontSize: 28,
           }}
@@ -34,7 +34,7 @@ export function shareImage(title: string, category: string) {
         </div>
         drWinner
         <span
-          style={{ marginLeft: "auto", fontSize: 23, letterSpacing: 3, color: "#213fdd", textTransform: "uppercase" }}
+          style={{ marginLeft: "auto", fontSize: 23, letterSpacing: 3, color: "#ffab73", textTransform: "uppercase" }}
         >
           {category}
         </span>
@@ -55,13 +55,13 @@ export function shareImage(title: string, category: string) {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          borderTop: "2px solid #aeb8d3",
+          borderTop: "2px solid #8d6347",
           paddingTop: 25,
           fontSize: 28,
         }}
       >
         <span>{site.name}</span>
-        <span style={{ color: "#213fdd" }}>{new URL(site.url).hostname}</span>
+        <span style={{ color: "#ffab73" }}>{new URL(site.url).hostname}</span>
       </div>
     </div>,
     { width: 1200, height: 630 },

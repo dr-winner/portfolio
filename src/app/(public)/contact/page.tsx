@@ -16,7 +16,7 @@ const links = [
 
 export default function ContactPage() {
   return (
-    <div className="profile-editorial profile-contact">
+    <div className="profile-editorial profile-contact contact-directory">
       <section className="profile-surface portfolio-surface" data-enter="" aria-labelledby="contact-title">
         <Contours />
         <div className="editorial-container profile-hero">

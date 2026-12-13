@@ -145,18 +145,18 @@ export function TrustDiagram() {
         <svg viewBox="0 0 560 328" aria-hidden="true" focusable="false">
           <defs>
             <pattern id="trust-grid" width="56" height="28" patternUnits="userSpaceOnUse">
-              <path d="M0 14 28 0l28 14-28 14Z" fill="none" stroke="#9bbaff" strokeOpacity=".14" />
+              <path d="M0 14 28 0l28 14-28 14Z" fill="none" stroke="#f0b284" strokeOpacity=".14" />
             </pattern>
             <linearGradient id="trust-side">
-              <stop stopColor="#18368e" />
-              <stop offset=".48" stopColor="#386af2" />
-              <stop offset=".51" stopColor="#173dba" />
-              <stop offset="1" stopColor="#0d216b" />
+              <stop stopColor="#391c10" />
+              <stop offset=".48" stopColor="#9a502d" />
+              <stop offset=".51" stopColor="#573121" />
+              <stop offset="1" stopColor="#291912" />
             </linearGradient>
             <linearGradient id="trust-face" x2=".8" y2="1">
-              <stop stopColor="#639fff" />
-              <stop offset=".5" stopColor="#2951d9" />
-              <stop offset="1" stopColor="#13297b" />
+              <stop stopColor="#bd7648" />
+              <stop offset=".5" stopColor="#653d2b" />
+              <stop offset="1" stopColor="#38271e" />
             </linearGradient>
             <linearGradient id="trust-active" x2=".8" y2="1">
               <stop stopColor="var(--stage-color)" />
@@ -165,7 +165,7 @@ export function TrustDiagram() {
             <path id="trust-plate" d="M-113 -4 -9 -56Q0 -61 9 -56L113 -4Q121 0 113 4L9 56Q0 61 -9 56L-113 4Q-121 0 -113 -4Z" />
           </defs>
           <rect width="560" height="328" fill="url(#trust-grid)" />
-          <g fill="none" stroke="#93b6ff" strokeOpacity=".58" strokeDasharray="3 5">
+          <g fill="none" stroke="#e5b18e" strokeOpacity=".58" strokeDasharray="3 5">
             <use href="#trust-plate" transform="translate(280 232) scale(1.27)" />
             <path d="M163 78v152m234-152v152M280 15v288" />
           </g>
@@ -175,8 +175,8 @@ export function TrustDiagram() {
             { label: "AI agent", x: 24, y: 78, index: 0, icon: "M-18-18h36v36h-36zM-8-8H8V8H-8zM-9-26v8m9-8v8m9-8v8M-9 18v8m9-8v8m9-8v8M-26-9h8m-8 9h8m-8 9h8M18-9h8m-8 9h8m-8 9h8" },
           ].map(({ label, x, y, index, icon }) => (
             <g key={label} transform={`translate(280 ${y})`} className="trust-layer" data-active={stage === index}>
-              <path d="M-117 0v13q0 2 4 4L-9 69q9 5 18 0l104-52q4-2 4-4V0Z" fill="url(#trust-side)" stroke="#81a9ff" />
-              <use href="#trust-plate" fill="url(#trust-face)" stroke="#b6d4ff" strokeWidth="1.5" />
+              <path d="M-117 0v13q0 2 4 4L-9 69q9 5 18 0l104-52q4-2 4-4V0Z" fill="url(#trust-side)" stroke="#cf9265" />
+              <use href="#trust-plate" fill="url(#trust-face)" stroke="#e8b28c" strokeWidth="1.5" />
               <use href="#trust-plate" className="layer-highlight" fill="url(#trust-active)" stroke="currentColor" strokeWidth="2" />
               <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
                 <use href="#trust-plate" transform="scale(.87)" strokeDasharray="2 5" opacity=".75" />

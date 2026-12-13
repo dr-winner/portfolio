@@ -42,7 +42,7 @@ const evidence = [
 
 export default function AboutPage() {
   return (
-    <div className="profile-editorial">
+    <div className="profile-editorial profile-dossier">
       <section className="profile-surface portfolio-surface" data-enter="" aria-labelledby="profile-title">
         <Contours />
         <div className="editorial-container profile-hero">

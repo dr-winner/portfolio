@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import "./editorial.css";
+import "./cinematic-portfolio.css";
 import { SITE_URL } from "@/config/site";
 import { profile } from "@/content/profile";
 import { portfolioMetaDescription, portfolioMetaTitle } from "@/content/site";
@@ -82,8 +83,8 @@ export const metadata: Metadata = {
 /* ─── Viewport ────────────────────────────────────────────────────────────── */
 
 export const viewport: Viewport = {
-  themeColor: "#f6f5f0",
-  colorScheme: "light",
+  themeColor: "#100f0e",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

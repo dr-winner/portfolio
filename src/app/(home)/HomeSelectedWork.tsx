@@ -61,9 +61,9 @@ function CaseArrow() {
 
 export function HomeSelectedWork() {
   return (
-    <section id="work" className="wrap section home-work" aria-labelledby="work-title">
+    <section id="work" className="wrap section home-work" data-cinema-scene aria-labelledby="work-title">
       <span id="selected-work" />
-      <p className="mono section-kicker">03 / Selected work</p>
+      <p className="mono section-kicker">01 / Selected work</p>
       <div className="sect-head">
         <div>
           <h2 className="heading" id="work-title">Security case studies.</h2>
@@ -71,7 +71,7 @@ export function HomeSelectedWork() {
         </div>
         <Link className="work-index-link" href="/work">Full work index <CaseArrow /></Link>
       </div>
-      <div className="case-grid">
+      <div className="case-grid case-gallery">
         {cases.map((project) => (
           <article className="case-tile" key={project.id} data-theme={project.theme}>
             <div className="case-art">
