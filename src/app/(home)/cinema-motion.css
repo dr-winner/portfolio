@@ -1,0 +1,92 @@
+/* Two separate layers: the tight beam from its top-right source and the pool it lands in. */
+.studio-layout .cinema-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  --lamp-x: 63%;
+  --lamp-y: 47%;
+  --ray-angle: 124deg;
+  --ray-length: 68%;
+  --lamp-brightness: .83;
+}
+.studio-layout .cinema-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 16% 19% at var(--lamp-x) var(--lamp-y), #ff96434f, #eb662619 60%, transparent 100%),
+    radial-gradient(ellipse 16% 21% at 87% 0, #ffbb7773, #f67c2431 48%, transparent);
+  opacity: var(--lamp-brightness);
+}
+.studio-layout .cinema-light i {
+  position: absolute;
+  top: -6px;
+  left: 87%;
+  width: var(--ray-length);
+  height: clamp(36px,11vw,152px);
+  transform: translateY(-50%) rotate(var(--ray-angle));
+  transform-origin: 0 50%;
+  background:
+    linear-gradient(90deg,#fff0c7 1%,#ffb160 29%,#e76b298f 62%,transparent),
+    #ff9b4f;
+  opacity: .72;
+  mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 97%);
+  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 52%);
+  filter: blur(9px);
+}
+.studio-layout .cinema-light::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 87%;
+  width: var(--ray-length);
+  height: 3px;
+  transform: rotate(var(--ray-angle));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #fff4d5d9, #ff9d4e9e 38%, transparent 94%);
+  box-shadow: 0 0 12px #ff6b25ab;
+  filter: blur(1.5px);
+}
+.studio-layout .mast-field { z-index: -2; }
+/* Keep the title off the brightest part of the moving light. */
+.studio-layout .mast-copy {
+  background: radial-gradient(ellipse at center,#100b09ed 0%,#100b09ad 44%,transparent 81%);
+}
+.studio-layout [data-cinema-scene] { position: relative; }
+.studio-layout [data-cinema-scene]::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 1px;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg,transparent 1%,#ffb278 48%,transparent 96%);
+  transform-origin: left;
+  opacity: 0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-layout .cinema-light:not([data-tracking]) i,
+  .studio-layout .cinema-light:not([data-tracking])::after { animation: cinema-ray-arrival 1250ms cubic-bezier(.16,1,.3,1) both; }
+  .studio-layout .cinema-light::before { animation: cinema-illumination 1100ms ease-out both; }
+  .studio-layout .cinema-light[data-tracking] i,
+  .studio-layout .cinema-light[data-tracking]::after { transition: transform 160ms ease-out, width 160ms ease-out; }
+  .studio-layout [data-cinema-entered]::before { animation: cinema-glint 920ms cubic-bezier(.22,.62,.16,1) both; }
+  .studio-layout [data-cinema-entered] > :is(header,.sect-head,.about-grid,.contact,.heading),
+  .studio-layout [data-cinema-entered] > .case-gallery > article { animation: cinema-enter 660ms cubic-bezier(.2,.65,.2,1) both; }
+  .studio-layout [data-cinema-entered] > .case-gallery > article:nth-child(2) { animation-delay: 75ms; }
+  .studio-layout [data-cinema-entered] > .case-gallery > article:nth-child(3) { animation-delay: 145ms; }
+  .studio-layout [data-cinema-entered]:focus-within > :is(header,.sect-head,.about-grid,.contact,.heading),
+  .studio-layout [data-cinema-entered]:focus-within > .case-gallery > article { animation: none; }
+}
+@media (max-width:650px) {
+  .studio-layout .cinema-light { --ray-angle: 111deg; --ray-length: 115%; --lamp-y: 50%; }
+}
+@keyframes cinema-ray-arrival {
+  from { rotate: 24deg; opacity: .10; }
+  to { rotate: 0deg; }
+}
+@keyframes cinema-illumination { from { opacity: .24; } to { opacity: var(--lamp-brightness); } }
+@keyframes cinema-glint { 0% { opacity: 0; transform: scaleX(.07); } 25% { opacity: .9; } 100% { opacity: 0; transform: scaleX(1); } }
+@keyframes cinema-enter { from { opacity: .78; transform: translateY(15px); } to { opacity: 1; transform: none; } }

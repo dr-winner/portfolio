@@ -11,10 +11,12 @@ import {
   webSiteSchema,
 } from "@/lib/structured-data";
 import { TrustDiagram } from "./TrustDiagram";
+import { CinemaMotion } from "./CinemaMotion";
 import { LegacyHomeLinks } from "./LegacyHomeLinks";
 import { HomeSelectedWork } from "./HomeSelectedWork";
 import { HomeServices } from "./HomeServices";
 import "./premium-home.css";
+import "./cinema-motion.css";
 
 const aboutHighlights = [
   {
@@ -70,9 +72,10 @@ export default async function HomePage({
         Skip to content
       </a>
       <EditorialHeader />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} data-cinema-deck>
         <section className="portfolio-masthead" aria-labelledby="hero-title">
           <div className="mast-frame wrap">
+            <CinemaMotion />
             <div className="mast-top mono">
               <span><i aria-hidden="true" /> Security / Portfolio</span>
               <span aria-hidden="true">RW—01</span>
@@ -112,7 +115,7 @@ export default async function HomePage({
           </div>
         </section>
         <HomeSelectedWork />
-        <section className="wrap lab-gallery" aria-labelledby="lab-gallery-title">
+        <section className="wrap lab-gallery" data-cinema-scene aria-labelledby="lab-gallery-title">
           <header>
             <p className="mono section-kicker">Interactive lab</p>
             <h2 id="lab-gallery-title">AI agent security.</h2>
@@ -124,6 +127,7 @@ export default async function HomePage({
         <HomeServices />
         <section
           className="section about"
+          data-cinema-scene
           id="about"
           aria-labelledby="about-title"
         >
@@ -182,6 +186,7 @@ export default async function HomePage({
         <section
           id="contact"
           className="section contact-surface"
+          data-cinema-scene
           aria-labelledby="contact-title"
         >
           <div className="wrap contact">

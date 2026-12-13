@@ -61,7 +61,7 @@ function CaseArrow() {
 
 export function HomeSelectedWork() {
   return (
-    <section id="work" className="wrap section home-work" aria-labelledby="work-title">
+    <section id="work" className="wrap section home-work" data-cinema-scene aria-labelledby="work-title">
       <span id="selected-work" />
       <p className="mono section-kicker">01 / Selected work</p>
       <div className="sect-head">
