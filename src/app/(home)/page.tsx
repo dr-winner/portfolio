@@ -55,7 +55,7 @@ export default async function HomePage({
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const schemas = [personSchema(), webSiteSchema(), profilePageSchema()];
   return (
-    <div className="premium-home">
+    <div className="premium-home cinematic-portfolio">
       {schemas.map((schema) => (
         <script
           key={schema["@type"]}
@@ -75,6 +75,8 @@ export default async function HomePage({
       <main id="main" tabIndex={-1}>
         <section className="hero-surface portfolio-surface" data-enter="" aria-labelledby="hero-title">
           <Contours />
+          <div className="hero-illumination" aria-hidden="true" />
+          <div className="hero-coordinate" aria-hidden="true"><span>RW / 01</span><span>SECURITY PORTFOLIO</span></div>
           <div className="wrap hero">
             <div className="hero-intro">
               <p className="hero-byline" aria-label={site.name}>
