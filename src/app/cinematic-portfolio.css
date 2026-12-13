@@ -366,10 +366,15 @@
 .premium-home.studio-layout .case-gallery .case-tile:not(:first-child) {
   display:grid; grid-template-columns:minmax(110px,.64fr) minmax(0,1fr);
 }
-.premium-home.studio-layout .case-gallery .case-info { display:flex; }
+.premium-home.studio-layout .case-gallery .case-info { display:flex; grid-row:auto; }
 .premium-home.studio-layout .case-gallery .case-info h3 { text-wrap:pretty; }
 .premium-home.studio-layout .case-gallery .case-tile:first-child h3 { font-size:clamp(1.6rem,3.6vw,3.2rem); }
 .premium-home.studio-layout .case-gallery .case-tile:not(:first-child) .case-art-label { flex-wrap:wrap; }
+@media (min-width:901px) {
+  .premium-home.studio-layout .case-gallery .case-tile:not(:first-child) .case-art {
+    justify-content:center; min-height:100%;
+  }
+}
 .premium-home.studio-layout .lab-gallery {
   display:grid;
   grid-template-columns:minmax(0,.63fr) minmax(0,1fr); gap:clamp(24px,8vw,132px); align-items:center;
