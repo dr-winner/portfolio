@@ -1,6 +1,4 @@
 import { EditorialHeader, EditorialFooter } from "@/components/site/EditorialNavigation";
-import { Contours } from "@/components/site/Contours";
-import { Fragment } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -55,7 +53,7 @@ export default async function HomePage({
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const schemas = [personSchema(), webSiteSchema(), profilePageSchema()];
   return (
-    <div className="premium-home cinematic-portfolio">
+    <div className="premium-home cinematic-portfolio studio-layout">
       {schemas.map((schema) => (
         <script
           key={schema["@type"]}
@@ -73,62 +71,57 @@ export default async function HomePage({
       </a>
       <EditorialHeader />
       <main id="main" tabIndex={-1}>
-        <section className="hero-surface portfolio-surface" data-enter="" aria-labelledby="hero-title">
-          <Contours />
-          <div className="hero-illumination" aria-hidden="true" />
-          <div className="hero-coordinate" aria-hidden="true"><span>RW / 01</span><span>SECURITY PORTFOLIO</span></div>
-          <div className="wrap hero">
-            <div className="hero-intro">
-              <p className="hero-byline" aria-label={site.name}>
-                {site.name.split(" ").map((word, index) => (
-                  <Fragment key={word}>
-                    {index > 0 ? " " : null}
-                    <span className="name-word" aria-hidden="true">
-                      {Array.from(word).map((letter, offset) => (
-                        <span className="name-letter" key={offset}><span>{letter}</span></span>
-                      ))}
-                    </span>
-                  </Fragment>
-                ))}
-              </p>
-              <h1 id="hero-title">
-                {portfolioHeadline.map((line, index) => (
-                  <span key={line}>{index > 0 && " "}{line}</span>
-                ))}
-              </h1>
-              <p className="hero-copy">
-                I test web apps, APIs, AI agents and AWS environments for security flaws, then help teams fix them in code.
-              </p>
-              <div className="actions">
-                <a className="primary" href="#work">
-                  View my work
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" className="button-icon">
-                    <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-                <a className="hero-secondary" href="#contact">
-                  Work with me
-                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
-                    <path d="M4 4l12 12M5 16h11V5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-              </div>
-              <div className="hero-credentials">
-                <Link href={sampleDeliverableHref}>
-                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none">
-                    <path d="M4 2h8l4 4v12H4zM11 2v5h5M7 10h6m-6 4h4" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" />
-                  </svg>
-                  See sample report <span aria-hidden="true">↗</span>
-                </Link>
+        <section className="portfolio-masthead" aria-labelledby="hero-title">
+          <div className="mast-frame wrap">
+            <div className="mast-top mono">
+              <span><i aria-hidden="true" /> Security / Portfolio</span>
+              <span aria-hidden="true">RW—01</span>
+            </div>
+            <div className="mast-field" aria-hidden="true">
+              <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" fill="none">
+                <defs>
+                  <linearGradient id="mast-trace" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stopColor="#421d0d"/><stop offset=".46" stopColor="#ed8246"/><stop offset=".67" stopColor="#ffbc84"/><stop offset="1" stopColor="#412619"/>
+                  </linearGradient>
+                </defs>
+                <g className="mast-orbit" stroke="url(#mast-trace)" strokeWidth=".72">
+                  {Array.from({ length: 22 }, (_, n) => (
+                    <ellipse key={n} cx="500" cy="300" rx={156+n*8} ry={40+n*6} transform={`rotate(${n*4-34} 500 300)`} />
+                  ))}
+                </g>
+                <path d="M500 65v470M245 300h510" stroke="#fdac785a" strokeDasharray="2 9" />
+                <circle cx="500" cy="300" r="5" stroke="#ffb482" />
+                <circle className="mast-node" cx="722" cy="256" r="4" fill="#ffd2af" />
+              </svg>
+            </div>
+            <div className="mast-copy">
+              <p className="mast-name" aria-label={site.name}>{site.name.split(" ").map((word) => <span key={word} aria-hidden="true">{word}</span>)}</p>
+              <h1 id="hero-title">{portfolioHeadline.join(" ")}</h1>
+              <p className="mast-summary">I test web apps, APIs, AI agents and AWS environments for security flaws, then help teams fix them in code.</p>
+              <div className="mast-actions">
+                <a className="mast-primary" href="#work">View my work <span aria-hidden="true">↓</span></a>
+                <a href="#contact">Work with me <span aria-hidden="true">↗</span></a>
+                <Link href={sampleDeliverableHref}>See sample report <span aria-hidden="true">↗</span></Link>
               </div>
             </div>
-            <div className="hero-demo">
-              <TrustDiagram />
-            </div>
+            <nav className="mast-index" aria-label="Explore the portfolio">
+              <Link href={sampleDeliverableHref}><span aria-hidden="true">01</span> Web &amp; API Security <b aria-hidden="true">↗</b></Link>
+              <Link href="/work/llm-agent-security-lab"><span aria-hidden="true">02</span> AI &amp; LLM Security <b aria-hidden="true">↗</b></Link>
+              <Link href="/work/aws-threat-detection-as-code"><span aria-hidden="true">03</span> Cloud Security (AWS) <b aria-hidden="true">↗</b></Link>
+            </nav>
           </div>
         </section>
-        <HomeServices />
         <HomeSelectedWork />
+        <section className="wrap lab-gallery" aria-labelledby="lab-gallery-title">
+          <header>
+            <p className="mono section-kicker">Interactive lab</p>
+            <h2 id="lab-gallery-title">AI agent security.</h2>
+            <p>Follow a refund request from the agent to the policy check and audit log.</p>
+            <Link href="/work/llm-agent-security-lab">Read the case study <span aria-hidden="true">↗</span></Link>
+          </header>
+          <TrustDiagram />
+        </section>
+        <HomeServices />
         <section
           className="section about"
           id="about"
