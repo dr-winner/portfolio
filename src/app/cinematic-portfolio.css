@@ -1,0 +1,345 @@
+/* Public portfolio art direction. Deliberately scoped away from the Academy. */
+.cinematic-portfolio:is(.premium-home,.editorial-public) {
+  color-scheme: dark;
+  --graphite: #100f0e;
+  --carbon: #151311;
+  --plate: #1d1916;
+  --plate-raised: #26201b;
+  --bone: #f7eee4;
+  --smoke: #c4b5a7;
+  --ember: #ffab73;
+  --ember-strong: #ffbe94;
+  --seam: #4b3b30;
+  --seam-active: #88644b;
+  --editorial-paper: var(--graphite);
+  --editorial-ink: var(--bone);
+  --editorial-blue: var(--ember);
+  --editorial-muted: var(--smoke);
+  --editorial-line: var(--seam);
+  --bg: var(--graphite);
+  --bg-raised: var(--carbon);
+  --bg-deep: #0c0b0a;
+  --surface: var(--carbon);
+  --surface-2: var(--plate);
+  --surface-3: var(--plate-raised);
+  --fg: var(--bone);
+  --fg-strong: var(--bone);
+  --fg-muted: var(--smoke);
+  --fg-subtle: #b7a594;
+  --line: var(--seam);
+  --line-strong: var(--seam-active);
+  --signal: var(--ember);
+  --signal-rgb: 255 171 115;
+  --signal-strong: var(--ember-strong);
+  --signal-soft: #ffab731b;
+  --on-signal: #180e08;
+  --amber: #ffbd80;
+  --danger: #ff8e8e;
+  --high: #ff9f79;
+  --ai: #dcc1e5;
+  --info: #aecfee;
+  --accent: var(--ember);
+  --mast-shadow: 0 25px 64px #0007;
+  --panel-top: var(--plate);
+  --panel-bottom: var(--carbon);
+  --spot: #e2945a14;
+  --edge-light: none;
+  --radius-control: 4px;
+  --radius-card: 5px;
+  --radius-panel: 7px;
+}
+.cinematic-portfolio :focus-visible { outline-color: var(--ember); }
+.cinematic-portfolio:is(.premium-home,.editorial-public) .editorial-header {
+  background: #141210; border-bottom-color: var(--seam); color: var(--bone);
+}
+.cinematic-portfolio .editorial-nav { min-height: 66px; }
+.cinematic-portfolio .editorial-nav nav a {
+  font: 550 .74rem/1.4 var(--font-mono), monospace;
+  letter-spacing: .05em;
+}
+.cinematic-portfolio .editorial-nav nav a:is(:hover,[aria-current]), .cinematic-portfolio .editorial-cv span { color: var(--ember); }
+.cinematic-portfolio .editorial-wordmark span {
+  border-radius: 4px; border: 1px solid var(--seam-active); background: #211712; color: var(--ember-strong);
+}
+.cinematic-portfolio .editorial-cv { border-color: var(--seam-active); border-radius: 4px; }
+.cinematic-portfolio:is(.premium-home,.editorial-public) .editorial-footer {
+  background: #15110e; border-top: 1px solid var(--seam); color: var(--bone);
+}
+.cinematic-portfolio .editorial-footer :is(.foot-group > p,.foot-identity p,.editorial-foot-tail) { color: var(--smoke); border-color: var(--seam); }
+.cinematic-portfolio .editorial-footer a:focus-visible { outline-color: var(--ember); }
+
+/* Warm light is concentrated behind real evidence, not behind reading text. */
+.premium-home.cinematic-portfolio .hero-surface {
+  margin-inline: auto;
+  background: radial-gradient(ellipse at 83% 43%, #472716 0, transparent 48%), #110e0c;
+  box-shadow: inset 0 -1px var(--seam);
+}
+.cinematic-portfolio .hero-illumination {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #db95681c 50%, transparent 50.2%) 0 0 / 72px 72px,
+    linear-gradient(0deg, transparent 49.8%, #db95681c 50%, transparent 50.2%) 0 0 / 72px 72px,
+    linear-gradient(147deg, transparent 45%, #9e482a25 52%, #ff965a8a 53%, #f7833528 56%, transparent 61%);
+  mask-image: radial-gradient(ellipse at 80% 35%, #000, transparent 67%);
+}
+.cinematic-portfolio .hero-coordinate {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 15px;
+  width: var(--page-width);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  font: 500 .66rem var(--font-mono), monospace;
+  letter-spacing: .11em;
+  color: #cbb39e;
+}
+.premium-home.cinematic-portfolio .hero-surface > .hero-contours { stroke: #e9a3733d; }
+.premium-home.cinematic-portfolio .hero {
+  align-items: center;
+  gap: clamp(24px,5vw,85px);
+  min-height: min(760px,calc(100svh - 65px));
+  padding-block: clamp(54px,7vw,110px);
+}
+.premium-home.cinematic-portfolio .hero-byline {
+  color: var(--ember-strong);
+  font: 580 .85rem/1.5 var(--font-mono), monospace;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+}
+.premium-home.cinematic-portfolio .hero h1 {
+  color: var(--bone);
+  font: 690 clamp(2.75rem,6.05vw,6.5rem)/.96 var(--editorial-display);
+  letter-spacing: -.071em;
+  text-wrap: balance;
+}
+.premium-home.cinematic-portfolio .hero h1 > span:last-child {
+  font: inherit;
+  letter-spacing: inherit;
+  color: #dfbba0;
+}
+.premium-home.cinematic-portfolio .hero-copy { color: var(--smoke); }
+.premium-home.cinematic-portfolio :is(.hero .primary,.contact .primary),
+.cinematic-portfolio.editorial-public :is(.profile-primary,.work-jump,.tool-primary,.error-actions > :first-child) {
+  background: var(--ember);
+  color: var(--on-signal);
+  border-color: transparent;
+  border-radius: 4px;
+}
+.premium-home.cinematic-portfolio :is(.hero .primary,.contact .primary):hover,
+.cinematic-portfolio.editorial-public :is(.profile-primary,.work-jump,.tool-primary,.error-actions > :first-child):hover { background: var(--ember-strong); color: var(--on-signal); }
+.premium-home.cinematic-portfolio .hero-secondary {
+  color: var(--bone);
+  background: #171310;
+  border-color: var(--seam-active);
+  border-radius: 4px;
+}
+.premium-home.cinematic-portfolio .hero-secondary:hover { border-color: var(--ember); color: var(--ember); }
+.premium-home.cinematic-portfolio .hero-demo { min-width: 0; }
+.premium-home.cinematic-portfolio .console {
+  --stage-color: #ffb47b;
+  background: #15110e;
+  border-color: #a46743;
+  color: var(--bone);
+  box-shadow: 0 16px 62px #000a, 0 0 42px #ff7e3429;
+  border-radius: 7px;
+}
+.premium-home.cinematic-portfolio .console :is(.console-bar,.chart-caption,.trace-progress,.state,.tabs button) {
+  background-color: #181310; color: var(--bone); border-color: var(--seam);
+}
+.premium-home.cinematic-portfolio .console :is(.signal,.chart-caption,.chart-count,.tabs button[aria-selected="true"]) { color: var(--ember-strong); }
+.premium-home.cinematic-portfolio .console .blueprint {
+  background: radial-gradient(ellipse at 67% 20%, #693d21, #171210 70%);
+}
+.premium-home.cinematic-portfolio .console .trace-run { color: var(--bone); background: #292019; border-color: var(--seam-active); }
+.premium-home.cinematic-portfolio .console .trace-progress span { background: #423126; }
+.premium-home.cinematic-portfolio .console .state p { color: var(--smoke); }
+
+.premium-home.cinematic-portfolio .section-kicker { color: var(--ember); }
+.premium-home.cinematic-portfolio .section .heading { font-weight: 660; letter-spacing: -.063em; }
+.premium-home.cinematic-portfolio :is(.case-tile,.closing-card,.closing-contact-panel,.service-grid .closing-card) {
+  border-color: var(--seam); background: var(--carbon); color: var(--bone); border-radius: 5px; box-shadow: none;
+}
+.premium-home.cinematic-portfolio :is(.case-tile,.closing-card):is(:hover,:focus-within) {
+  border-color: var(--seam-active); background-color: var(--plate);
+}
+.premium-home.cinematic-portfolio .service-grid { gap: clamp(9px,1.8vw,24px); }
+.premium-home.cinematic-portfolio .service-grid article {
+  border-top: 1px solid var(--seam-active);
+  background: linear-gradient(150deg,#292018 0,transparent 56%),var(--carbon);
+}
+.premium-home.cinematic-portfolio .test-steps li { border-color: var(--seam-active); }
+.premium-home.cinematic-portfolio :is(.case-info .case-type,.case-links a,.closing-card-action,.closing-card-label) { color: var(--ember); }
+.premium-home.cinematic-portfolio :is(.closing-card-copy,.closing-contact-intro,.work-deck) { color: var(--smoke); }
+.premium-home.cinematic-portfolio .case-tile .case-art {
+  --art-back: #181210;
+  --art-glow: #5d331c;
+  --art-accent: #ffd2af;
+  color: var(--bone);
+}
+.premium-home.cinematic-portfolio .case-tile[data-theme="portal"] .case-art { --art-glow: #34413a; --art-accent: #d3e6ce; }
+.premium-home.cinematic-portfolio .case-tile[data-theme="cloud"] .case-art { --art-glow: #4b3d35; --art-accent: #f7d6aa; }
+.premium-home.cinematic-portfolio .case-art-proof { background: #15100dc9; border-color: var(--seam-active); }
+.premium-home.cinematic-portfolio .about {
+  background: linear-gradient(104deg,#191310 45%,#352217 100%); border-top: 1px solid var(--seam);
+}
+.premium-home.cinematic-portfolio .contact-surface {
+  background: radial-gradient(ellipse at 100% 85%,#322016,transparent 64%), #120f0e; border-color: var(--seam);
+}
+.premium-home.cinematic-portfolio :is(.closing-contact-email,.after-hours) { color: var(--bone); }
+.premium-home.cinematic-portfolio .closing-contact-actions button { color: var(--bone); border-color: var(--seam-active); }
+.premium-home.cinematic-portfolio .contact-title-link::after { background: var(--ember); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-portfolio .hero-illumination { animation: ember-focus 900ms cubic-bezier(.2,.6,.25,1) backwards; }
+  @keyframes ember-focus { from { opacity: .2; transform: translateX(3vw); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 850px) {
+  .premium-home.cinematic-portfolio .hero { padding-block: 40px 59px; min-height: auto; }
+}
+@media (max-width: 430px) {
+  .cinematic-portfolio .editorial-nav nav a { letter-spacing: 0; font-size: .69rem; }
+  .premium-home.cinematic-portfolio .hero h1 { font-size: clamp(2.28rem,10.4vw,3rem); }
+}
+
+/* Work, case studies, profile, contact, writing, and the portfolio utility pages. */
+.editorial-public.cinematic-portfolio :is(.work-showcase,.work-case) {
+  --work-ink: var(--bone);
+  --work-lines: var(--seam);
+  --work-canvas: var(--carbon);
+}
+.editorial-public.cinematic-portfolio :is(.profile-editorial,.tool-page) {
+  --profile-paper: var(--graphite);
+  --profile-ink: var(--bone);
+  --profile-muted: var(--smoke);
+  --profile-blue: var(--ember);
+  --profile-border: var(--seam);
+  --profile-navy: #21170f;
+  --profile-lime: var(--ember-strong);
+  --tool-ink: var(--bone);
+  --tool-muted: var(--smoke);
+  --tool-blue: var(--ember);
+  --tool-line: var(--seam);
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas,.profile-hero,.article-lead,.tool-masthead).portfolio-surface {
+  background: radial-gradient(ellipse at 94% 38%,#462715,transparent 58%),var(--graphite);
+  box-shadow: inset 0 -1px var(--seam);
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas,.profile-hero,.tool-masthead) {
+  background-color: var(--graphite);
+}
+.editorial-public.cinematic-portfolio :is(.profile-hero h1,.work-atlas h1,.tool-masthead h1,.writing-page h1) {
+  color: var(--bone);
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas h1 em,.tool-masthead h1 em,.editorial-subtitle) {
+  font-family: var(--editorial-display);
+  font-weight: 560;
+  font-style: normal;
+  color: var(--ember-strong);
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas-intro > p:not(.work-kicker),.writing-intro > p,.writing-article p) { color: var(--smoke); }
+.editorial-public.cinematic-portfolio :is(.work-kicker,.work-case-toc a,.work-case-toc-mobile summary,.writing-article a,.profile-timeline .profile-org) { color: var(--ember); }
+.editorial-public.cinematic-portfolio :is(.work-jump span,.profile-primary span) { color: inherit; }
+.editorial-public.cinematic-portfolio :is(.work-atlas-board,.profile-blueprint,.tool-docket,.tool-code,.error-diagram) {
+  background:
+    linear-gradient(#c28c6320 1px,transparent 1px) 0 0/26px 26px,
+    linear-gradient(90deg,#c28c6320 1px,transparent 1px) 0 0/26px 26px,
+    radial-gradient(ellipse at 75% 15%,#58331f,#1b140f 75%);
+  color: var(--bone); border: 1px solid var(--seam-active);
+  border-radius: 6px;
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas-counts,.profile-process li,.tool-code-head button) {
+  background: #1a1411; border-color: var(--seam); color: var(--bone);
+}
+.editorial-public.cinematic-portfolio :is(.work-atlas-counts > div + div,.work-case-exhibit .work-board-cap) { border-color: var(--seam-active); }
+.editorial-public.cinematic-portfolio .work-showcase [aria-labelledby^="work-"] h2 { color: var(--bone); }
+.editorial-public.cinematic-portfolio .work-showcase [data-flip^="case-"] .console-card {
+  background: var(--carbon); border-color: var(--seam); border-radius: 6px;
+}
+.editorial-public.cinematic-portfolio .work-showcase [data-flip^="case-"] .console-card:is(:hover,:focus-within) {
+  border-color: var(--seam-active); box-shadow: 0 12px 26px #0007;
+}
+.editorial-public.cinematic-portfolio :is(.work-showcase .card-diagram-wrap,.work-case-canvas) {
+  --surface: #2d2017;
+  --line: #957257;
+  --line-strong: #b89477;
+  --fg-muted: #e1cabb;
+  --fg-subtle: #d1b8a4;
+  --signal: #ffbd91;
+  --amber: #ffd494;
+  border-color: var(--seam-active);
+  background:
+    linear-gradient(#bc866725 1px,transparent 1px) 0 0/25px 25px,
+    linear-gradient(90deg,#bc866725 1px,transparent 1px) 0 0/25px 25px,
+    radial-gradient(ellipse at 78% 12%,#56341e,#211710 76%);
+}
+.editorial-public.cinematic-portfolio :is(.work-case-dossier,.work-case-exhibit,.writing-list li) {
+  background: var(--carbon); border-color: var(--seam); border-radius: 6px;
+}
+.editorial-public.cinematic-portfolio :is(.work-case-dossier .work-board-cap,.work-case-exhibit .work-board-cap) { background: #37261b; color: var(--bone); }
+.editorial-public.cinematic-portfolio .work-showcase [data-flip^="archive-"] > :first-child { border-top-color: var(--seam-active); }
+.editorial-public.cinematic-portfolio .case-source-links a { color: var(--ember); }
+.editorial-public.cinematic-portfolio .profile-editorial :is(.profile-focus dl > div,.profile-first-note ol > li,.profile-track,.profile-education,.profile-elsewhere a,.profile-next,.profile-draft-card,.profile-topics a) {
+  background: var(--carbon); border-color: var(--seam); color: var(--bone);
+}
+.editorial-public.cinematic-portfolio .profile-editorial :is(.profile-track-head,.profile-date > span,.profile-elsewhere a > span,.profile-mail button) {
+  background: var(--plate-raised); color: var(--bone); border-color: var(--seam);
+}
+.editorial-public.cinematic-portfolio .profile-editorial :is(.profile-tags li,.profile-process li > span) { border-color: var(--seam-active); color: var(--smoke); }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-mail .profile-primary { background: var(--ember); color: var(--on-signal); }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-mail .profile-primary > span { color: inherit; }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-mail .profile-primary:hover { background: var(--ember-strong); }
+.editorial-public.cinematic-portfolio .writing-article strong { color: var(--bone); }
+.editorial-public.cinematic-portfolio .writing-article :is(pre,:not(pre) > code) { background: var(--plate); color: var(--bone); border-color: var(--seam); }
+.editorial-public.cinematic-portfolio :is(.tool-controls > div,.tool-banner,.merge-workspace > section:first-child > div,.merge-workspace label:has(input:checked),.merge-workspace details[open]) {
+  background: var(--plate); border-color: var(--seam);
+}
+.editorial-public.cinematic-portfolio :is(.tool-docket .tool-eyebrow,.tool-docket dt,.tool-code .tool-eyebrow,.tool-docket a span,.tool-docket a:hover,.tool-docket .tool-jump) { color: var(--ember-strong); }
+
+.editorial-public.cinematic-portfolio .portfolio-surface {
+  background: radial-gradient(ellipse at 94% 38%,#462715,transparent 58%),var(--graphite);
+  box-shadow: inset 0 -1px var(--seam);
+}
+.editorial-public.cinematic-portfolio .portfolio-surface h1 { color: var(--bone); }
+.editorial-public.cinematic-portfolio .hero-contours { stroke: #e9a3733d; }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-feature-card {
+  background: linear-gradient(145deg,#281d16,var(--carbon) 60%); border-color: var(--seam);
+}
+.editorial-public.cinematic-portfolio .profile-editorial .profile-feature-card:is(:hover,:focus-within) {
+  border-color: var(--seam-active); box-shadow: var(--mast-shadow);
+}
+.editorial-public.cinematic-portfolio .profile-editorial .profile-mail-content {
+  background: radial-gradient(ellipse at 86% 0%, #4c2b19, transparent 75%);
+}
+.editorial-public.cinematic-portfolio .release-room :is(.release-lead,.release-top,.release-bottom) {
+  --room-text: var(--bone);
+  --room-muted: var(--smoke);
+  --room-line: var(--seam);
+}
+.editorial-public.cinematic-portfolio .release-room .release-circuit { color: var(--ember); }
+.editorial-public.cinematic-portfolio .error-diagram strong { color: var(--ember); }
+.premium-home.cinematic-portfolio .console[data-stage="0"] { --stage-color: #ffbe90; }
+.premium-home.cinematic-portfolio .console[data-stage="1"] { --stage-color: #ffd098; }
+.premium-home.cinematic-portfolio .console[data-stage="2"] { --stage-color: #cde3d3; }
+.premium-home.cinematic-portfolio .console .trust-layer[data-active="true"] .layer-icon { stroke: #201711; }
+.premium-home.cinematic-portfolio .console .trace-run:is(:hover,:focus-visible) { background: #39281d; }
+.premium-home.cinematic-portfolio .closing-accent { color: var(--ember-strong); }
+.premium-home.cinematic-portfolio .about .closing-card { text-decoration: none; }
+.premium-home.cinematic-portfolio .about .closing-card :is(.closing-card-label,.closing-card-copy) { color: var(--smoke); }
+@media (min-width: 851px) {
+  .premium-home.cinematic-portfolio .practice-section, .premium-home.cinematic-portfolio .home-work {
+    padding-block: clamp(56px,7vw,106px);
+  }
+  .premium-home.cinematic-portfolio .practice-process { padding-bottom: clamp(55px,8vw,113px); }
+}
+.editorial-public.cinematic-portfolio .profile-editorial .profile-hero { background: transparent; }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-blueprint {
+  box-shadow: 0 18px 45px #0008, 0 0 24px #e4854230;
+}
+.editorial-public.cinematic-portfolio .profile-editorial .profile-process { background: transparent; }
+.editorial-public.cinematic-portfolio .profile-editorial :is(.profile-blueprint-bar,.profile-process li:last-child,.profile-process li:last-child > span) { border-color: var(--seam-active); }
+.editorial-public.cinematic-portfolio .profile-editorial .profile-blueprint-bar > span { color: var(--smoke); }
